@@ -60,6 +60,47 @@ flowchart LR
   MAC -->|"HarmonicField ロックフリー更新"| FAST
 ```
 
+### 2.1 同一単旋律 3回反復リハーモナイズ ＆ 衝突ゼロパイプライン
+
+```mermaid
+flowchart TB
+  In["人間単旋律 (D4-F4-A4-G4)"] --> Echo["EchoSuppressionLedger<br/>(自己打鍵100%除去)"]
+  Echo --> Track["MotifRepetitionTracker + Deep Loop"]
+  Track -->|"1回目"| S1["Stage 1: 透明な五度 + 低音バス支え"]
+  Track -->|"2回目"| S2["Stage 2: 借用和音再解釈 (Bbmaj7#11) + 開離内声"]
+  Track -->|"3回目"| S3["Stage 3: 半音階内声 + 反行対旋律オブリガート"]
+  Track -->|"停止 / 弱奏"| S4["Stage 4: ウナ・コルダ踏み込み + 1-2拍穏当着地"]
+  S1 & S2 & S3 & S4 --> Guard["KeyCollisionGuard (±2半音保護 / 短2度ゼロ回避)"]
+  Guard --> Out["Disklavier USB-MIDI OUT (<= 30音 L5安全上限)"]
+```
+
+### 2.2 RTX 3070 (VRAM 8GB) 動的調停遷移
+
+```mermaid
+stateDiagram-v2
+  [*] --> ParallelDirector: 同時並走モード (Deep Loop Ollama qwen3.5:4b 常駐)
+  ParallelDirector --> NotaGenLive: Mode [3] NotaGen ライブ開始
+  NotaGenLive --> EvictOllama: keep_alive=0 GPU退避
+  EvictOllama --> NotaGenFP16: 8GB VRAMを NotaGen-Small へ専有割当
+  NotaGenFP16 --> ParallelDirector: 生成完了後 同時並走監督へ復帰
+```
+
+### 2.3 NotaGen 小節逐次生成 ＆ CI / GitHub Pages 検証フロー
+
+```mermaid
+sequenceDiagram
+  participant User as 奏者 / UI (Mode 3)
+  participant Plan as PeriodStructurePlanner
+  participant Gen as NotaGenSmall / LLM
+  participant Guard as LivePolyphonyGuard
+  User->>Plan: コンセプト + 調性 + 4..16小節指定
+  Plan->>Gen: 前楽節(半終止) -> 後楽節(完全終止) 構造設計
+  loop 1小節ずつリアルタイム生成
+    Gen->>Guard: [V:1] 主旋律 / [V:2] バス対位線
+    Guard-->>User: 大譜表描画 + WebAudio / Disklavier 発音
+  end
+```
+
 ---
 
 ## 3. 4つのスタジオ・ワークスペース（全画面 Solo 比較対応）
