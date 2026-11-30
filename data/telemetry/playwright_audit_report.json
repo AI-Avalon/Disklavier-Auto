@@ -1,0 +1,22 @@
+{
+  "desktop_1920": {
+    "issues": [],
+    "overflowX": 0,
+    "svgCount": 69
+  },
+  "desktop_1366": {
+    "issues": [],
+    "overflowX": 0,
+    "svgCount": 70
+  },
+  "mobile_390": {
+    "issues": [],
+    "overflowX": 0,
+    "svgCount": 70
+  },
+  "web_demo": {
+    "issues": [],
+    "overflowX": 0,
+    "svgCount": 30
+  }
+}

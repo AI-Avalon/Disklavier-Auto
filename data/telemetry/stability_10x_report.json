@@ -1,0 +1,85 @@
+{
+  "timestamp": 1796060935.7875772,
+  "runs": [
+    {
+      "iteration": 1,
+      "scenario": "d_minor_3pass",
+      "max_fast_ms": 0.186,
+      "poly_peak": 2,
+      "panic_ms": 0.002,
+      "pass": true
+    },
+    {
+      "iteration": 2,
+      "scenario": "f_major_cantabile",
+      "max_fast_ms": 0.149,
+      "poly_peak": 2,
+      "panic_ms": 0.002,
+      "pass": true
+    },
+    {
+      "iteration": 3,
+      "scenario": "c_minor_chromatic",
+      "max_fast_ms": 0.083,
+      "poly_peak": 2,
+      "panic_ms": 0.001,
+      "pass": true
+    },
+    {
+      "iteration": 4,
+      "scenario": "d_minor_3pass",
+      "max_fast_ms": 0.581,
+      "poly_peak": 2,
+      "panic_ms": 0.001,
+      "pass": true
+    },
+    {
+      "iteration": 5,
+      "scenario": "f_major_cantabile",
+      "max_fast_ms": 0.076,
+      "poly_peak": 2,
+      "panic_ms": 0.001,
+      "pass": true
+    },
+    {
+      "iteration": 6,
+      "scenario": "c_minor_chromatic",
+      "max_fast_ms": 0.078,
+      "poly_peak": 2,
+      "panic_ms": 0.001,
+      "pass": true
+    },
+    {
+      "iteration": 7,
+      "scenario": "d_minor_3pass",
+      "max_fast_ms": 0.078,
+      "poly_peak": 2,
+      "panic_ms": 0.001,
+      "pass": true
+    },
+    {
+      "iteration": 8,
+      "scenario": "f_major_cantabile",
+      "max_fast_ms": 0.071,
+      "poly_peak": 2,
+      "panic_ms": 0.001,
+      "pass": true
+    },
+    {
+      "iteration": 9,
+      "scenario": "c_minor_chromatic",
+      "max_fast_ms": 0.071,
+      "poly_peak": 2,
+      "panic_ms": 0.001,
+      "pass": true
+    },
+    {
+      "iteration": 10,
+      "scenario": "d_minor_3pass",
+      "max_fast_ms": 0.078,
+      "poly_peak": 2,
+      "panic_ms": 0.001,
+      "pass": true
+    }
+  ]
+}

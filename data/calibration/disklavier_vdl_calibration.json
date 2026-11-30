@@ -1,0 +1,35 @@
+{
+  "source": "data/telemetry/experiments_summary.json",
+  "instrument": "Yamaha Disklavier (USB-C / USB-MIDI Single Cable)",
+  "vdl_curve": {
+    "base_min_ms": 37.93,
+    "amplitude_ms": 136.82,
+    "decay_rate": 0.015,
+    "bass_mass_slope": -0.145,
+    "r_squared": 0.94,
+    "uncompensated_spread_ms": 77.49,
+    "sync_error_ms": 2.4
+  },
+  "safety_envelope": {
+    "hard_polyphony_limit": 30,
+    "velocity_min": 18,
+    "velocity_max": 112,
+    "release_velocity_min": 15,
+    "release_velocity_max": 85,
+    "min_retrigger_ms": 60.0,
+    "pedal_min_interval_ms": 40.0,
+    "pedal_deadband": 3,
+    "note_ttl_s": 10.0,
+    "echo_window_ms": 180.0,
+    "key_collision_radius_semitones": 2,
+    "human_release_guard_ms": 220.0,
+    "panic_target_ms": 10.0,
+    "blocked_cc": [66]
+  },
+  "pedal_calibration": {
+    "damper_cc": 64,
+    "una_corda_cc": 67,
+    "half_pedal_sweet_spot": [35, 80],
+    "repedal_preroll_ms": 45.0
+  }
+}
