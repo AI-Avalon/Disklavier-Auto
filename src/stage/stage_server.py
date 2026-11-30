@@ -33,6 +33,12 @@ import numpy as np
 from pydantic import BaseModel
 
 from src.obsidian import ObsidianMusicalBrain
+from src.parallel import (
+    DeepLoopMusicalDirector,
+    FastLoopLayeringEngine,
+    HarmonicField,
+    KeyCollisionGuard,
+)
 from src.stage.co_composition_architect import CoCompositionArchitect
 from src.stage.config_scanner import DEFAULT_CONFIG_PATH, scan_ollama_environment
 from src.stage.corpus_phrase_model import CorpusPhraseModelManager
@@ -87,6 +93,24 @@ WEB_DEMO_DIR = REPO_ROOT / "web-demo"
 
 # Concrete musical inquiry scenarios (zero hardcoded "〇〇風" composer/style presets)
 STAGE_INQUIRY_SCENARIOS: Dict[str, Dict[str, Any]] = {
+    "piano_parallel_layering": {
+        "label_ja": "単旋律 同時並行レイヤリング",
+        "directive_text": "単旋律に対し透明な五度バスから借用和音・対旋律へと段階的に層を重ねる",
+        "tonal_hint": "D_minor",
+        "stance_hint": "counterpoint",
+        "pedal_hint": "half_clear",
+        "density_delta": 0.05,
+        "mode": "piano",
+    },
+    "piano_3x_reharmonize": {
+        "label_ja": "3回反復・LLMリハーモナイズ",
+        "directive_text": "同一単旋律の反復ごとに平行調・借用和音・反行対旋律へ和声を再解釈する",
+        "tonal_hint": "F_major",
+        "stance_hint": "provoke",
+        "pedal_hint": "resonant",
+        "density_delta": 0.12,
+        "mode": "piano",
+    },
     "cello_low_legato": {
         "label_ja": "チェロ低音レガート問いかけ",
         "directive_text": "低音レガートに対し、高音開離ボイシングとウナ・コルダ踏み替えで応答",
@@ -190,6 +214,26 @@ _TONALITY_SHORT_MAP: Dict[str, str] = {
 }
 
 
+class ParallelMelodyNoteReq(BaseModel):
+    pitch: int
+    velocity: int = 76
+    duration_s: float = 0.45
+    from_browser: bool = True
+    directive: str = ""
+
+
+class ParallelMelodyPhraseReq(BaseModel):
+    notes: List[Dict[str, Any]]
+    repetition_index: Optional[int] = None
+    directive_text: str = ""
+    wait_deep_loop: bool = True
+    play_audio: bool = False
+
+
+class SoloToggleReq(BaseModel):
+    solo_human_only: bool
+
+
 class ModeSwitchReq(BaseModel):
     mode: str  # "piano" | "cello"
 
@@ -284,7 +328,8 @@ class StageOrchestrator:
         midi_cfg = cfg.get("midi", {})
 
         self.production_mode: bool = bool(production_mode)
-        self.mode: str = "cello"  # Default Mode B ("cello") or Mode A ("piano")
+        self.mode: str = "piano"  # Piano-Only Simultaneous Layering (USB-MIDI single-cable)
+        self.solo_human_only: bool = False
         self.demo_enabled: bool = False if self.production_mode else bool(demo_enabled)
         if monitor_audio is None:
             self.monitor_audio: bool = False if self.production_mode else bool(self.demo_enabled)
@@ -296,7 +341,7 @@ class StageOrchestrator:
         self.deliberation_stage: str = "idle"  # idle | step1_sketch | step2_audition_reject | step3_adopt_perform
         self.deliberation_active_reject_id: str = ""
         self.deliberation_timeline: List[Dict[str, Any]] = []
-        self.active_preset: str = "cello_low_legato"
+        self.active_preset: str = "piano_chromatic_cadence"
         self.turn_id: int = 0
         self.obsidian_last_note: str = ""
         self.calibration_status: Dict[str, Any] = {
@@ -447,10 +492,26 @@ class StageOrchestrator:
         if open_hardware and (self.production_mode or os.environ.get("DISKLAVIER_FIELD_RECORD") == "1"):
             self.field_recorder.start(label="prod" if self.production_mode else "stage")
 
-        # Optional live audio capture stream (Steinberg UR22mkII for Mode B production)
-        self._audio_in_stream: Any = None
-        if open_hardware and self.production_mode:
-            self._try_open_audio_input(cfg.get("audio", {}))
+        # 2-Layer Concurrent Parallel Engine (Fast Loop < 15ms x Deep Loop LLM Director)
+        self.collision_guard = KeyCollisionGuard(margin_semitones=2)
+        self.fast_loop = FastLoopLayeringEngine(
+            output_layer=self.output_layer,
+            echo_ledger=self.echo_ledger,
+            collision_guard=self.collision_guard,
+            on_human_note_cb=self._on_fast_human_note,
+            on_ai_events_cb=self._on_fast_ai_events,
+            start_worker=True,
+        )
+        self.deep_loop = DeepLoopMusicalDirector(
+            on_field_updated=self._on_deep_field_updated,
+            hybrid_client=self.hybrid_client,
+            economizer=self.economizer,
+            model_name=selected_model,
+            use_ollama=ollama_ready,
+            timeout_s=6.0,
+            start_worker=True,
+        )
+        self._audio_in_stream: Any = None  # Legacy UR22 audio input permanently disabled in Piano-Only mode
 
         # Background Demo / Turn Loop & Lock-free GPU VRAM Monitor
         self._running: bool = True
@@ -544,6 +605,20 @@ class StageOrchestrator:
         except Exception:
             self.inport = None
 
+    def _on_fast_human_note(self, human_ev: Dict[str, Any], recent_notes: List[Dict[str, Any]]) -> None:
+        with self._lock:
+            dir_text = str(self.pending_directive_hints.get("raw_text") or "")
+            self.human_active_pitches = self.collision_guard.get_active_human_pitches()
+        self.deep_loop.submit_observation_nonblocking(recent_notes, directive_text=dir_text)
+
+    def _on_fast_ai_events(self, ai_events: List[Dict[str, Any]]) -> None:
+        for ev in ai_events:
+            if int(ev.get("pitch", 0) or 0) > 0:
+                self.field_recorder.record_midi("out", ev)
+
+    def _on_deep_field_updated(self, field: HarmonicField) -> None:
+        self.fast_loop.update_harmonic_field(field)
+
     def _on_hardware_midi_in(self, msg: Any) -> None:
         now = time.perf_counter()
         if msg.type == "note_on" and msg.velocity > 0:
@@ -555,10 +630,12 @@ class StageOrchestrator:
                 "from_browser": False,
             }
             self.field_recorder.record_midi("in", ev)
+            self.fast_loop.push_midi_event_async(ev)
             self.perception_worker.push_midi_event(ev)
         elif msg.type == "note_off" or (msg.type == "note_on" and msg.velocity == 0):
             ev = {"type": "note_off", "pitch": int(msg.note), "ts": now}
             self.field_recorder.record_midi("in", ev)
+            self.fast_loop.push_midi_event_async(ev)
             self.perception_worker.push_midi_event(ev)
         elif msg.type == "control_change":
             ev = {
@@ -568,6 +645,7 @@ class StageOrchestrator:
                 "ts": now,
             }
             self.field_recorder.record_midi("in", ev)
+            self.fast_loop.push_midi_event_async(ev)
             self.perception_worker.push_midi_event(ev)
 
     def _on_l5_midi_event(self, payload: Dict[str, Any]) -> None:
@@ -657,8 +735,106 @@ class StageOrchestrator:
             "from_browser": bool(from_browser),
         }
         self.field_recorder.record_midi("in", ev)
+        fast_res = self.fast_loop.on_midi_in_note_on(
+            pitch=p,
+            velocity=v,
+            ts=now,
+            duration_s=float(duration_s),
+            from_browser=bool(from_browser),
+        )
         self.perception_worker.push_midi_event(ev)
-        return {"ok": True, "pitch": p, "note_name": midi_to_note_name(p)}
+        return {
+            "ok": True,
+            "pitch": p,
+            "note_name": midi_to_note_name(p),
+            "parallel_result": fast_res,
+        }
+
+    def push_parallel_melody_note(
+        self,
+        pitch: int,
+        velocity: int = 76,
+        duration_s: float = 0.45,
+        from_browser: bool = True,
+        directive: str = "",
+    ) -> Dict[str, Any]:
+        if directive:
+            self.apply_directive(directive)
+        res = self.push_browser_human_note(
+            pitch=pitch, velocity=velocity, duration_s=duration_s, from_browser=from_browser
+        )
+        return {
+            "ok": True,
+            **res,
+            "parallel_engine": self.fast_loop.get_snapshot(),
+            "state": self.get_hud_state(),
+        }
+
+    def push_parallel_melody_phrase(
+        self,
+        notes: List[Dict[str, Any]],
+        repetition_index: Optional[int] = None,
+        directive_text: str = "",
+        wait_deep_loop: bool = True,
+        play_audio: bool = False,
+    ) -> Dict[str, Any]:
+        if directive_text:
+            self.apply_directive(directive_text)
+        now = time.perf_counter()
+        clean_notes: List[Dict[str, Any]] = []
+        all_ai_events: List[Dict[str, Any]] = []
+        latencies: List[float] = []
+
+        for idx, n in enumerate(notes[:16]):
+            p = max(21, min(108, int(n.get("pitch", n.get("note", 62)))))
+            v = max(20, min(108, int(n.get("velocity", 74))))
+            d = max(0.12, min(2.0, float(n.get("duration_s", 0.42))))
+            t_ev = now + idx * 0.28
+            clean_notes.append({"pitch": p, "velocity": v, "duration_s": d, "onset_s": round(idx * 0.28, 3)})
+            r = self.fast_loop.on_midi_in_note_on(
+                pitch=p, velocity=v, ts=t_ev, duration_s=d, from_browser=True
+            )
+            latencies.append(float(r.get("latency_ms", 0.0)))
+            all_ai_events.extend(list(r.get("ai_events") or []))
+
+        if wait_deep_loop and clean_notes:
+            field = self.deep_loop.evaluate_harmonic_field(
+                clean_notes, repetition_index=repetition_index, directive_text=directive_text
+            )
+            self.fast_loop.update_harmonic_field(field)
+
+        if play_audio and self.monitor_audio and not self.solo_human_only:
+            self.audio_synth.play_turn_audio(
+                human_notes=clean_notes,
+                human_mode="piano",
+                human_articulation="legato",
+                rejected_candidates=[],
+                adopted_events=all_ai_events,
+                play_device=self.play_audio_device,
+            )
+
+        return {
+            "ok": True,
+            "human_notes": clean_notes,
+            "ai_events": all_ai_events,
+            "avg_fast_latency_ms": round(sum(latencies) / max(1, len(latencies)), 3),
+            "max_fast_latency_ms": round(max(latencies) if latencies else 0.0, 3),
+            "parallel_engine": self.fast_loop.get_snapshot(),
+            "state": self.get_hud_state(),
+        }
+
+    def set_solo_human_only(self, solo: bool) -> Dict[str, Any]:
+        with self._lock:
+            self.solo_human_only = bool(solo)
+        return {"ok": True, "solo_human_only": self.solo_human_only}
+
+    def get_parallel_state(self) -> Dict[str, Any]:
+        snap = self.fast_loop.get_snapshot()
+        snap["deep_loop_latency_ms"] = self.deep_loop.last_latency_ms
+        snap["deep_loop_updates"] = self.deep_loop.updates_completed
+        snap["solo_human_only"] = self.solo_human_only
+        snap["hybrid"] = self.hybrid_client.get_status()
+        return snap
 
     def push_human_phrase_and_reply(
         self, notes: List[Dict[str, Any]], mode: Optional[str] = None, auto_turn: bool = True
@@ -673,6 +849,9 @@ class StageOrchestrator:
             d = max(0.10, min(2.0, float(n.get("duration_s", 0.30))))
             t_ev = now + idx * 0.14
             clean_notes.append({"pitch": p, "velocity": v, "duration_s": d, "onset_s": round(idx * 0.24, 3)})
+            self.fast_loop.on_midi_in_note_on(
+                pitch=p, velocity=v, ts=t_ev, duration_s=d, from_browser=True
+            )
             self.perception_worker.push_midi_event(
                 {"type": "note_on", "pitch": p, "velocity": v, "duration_s": d, "ts": t_ev, "from_browser": True}
             )
@@ -794,6 +973,8 @@ class StageOrchestrator:
             self.latest_synthesized_work = None
         self.logic_trace_logger.clear()
         self.speculative_worker.clear()
+        self.fast_loop.reset()
+        self.deep_loop.reset()
         self.audio_synth.stop_audio()
         self.output_layer.panic()
         return {"ok": True, "motif_nodes": 0}
@@ -1008,6 +1189,28 @@ class StageOrchestrator:
 
             if hints.get("raw_text"):
                 snap.verbal_directive = str(hints["raw_text"])
+
+        # Keep Concurrent Parallel Engine (Fast Loop + Deep Loop) synchronized with incoming melody
+        try:
+            if human_notes:
+                rep_hint = ((max(1, self.turn_id + 1) - 1) % 3) + 1 if use_virtual_human else None
+                field = self.deep_loop.evaluate_harmonic_field(
+                    human_notes,
+                    repetition_index=rep_hint,
+                    directive_text=str(hints.get("raw_text") or ""),
+                )
+                self.fast_loop.update_harmonic_field(field)
+                t_now = time.perf_counter()
+                for idx_h, hn in enumerate(human_notes[:8]):
+                    self.fast_loop.on_midi_in_note_on(
+                        pitch=int(hn.get("pitch", hn.get("note", 62))),
+                        velocity=int(hn.get("velocity", 74)),
+                        ts=t_now + idx_h * 0.16,
+                        duration_s=float(hn.get("duration_s", 0.38)),
+                        from_browser=True,
+                    )
+        except Exception:
+            pass
 
         # Step 0: Macro-Form 4-Act Architecture Planning & Voice-Leading Bridge
         t_perc0 = time.perf_counter()
@@ -1706,6 +1909,13 @@ class StageOrchestrator:
                 "logic_trace_history": self.logic_trace_logger.get_history(limit=8),
                 "hybrid": self.hybrid_client.get_status(),
                 "field_recorder": self.field_recorder.get_status(),
+                "solo_human_only": self.solo_human_only,
+                "parallel_engine": {
+                    **self.fast_loop.get_snapshot(),
+                    "deep_loop_latency_ms": self.deep_loop.last_latency_ms,
+                    "deep_loop_updates": self.deep_loop.updates_completed,
+                    "solo_human_only": self.solo_human_only,
+                },
             }
 
     def get_broadcast_signature(self) -> Tuple[Any, ...]:
@@ -1735,6 +1945,10 @@ class StageOrchestrator:
                 hyb.get("active_backend"),
                 hyb.get("failover_count"),
                 rec.get("active"),
+                self.fast_loop.total_human_notes,
+                self.fast_loop.total_ai_notes_layered,
+                self.deep_loop.updates_completed,
+                self.solo_human_only,
             )
 
     def close(self) -> None:
@@ -1756,6 +1970,8 @@ class StageOrchestrator:
         self.speculative_worker.close()
         self.audio_render_worker.close()
         self.async_llm_worker.close()
+        self.fast_loop.close()
+        self.deep_loop.close()
         self.composer.close()
         if self.inport is not None:
             try:
@@ -1891,6 +2107,42 @@ def build_stage_router(orch: StageOrchestrator, broadcaster: StageWSBroadcaster)
     @router.get("/api/stage/state")
     async def api_stage_state() -> JSONResponse:
         return JSONResponse(orch.get_hud_state())
+
+    @router.get("/api/parallel/state")
+    async def api_parallel_state() -> JSONResponse:
+        return JSONResponse({"ok": True, **orch.get_parallel_state()})
+
+    @router.post("/api/parallel/melody_note")
+    async def api_parallel_melody_note(req: ParallelMelodyNoteReq) -> JSONResponse:
+        return JSONResponse(
+            orch.push_parallel_melody_note(
+                pitch=req.pitch,
+                velocity=req.velocity,
+                duration_s=req.duration_s,
+                from_browser=req.from_browser,
+                directive=req.directive,
+            )
+        )
+
+    @router.post("/api/parallel/melody_phrase")
+    async def api_parallel_melody_phrase(req: ParallelMelodyPhraseReq) -> JSONResponse:
+        res = await asyncio.to_thread(
+            orch.push_parallel_melody_phrase,
+            req.notes,
+            req.repetition_index,
+            req.directive_text,
+            req.wait_deep_loop,
+            req.play_audio,
+        )
+        return JSONResponse(res)
+
+    @router.post("/api/parallel/solo_toggle")
+    async def api_parallel_solo_toggle(req: SoloToggleReq) -> JSONResponse:
+        return JSONResponse(orch.set_solo_human_only(req.solo_human_only))
+
+    @router.post("/api/parallel/reset")
+    async def api_parallel_reset() -> JSONResponse:
+        return JSONResponse(orch.reset_performance())
 
     @router.post("/api/stage/mode")
     async def api_stage_mode(req: ModeSwitchReq) -> JSONResponse:

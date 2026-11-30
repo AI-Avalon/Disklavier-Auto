@@ -16,7 +16,7 @@ import time
 from collections import deque
 from typing import Any, Dict, List, Optional
 
-from src.audio.c519ml_monitor import midi_to_name
+from archive.legacy_cello.c519ml_monitor import midi_to_name
 from src.evolution.actor_critic import (
     ARC_STAGES,
     MultiObjectiveCritic,

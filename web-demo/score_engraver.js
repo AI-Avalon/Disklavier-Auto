@@ -68,6 +68,10 @@
     consequent_develop: "後楽節・展開",
     consequent_apex: "後楽節・頂点",
     consequent_cadence: "後楽節・完全終止",
+    stage1_transparent_fifth: "第1層: 透明な五度と低音支え",
+    stage2_reharmonized_inner: "第2層: 借用和音リハーモナイズと内声開離",
+    stage3_contrapuntal_climax: "第3層: 半音階内声と反行オブリガート高揚",
+    stage4_una_corda_dissolve: "終章: ウナ・コルダ余韻と掛留解決",
   };
 
   const ENGINE_JA_MAP = {
@@ -775,9 +779,9 @@
     const COLOR_STAFF = "#888C96"; // 5.01:1 on #1C1D20
     const COLOR_LEDGER = "#A8ACB6";
     const COLOR_CLEF = "#EAE6DF";
-    const COLOR_RH = "#EAE6DF";
-    const COLOR_LH = "#D8D3CA";
-    const COLOR_HUMAN = "#A8C8E8";
+    const COLOR_RH = "#E5C88F";
+    const COLOR_LH = "#9CC2E5";
+    const COLOR_HUMAN = "#EAE6DF";
     const COLOR_VERMILION = "#E85E4B";
     const COLOR_REST = "#9DA1AC";
 

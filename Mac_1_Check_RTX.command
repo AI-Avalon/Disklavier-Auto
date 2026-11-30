@@ -49,7 +49,7 @@ REMOTE_TOKEN="${DISKLAVIER_API_TOKEN:-}"
 TIMEOUT_MS="${DISKLAVIER_REMOTE_TIMEOUT_MS:-1800}"
 
 echo "============================================================================"
-echo "  DISKLAVIER-AUTO Mac事前チェック (Tailscale / RTX 3070 / MIDI・Audio)"
+echo "  DISKLAVIER-AUTO Mac事前チェック (Tailscale / RTX 3070 / Disklavier USB-MIDI)"
 echo "============================================================================"
 if [ ! -f "config.remote.env" ] && [ -z "$REMOTE_URL" ]; then
   echo "[WARN] config.remote.env が見つかりません。"
@@ -191,16 +191,8 @@ except Exception as exc:
 try:
     import sounddevice as sd
     devs = sd.query_devices()
-    print("  CoreAudio DEVICES:")
-    ur_found = False
-    for idx, d in enumerate(devs):
-        name = str(d.get("name", ""))
-        ch_in = int(d.get("max_input_channels", 0))
-        ch_out = int(d.get("max_output_channels", 0))
-        if "ur22" in name.lower() or "steinberg" in name.lower():
-            ur_found = True
-        print(f"    #{idx}: {name} (in={ch_in}, out={ch_out})")
-    print("  Steinberg UR22   :", "検出済み" if ur_found else "未接続 (Mac内蔵マイク/スピーカー使用)")
+    out_cnt = sum(1 for d in devs if int(d.get("max_output_channels", 0)) > 0)
+    print(f"  CoreAudio OUTPUTS: {out_cnt} devices (Macスピーカー試聴用)")
 except Exception as exc:
     print("  CoreAudio        : error:", exc)
 PY

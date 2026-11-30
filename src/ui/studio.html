@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DISKLAVIER STUDIO | リアルタイム並列対話作曲・NotaGen ライブ</title>
+  <title>DISKLAVIER STUDIO | 単旋律 同時並行ポリフォニー共鳴</title>
   <link rel="icon" href="/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,25 +31,25 @@
       <div class="topbar-left">
         <div class="brand-wrap">
           <div class="brand">DISKLAVIER STUDIO</div>
-          <div class="brand-sub" id="brand-sub">6並列リアルタイム作曲 / RTX 3070</div>
+          <div class="brand-sub" id="brand-sub">単旋律 同時並行レイヤリング / Fast Loop × Deep LLM</div>
         </div>
         <nav class="mode-nav" role="tablist" aria-label="演奏・作曲モード選択">
-          <button class="mode-tab" id="mode-tab-cello" type="button" role="tab" aria-selected="true" aria-controls="view-cello" data-mode-view="cello">[1] チェロ対話</button>
-          <button class="mode-tab" id="mode-tab-piano" type="button" role="tab" aria-selected="false" aria-controls="view-piano" data-mode-view="piano">[2] ピアノ対話</button>
-          <button class="mode-tab" id="mode-tab-notagen" type="button" role="tab" aria-selected="false" aria-controls="view-notagen" data-mode-view="notagen">[3] NotaGen/LLM 一から作曲</button>
-          <button class="mode-tab" id="mode-tab-library" type="button" role="tab" aria-selected="false" aria-controls="view-library" data-mode-view="library">[4] デモ試聴・アーカイブ</button>
+          <button class="mode-tab" id="mode-tab-parallel" type="button" role="tab" aria-selected="true" aria-controls="view-parallel" data-mode-view="parallel">[1] 単旋律・同時並走</button>
+          <button class="mode-tab" id="mode-tab-piano" type="button" role="tab" aria-selected="false" aria-controls="view-piano" data-mode-view="piano">[2] 鍵盤衝突ガード・再解釈</button>
+          <button class="mode-tab" id="mode-tab-notagen" type="button" role="tab" aria-selected="false" aria-controls="view-notagen" data-mode-view="notagen">[3] NotaGen / LLM 自動展開</button>
+          <button class="mode-tab" id="mode-tab-library" type="button" role="tab" aria-selected="false" aria-controls="view-library" data-mode-view="library">[4] デモ試聴・Solo比較</button>
         </nav>
       </div>
 
       <div class="topbar-right">
-        <button class="conn-switch" id="btn-conn-mode" type="button" title="デモモードと実機本番モードを切り替えます">接続: デモ（仮想演奏）</button>
+        <button class="conn-switch" id="btn-conn-mode" type="button" title="デモモードとDisklavier USB-MIDI実機本番モードを切り替えます">接続: デモ（仮想単旋律）</button>
         <label class="sr-only" for="sel-hybrid-mode">推論接続モード</label>
         <select class="hybrid-select" id="sel-hybrid-mode" aria-label="推論接続モード" title="自宅RTX 3070外部接続 / M1 Mac自動退避を切替">
           <option value="AUTO">自動切替（自宅RTX優先 → Mac退避）</option>
           <option value="REMOTE_RTX_ONLY">自宅RTX 3070 のみ</option>
           <option value="MAC_LOCAL_ONLY">会場Macローカルのみ</option>
         </select>
-        <button class="btn compact" id="btn-field-record" type="button" aria-pressed="false" title="演奏MIDI・音響・推論ログをセッション記録として保存">セッション記録: OFF</button>
+        <button class="btn compact" id="btn-field-record" type="button" aria-pressed="false" title="演奏MIDI・推論ログをセッション記録として保存">セッション記録: OFF</button>
         <button class="btn compact active" id="btn-audio-monitor" type="button" aria-pressed="true">PC音声: ON</button>
         <button class="btn compact active" id="btn-diag-toggle" type="button" aria-pressed="true">技術指標</button>
         <button class="btn compact" id="btn-help" type="button" aria-label="操作ガイドを開く">操作ガイド (?)</button>
@@ -61,24 +61,24 @@
 
     <div class="onboarding-bar" id="onboarding-banner">
       <div class="onboarding-steps">
-        <strong>初めての方へ:</strong>
-        <span class="step-pill">1. 上のタブ（スマホは下部バー）でモードを選ぶ</span>
-        <span class="step-pill">2. 「デモ開始」または鍵盤・指示で音を出す</span>
-        <span class="step-pill">3. 大譜表と左右ペダル・4候補採点を確認する</span>
+        <strong>使い方:</strong>
+        <span class="step-pill">1. 単旋律を弾く（または「単旋律並走デモ開始」）</span>
+        <span class="step-pill">2. AIが同時に低音バス・内声・対旋律を重ねる</span>
+        <span class="step-pill">3. 「Solo / AI重音 ON」で単旋律と重音の差を聴き比べる</span>
       </div>
       <button class="btn compact" id="btn-onboarding-close" type="button">閉じる</button>
     </div>
 
-    <div class="diag-hud-bar" id="diag-hud-bar" aria-label="並列エンジン技術指標">
+    <div class="diag-hud-bar" id="diag-hud-bar" aria-label="同時並行エンジン技術指標">
       <div class="diag-items">
         <span class="diag-item">状態: <strong id="diag-conn-status">接続待機中</strong></span>
-        <span class="diag-item">推論先: <strong id="diag-hybrid">Macローカル</strong></span>
+        <span class="diag-item">監督先: <strong id="diag-hybrid">Macローカル</strong></span>
         <span class="diag-item">RTT: <strong id="diag-rtt">-- ms</strong></span>
-        <span class="diag-item">4候補並列: <strong id="diag-parallel">-- ms</strong></span>
-        <span class="diag-item">LLM応答(TTFT): <strong id="diag-llm">-- ms</strong></span>
-        <span class="diag-item">先読み命中: <strong id="diag-speculative">0 / 0</strong></span>
+        <span class="diag-item">Fast応答: <strong id="diag-parallel">-- ms</strong></span>
+        <span class="diag-item">Deep監督: <strong id="diag-llm">-- ms</strong></span>
+        <span class="diag-item">指先回避: <strong id="diag-speculative">0 回</strong></span>
         <span class="diag-item">L5ジッター: <strong id="diag-jitter">-- ms</strong></span>
-        <span class="diag-item">稼働ワーカー: <strong id="diag-workers">6 / 6</strong></span>
+        <span class="diag-item">並走ループ: <strong id="diag-workers">Fast + Deep</strong></span>
         <span class="diag-item">同時発音: <strong id="diag-voices">0 / 30 音</strong></span>
         <span class="diag-item">VRAM(3070): <strong id="diag-vram">-- / 8.0 GB</strong></span>
       </div>
@@ -87,39 +87,38 @@
     <main id="main-content" tabindex="-1">
 
     <!-- ================================================================ -->
-    <!-- MODE [1]: CELLO <-> DISKLAVIER REAL-TIME DIALOGUE                 -->
+    <!-- MODE [1]: PIANO-ONLY SIMULTANEOUS LAYERING STUDIO                -->
     <!-- ================================================================ -->
-    <section class="mode-workspace" id="view-cello" role="tabpanel" aria-labelledby="mode-tab-cello">
+    <section class="mode-workspace" id="view-parallel" role="tabpanel" aria-labelledby="mode-tab-parallel">
       <div class="card hero-header-card">
         <div class="hero-top-row">
-          <div class="act-arc" id="cello-act-arc">
-            <span class="act-pill active" data-act="1">第1幕: 静かな呈示</span>
-            <span class="act-pill" data-act="2">第2幕: 展開と対話</span>
-            <span class="act-pill climax" data-act="3">第3幕: 頂点の高揚</span>
-            <span class="act-pill" data-act="4">第4幕: 余韻と終止</span>
+          <div class="act-arc" id="parallel-act-arc">
+            <span class="act-pill active" data-act="1">第1層: 透明な五度＋バス</span>
+            <span class="act-pill" data-act="2">第2層: 借用和音・内声開離</span>
+            <span class="act-pill climax" data-act="3">第3層: 半音内声・対旋律</span>
+            <span class="act-pill" data-act="4">終章: ウナ・コルダ余韻</span>
           </div>
           <div class="chord-hero-badge">
-            <span class="chord-hero-val" id="cello-chord-val">Dm</span>
-            <span class="chord-hero-roman" id="cello-chord-roman">半終止（問いかけ）</span>
-            <span class="mono-sub" id="cello-key-tonal">ニ短調 / 第0ターン</span>
+            <span class="chord-hero-val" id="parallel-chord-val">Dm9</span>
+            <span class="chord-hero-roman" id="parallel-chord-roman">第1層: 透明な五度と低音支え</span>
+            <span class="mono-sub" id="parallel-key-tonal">ニ短調 / 反復 1回目</span>
           </div>
         </div>
 
-        <div class="monologue-hero" id="cello-monologue">ニ短調の静かな主題を待ち受け中。仮想チェロのデモを開始するか、実機マイクからチェロを奏でると、伴奏と4候補並列作曲・和声検証が即時応答します。</div>
+        <div class="monologue-hero" id="parallel-monologue">単旋律の入力を待機中。Disklavierで1本のメロディを弾くか「単旋律並走デモ開始」を押すと、15ms未満で低音バス・内声アルペジオ・対旋律・両ペダルが同時並行で重なります。</div>
 
         <div class="action-toolbar">
-          <button class="btn primary-fill" id="btn-cello-demo" type="button">仮想チェロでデモ開始</button>
-          <button class="btn" id="btn-cello-turn" type="button">今すぐ1ターン応答生成</button>
-          <button class="btn" id="btn-cello-retake" type="button">別解釈で再生成</button>
-          <button class="btn" id="btn-cello-cal" type="button">2chエコー較正</button>
-          <button class="btn" id="btn-cello-reset" type="button">第1幕へリセット</button>
-          <button class="btn" id="btn-cello-save" type="button">作品を保存 (MP3/MIDI/XML)</button>
-          <label class="sr-only" for="sel-cello-preset">演奏解釈プリセット</label>
-          <select class="field" id="sel-cello-preset" aria-label="演奏解釈プリセット" style="width:auto;min-width:220px;">
-            <option value="cello_low_legato">チェロ低音レガート・静的カンタービレ</option>
-            <option value="cello_leap_spiccato">チェロ跳躍スピッカート・対位法</option>
-            <option value="piano_chromatic_cadence">ピアノ半音階終止・半ペダル</option>
-            <option value="overtone_mud_clearance">中音域倍音クリアランス・透明声部</option>
+          <button class="btn primary-fill" id="btn-parallel-demo" type="button">単旋律並走デモ開始</button>
+          <button class="btn active" id="btn-solo-toggle" type="button" aria-pressed="false">表示/試聴: AI同時重音 ON</button>
+          <button class="btn" id="btn-parallel-turn" type="button">次の反復層へ進む (1→2→3)</button>
+          <button class="btn" id="btn-parallel-retake" type="button">別和声で再解釈</button>
+          <button class="btn" id="btn-parallel-reset" type="button">第1層へリセット</button>
+          <button class="btn" id="btn-parallel-save" type="button">作品を保存 (MP3/MIDI/XML)</button>
+          <label class="sr-only" for="sel-parallel-preset">並行レイヤリング方針</label>
+          <select class="field" id="sel-parallel-preset" aria-label="並行レイヤリング方針" style="width:auto;min-width:220px;">
+            <option value="piano_parallel_layering">単旋律 同時並行レイヤリング</option>
+            <option value="piano_3x_reharmonize">3回反復・LLMリハーモナイズ</option>
+            <option value="piano_chromatic_cadence">半音階内声・ハーフペダル終止</option>
           </select>
         </div>
       </div>
@@ -127,88 +126,112 @@
       <div class="live-split">
         <div class="card" style="display:flex;flex-direction:column;gap:14px;">
           <div class="card-head">
-            <h2 class="panel-heading">チェロ音響知覚 / 左右デュアルペダル</h2>
-            <span class="mono-sub" id="cello-perception-meta">UR22 2ch 音響知覚待機</span>
+            <h2 class="panel-heading">4層オーケストレーション / 両ペダル</h2>
+            <span class="mono-sub" id="parallel-perception-meta">Disklavier USB-MIDI 同時並走中</span>
           </div>
 
           <div class="action-toolbar">
-            <label class="sr-only" for="inp-cello-directive">対話への指示</label>
-            <input class="field" id="inp-cello-directive" type="text" placeholder="対話への指示（例：中音域で半歩引いて、左ペダルで支えて）" style="flex:1;min-width:180px;" />
-            <button class="btn" id="btn-cello-directive" type="button">指示を反映</button>
+            <label class="sr-only" for="inp-parallel-directive">音楽監督への指示</label>
+            <input class="field" id="inp-parallel-directive" type="text" placeholder="音楽監督への指示（例：2回目は借用和音で内声を広げ、3回目は対旋律で高揚）" style="flex:1;min-width:180px;" />
+            <button class="btn" id="btn-parallel-directive" type="button">指示を反映</button>
+          </div>
+
+          <div class="layer-meters-grid" aria-label="AI同時並行4層密度メーター">
+            <div class="layer-meter-box">
+              <div class="layer-meter-head"><span>低音バス支え</span><strong id="layer-bass-val">72%</strong></div>
+              <div class="layer-meter-track"><div class="layer-meter-fill bass" id="layer-bass-fill" style="width:72%;"></div></div>
+            </div>
+            <div class="layer-meter-box">
+              <div class="layer-meter-head"><span>内声開離アルペジオ</span><strong id="layer-inner-val">26%</strong></div>
+              <div class="layer-meter-track"><div class="layer-meter-fill" id="layer-inner-fill" style="width:26%;"></div></div>
+            </div>
+            <div class="layer-meter-box">
+              <div class="layer-meter-head"><span>反行対旋律オブリガート</span><strong id="layer-obligato-val">5%</strong></div>
+              <div class="layer-meter-track"><div class="layer-meter-fill obligato" id="layer-obligato-fill" style="width:5%;"></div></div>
+            </div>
+            <div class="layer-meter-box">
+              <div class="layer-meter-head"><span>高域倍音共鳴</span><strong id="layer-upper-val">10%</strong></div>
+              <div class="layer-meter-track"><div class="layer-meter-fill" id="layer-upper-fill" style="width:10%;"></div></div>
+            </div>
           </div>
 
           <div class="pedal-gauges" aria-label="ピアノ物理ペダル配置：左UNA CORDA・右DAMPER">
             <div class="pedal-box">
               <div class="pedal-head">
                 <span>左ペダル UNA CORDA (CC#67)</span>
-                <strong id="cello-p67-val">0</strong>
+                <strong id="parallel-p67-val">26</strong>
               </div>
               <div class="pedal-track">
                 <div class="pedal-half-zone"></div>
-                <div class="pedal-fill-67" id="cello-p67-fill"></div>
+                <div class="pedal-fill-67" id="parallel-p67-fill" style="width:20%;"></div>
               </div>
             </div>
             <div class="pedal-box">
               <div class="pedal-head">
                 <span>右ペダル DAMPER (CC#64)</span>
-                <strong id="cello-p64-val">0</strong>
+                <strong id="parallel-p64-val">54</strong>
               </div>
               <div class="pedal-track">
                 <div class="pedal-half-zone"></div>
-                <div class="pedal-fill-64" id="cello-p64-fill"></div>
+                <div class="pedal-fill-64" id="parallel-p64-fill" style="width:42%;"></div>
               </div>
             </div>
           </div>
 
           <details class="mobile-accordion" open>
-            <summary class="mobile-accordion-summary">音響知覚・NLMS・呼吸詳細を表示 / 格納</summary>
+            <summary class="mobile-accordion-summary">Fast Loop応答・指先衝突ガード・自己打鍵遮断を表示 / 格納</summary>
             <div class="metric-grid-2" style="padding-top:8px;">
               <div class="metric-tile">
-                <div class="metric-k">検出音高 / F0周波数</div>
-                <div class="metric-v" id="cello-f0-val">-- (-- Hz)</div>
+                <div class="metric-k">Fast Loop 同時重音遅延</div>
+                <div class="metric-v" id="parallel-latency-val">-- ms</div>
               </div>
               <div class="metric-tile">
-                <div class="metric-k">奏法 / ビブラート</div>
-                <div class="metric-v" id="cello-art-val">静観 / 0 ct</div>
+                <div class="metric-k">ルバート推定テンポ</div>
+                <div class="metric-v" id="parallel-rubato-val">76.0 BPM (1.00x)</div>
               </div>
               <div class="metric-tile">
-                <div class="metric-k">NLMS エコー抑圧 / キャンセル</div>
-                <div class="metric-v" id="cello-erle-val">+0.0 dB / 0件</div>
+                <div class="metric-k">指先保護(±2半音) / 短2度回避</div>
+                <div class="metric-v" id="parallel-guard-val">0 / 0 件</div>
               </div>
               <div class="metric-tile">
-                <div class="metric-k">呼吸・終止検知（発音待機）</div>
-                <div class="metric-v" id="cello-breath-val">0%</div>
-                <div class="breath-track"><div class="breath-fill" id="cello-breath-fill"></div></div>
+                <div class="metric-k">自己打鍵エコー遮断</div>
+                <div class="metric-v" id="parallel-echo-val">0 音</div>
               </div>
             </div>
           </details>
 
           <div class="action-toolbar">
-            <span class="mono-sub">チェロフレーズ送信:</span>
-            <button class="btn compact" type="button" data-cello-phrase="question">静かな問い (D3-F3-A3)</button>
-            <button class="btn compact" type="button" data-cello-phrase="cantabile">叙情上昇 (A3-C♯4-E4-G4)</button>
-            <button class="btn compact" type="button" data-cello-phrase="lament">頂点の下行 (B♭3-A3-G3-F3)</button>
+            <span class="mono-sub">同一単旋律 3回反復テスト:</span>
+            <button class="btn compact" type="button" data-parallel-phrase="pass1">1回目: 透明な五度 (D4–F4–A4–G4)</button>
+            <button class="btn compact" type="button" data-parallel-phrase="pass2">2回目: 借用和音再解釈</button>
+            <button class="btn compact" type="button" data-parallel-phrase="pass3">3回目: 対旋律・高揚</button>
           </div>
         </div>
 
         <div class="card" style="display:flex;flex-direction:column;gap:14px;">
           <div class="card-head">
             <div class="tablist" role="tablist" aria-label="譜面・論理思考トレース切替" style="margin-bottom:0;border-bottom:none;">
-              <button class="tab-btn" id="tab-cello-score" type="button" role="tab" aria-selected="true" aria-controls="panel-cello-score">リアルタイム大譜表 ＆ 4候補</button>
-              <button class="tab-btn" id="tab-cello-trace" type="button" role="tab" aria-selected="false" aria-controls="panel-cello-trace">論理思考トレース (6段階)</button>
+              <button class="tab-btn" id="tab-parallel-score" type="button" role="tab" aria-selected="true" aria-controls="panel-parallel-score">同時並走 大譜表 ＆ 4解釈</button>
+              <button class="tab-btn" id="tab-parallel-trace" type="button" role="tab" aria-selected="false" aria-controls="panel-parallel-trace">論理思考トレース (6段階)</button>
             </div>
             <div class="action-toolbar">
-              <span class="mono-sub" id="cello-hero-cand-label">表示中: 採用候補</span>
-              <button class="btn compact" id="btn-cello-audition" type="button">表示候補を試聴</button>
+              <span class="mono-sub" id="parallel-hero-cand-label">表示中: 採用レイヤー</span>
+              <button class="btn compact" id="btn-parallel-audition" type="button">表示フレーズを試聴</button>
             </div>
           </div>
 
-          <div id="panel-cello-score" role="tabpanel" aria-labelledby="tab-cello-score">
+          <div id="panel-parallel-score" role="tabpanel" aria-labelledby="tab-parallel-score">
+            <div class="legend-row" style="margin-bottom:8px;">
+              <span><span class="swatch" style="background:#EAE6DF;"></span>人間の単旋律</span>
+              <span><span class="swatch" style="background:#9CC2E5;"></span>AI 低音バス・内声</span>
+              <span><span class="swatch" style="background:#E5C88F;"></span>AI 対旋律・上声</span>
+              <span><span class="swatch" style="background:#E85E4B;"></span>発音中 / 棄却マーカー</span>
+            </div>
             <div class="hero-staff-wrap">
-              <div class="vex-score-host" id="canvas-cello-hero-staff" aria-label="チェロ対話 リアルタイム大譜表"></div>
+              <div class="vex-score-host" id="canvas-parallel-hero-staff" aria-label="単旋律同時並行レイヤリング リアルタイム大譜表"></div>
             </div>
 
-            <div class="cand-cards-row" id="cello-cand-cards" style="margin-top:14px;">
+            <div class="cand-cards-row" id="parallel-cand-cards" style="margin-top:14px;">
               <button class="cand-pick-card adopted inspecting" type="button" data-candidate-id="A">
                 <div class="cand-pick-head"><span class="cand-pick-id">案A</span><span class="cand-pick-score">--%</span></div>
                 <div class="mono-sub cand-range">--</div>
@@ -232,106 +255,107 @@
             </div>
           </div>
 
-          <div class="trace-panel" id="panel-cello-trace" role="tabpanel" aria-labelledby="tab-cello-trace" hidden>
+          <div class="trace-panel" id="panel-parallel-trace" role="tabpanel" aria-labelledby="tab-parallel-trace" hidden>
             <div class="trace-grid">
               <div class="trace-stage" data-trace-slot="1">
                 <div class="trace-stage-head">
-                  <span class="trace-stage-code">1. 音響・打鍵知覚</span>
-                  <span class="trace-stage-meta" id="cello-tr-l1-meta">待機中</span>
+                  <span class="trace-stage-code">1. 単旋律・打鍵知覚</span>
+                  <span class="trace-stage-meta" id="parallel-tr-l1-meta">待機中</span>
                 </div>
-                <div class="trace-stage-body" id="cello-tr-l1-body">音名・F0・コード・奏法・呼吸検知を待機しています。</div>
-                <div class="trace-stage-sub" id="cello-tr-l1-sub">NLMS エコー抑圧: -- dB</div>
+                <div class="trace-stage-body" id="parallel-tr-l1-body">単旋律ピッチ列・ルバート・コード傾向を待機しています。</div>
+                <div class="trace-stage-sub" id="parallel-tr-l1-sub">自己打鍵遮断: 0件</div>
               </div>
               <div class="trace-stage" data-trace-slot="2">
                 <div class="trace-stage-head">
                   <span class="trace-stage-code">2. 文脈トークン圧縮</span>
-                  <span class="trace-stage-meta" id="cello-tr-tok-meta">-- → -- tok</span>
+                  <span class="trace-stage-meta" id="parallel-tr-tok-meta">-- → -- tok</span>
                 </div>
-                <div class="trace-stage-body" id="cello-tr-tok-body">圧縮文脈はターン実行後に表示されます。</div>
-                <div class="trace-stage-sub" id="cello-tr-tok-sub">節約率: --%</div>
+                <div class="trace-stage-body" id="parallel-tr-tok-body">圧縮文脈は打鍵・反復検知後に表示されます。</div>
+                <div class="trace-stage-sub" id="parallel-tr-tok-sub">節約率: --%</div>
               </div>
               <div class="trace-stage full-span" data-trace-slot="3">
                 <div class="trace-stage-head">
-                  <span class="trace-stage-code">3. 和声・声部設計</span>
-                  <span class="trace-stage-meta" id="cello-tr-l2-meta">第1幕 / --</span>
+                  <span class="trace-stage-code">3. Deep LLM 和声引力・4層設計</span>
+                  <span class="trace-stage-meta" id="parallel-tr-l2-meta">第1層 / --</span>
                 </div>
-                <div class="trace-stage-body" id="cello-tr-l2-body">音楽的仮説（声部・和声機能・ペダル方針）はターン後に記録されます。</div>
-                <div class="trace-stage-sub" id="cello-tr-l2-sub">CC#67 / CC#64 方針待機</div>
+                <div class="trace-stage-body" id="parallel-tr-l2-body">動的HarmonicField（代理和音・テンション・4層密度・両ペダル）は非同期更新されます。</div>
+                <div class="trace-stage-sub" id="parallel-tr-l2-sub">CC#67 / CC#64 方針待機</div>
               </div>
               <div class="trace-stage full-span" data-trace-slot="4">
                 <div class="trace-stage-head">
-                  <span class="trace-stage-code">4. 4候補並列採点</span>
-                  <span class="trace-stage-meta" id="cello-tr-l3-meta">4候補並列比較</span>
+                  <span class="trace-stage-code">4. 和声ボイシング比較監査</span>
+                  <span class="trace-stage-meta" id="parallel-tr-l3-meta">4候補並列比較</span>
                 </div>
                 <div class="trace-cand-list">
-                  <div class="trace-cand-row adopted" id="cello-tr-c-A">案A: 待機中</div>
-                  <div class="trace-cand-row" id="cello-tr-c-B">案B: 待機中</div>
-                  <div class="trace-cand-row" id="cello-tr-c-C">案C: 待機中</div>
-                  <div class="trace-cand-row" id="cello-tr-c-D">案D: 待機中</div>
+                  <div class="trace-cand-row adopted" id="parallel-tr-c-A">案A: 待機中</div>
+                  <div class="trace-cand-row" id="parallel-tr-c-B">案B: 待機中</div>
+                  <div class="trace-cand-row" id="parallel-tr-c-C">案C: 待機中</div>
+                  <div class="trace-cand-row" id="parallel-tr-c-D">案D: 待機中</div>
                 </div>
               </div>
               <div class="trace-stage" data-trace-slot="5">
                 <div class="trace-stage-head">
-                  <span class="trace-stage-code">5. 和声リアライザー補正</span>
-                  <span class="trace-stage-meta" id="cello-tr-rz-meta">単音・不協和音補正</span>
+                  <span class="trace-stage-code">5. 指先保護・短2度ゼロ監査</span>
+                  <span class="trace-stage-meta" id="parallel-tr-rz-meta">衝突解除 0件</span>
                 </div>
-                <div class="trace-stage-body" id="cello-tr-rz-body">和声リアライザー差分を待機しています。</div>
-                <div class="trace-stage-sub" id="cello-tr-rz-sub">--</div>
+                <div class="trace-stage-body" id="parallel-tr-rz-body">指先衝突ガードと短2度回避結果を待機しています。</div>
+                <div class="trace-stage-sub" id="parallel-tr-rz-sub">--</div>
               </div>
               <div class="trace-stage" data-trace-slot="6">
                 <div class="trace-stage-head">
-                  <span class="trace-stage-code">6. 応答レイテンシ内訳</span>
-                  <span class="trace-stage-meta" id="cello-tr-tm-meta">合計 -- ms</span>
+                  <span class="trace-stage-code">6. 並走レイテンシ内訳</span>
+                  <span class="trace-stage-meta" id="parallel-tr-tm-meta">Fast -- ms</span>
                 </div>
-                <div class="trace-stage-body" id="cello-tr-tm-body">知覚 / RTT / GPU推論 / 先読み補正の内訳</div>
-                <div class="trace-stage-sub" id="cello-tr-tm-sub">推論先: --</div>
+                <div class="trace-stage-body" id="parallel-tr-tm-body">Fast Loop / RTT / Deep LLM / VDL先読みの内訳</div>
+                <div class="trace-stage-sub" id="parallel-tr-tm-sub">監督先: --</div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="export-toast" id="cello-export-toast" hidden></div>
+      <div class="export-toast" id="parallel-export-toast" hidden></div>
     </section>
 
     <!-- ================================================================ -->
-    <!-- MODE [2]: HUMAN PIANO <-> AI DISKLAVIER DIALOGUE                  -->
+    <!-- MODE [2]: KEY COLLISION GUARD & 3X REHARMONIZATION LAB           -->
     <!-- ================================================================ -->
     <section class="mode-workspace" id="view-piano" role="tabpanel" aria-labelledby="mode-tab-piano" hidden>
       <div class="card hero-header-card">
         <div class="hero-top-row">
           <div class="act-arc" id="piano-act-arc">
-            <span class="act-pill active" data-act="1">第1幕: 静かな呈示</span>
-            <span class="act-pill" data-act="2">第2幕: 展開と対話</span>
-            <span class="act-pill climax" data-act="3">第3幕: 頂点の高揚</span>
-            <span class="act-pill" data-act="4">第4幕: 余韻と終止</span>
+            <span class="act-pill active" data-act="1">第1層: 透明な五度＋バス</span>
+            <span class="act-pill" data-act="2">第2層: 借用和音・内声開離</span>
+            <span class="act-pill climax" data-act="3">第3層: 半音内声・対旋律</span>
+            <span class="act-pill" data-act="4">終章: ウナ・コルダ余韻</span>
           </div>
           <div class="chord-hero-badge">
-            <span class="chord-hero-val" id="piano-chord-val">Dm</span>
-            <span class="chord-hero-roman" id="piano-chord-roman">半終止（問いかけ）</span>
-            <span class="mono-sub" id="piano-key-tonal">ニ短調 / 第0ターン</span>
+            <span class="chord-hero-val" id="piano-chord-val">Dm9</span>
+            <span class="chord-hero-roman" id="piano-chord-roman">第1層: 透明な五度と低音支え</span>
+            <span class="mono-sub" id="piano-key-tonal">ニ短調 / 反復 1回目</span>
           </div>
         </div>
 
-        <div class="monologue-hero" id="piano-monologue">鍵盤を弾いてみてください（下のピアノ鍵盤クリック、PCキーボード A-K、またはDisklavier実機打鍵）。Anticipatory Transformer (128M FP16) が並列で和声継続・応答を返します。</div>
+        <div class="monologue-hero" id="piano-monologue">下の鍵盤をクリック、PCキーボード (A–K)、またはDisklavier実機を弾くと、人間の指先±2半音を保護ゾーンとしてロックしつつ、AIが15ms未満で同時に和声と対旋律を重ねます。</div>
 
         <div class="action-toolbar">
-          <button class="btn primary-fill active" id="btn-piano-live-listen" type="button" aria-pressed="true">リアルタイム即興待受: ON</button>
-          <button class="btn" id="btn-piano-demo-phrase" type="button">問いかけフレーズを弾く (Dm9)</button>
-          <button class="btn" id="btn-piano-pedal-cue" type="button">左ペダル合図 (CC#67)</button>
-          <button class="btn" id="btn-piano-turn" type="button">今すぐAIに応答させる</button>
-          <button class="btn" id="btn-piano-retake" type="button">別解釈で再生成</button>
+          <button class="btn primary-fill active" id="btn-piano-live-listen" type="button" aria-pressed="true">同時並行レイヤリング: ON</button>
+          <button class="btn" id="btn-piano-demo-phrase" type="button">単旋律を弾いて重ねる (D4–F4–A4–E4)</button>
+          <button class="btn" id="btn-piano-pedal-cue" type="button">ウナ・コルダ合図 (CC#67)</button>
+          <button class="btn" id="btn-piano-turn" type="button">次の反復層へ進化</button>
+          <button class="btn" id="btn-piano-retake" type="button">別和声で再解釈</button>
           <button class="btn" id="btn-piano-save" type="button">作品を保存 (MP3/MIDI/XML)</button>
         </div>
       </div>
 
       <div class="card" style="display:flex;flex-direction:column;gap:12px;">
         <div class="card-head">
-          <h2 class="panel-heading">人間 ⇄ AI 鍵盤インタラクション（C3〜C6 / PCキーボード A-W-S-E-D-F-T-G-Y-H-U-J-K）</h2>
+          <h2 class="panel-heading">リアルタイム鍵盤衝突ガード（C3〜C6 / PCキーボード A–W–S–E–D–F–T–G–Y–H–U–J–K）</h2>
           <div class="legend-row">
-            <span><span class="swatch" style="background:#A8C8E8;"></span>人間の打鍵</span>
-            <span><span class="swatch" style="background:#E5C88F;"></span>AI応答予定（先読み）</span>
-            <span><span class="swatch" style="background:#E85E4B;"></span>実機出力打鍵</span>
+            <span><span class="swatch" style="background:#A8C8E8;"></span>人間の単旋律打鍵</span>
+            <span><span class="swatch" style="background:#3B5670;"></span>指先保護ゾーン (±2半音)</span>
+            <span><span class="swatch" style="background:#E5C88F;"></span>AI 同時重ね鍵盤</span>
+            <span><span class="swatch" style="background:#E85E4B;"></span>物理送出発音中</span>
           </div>
         </div>
 
@@ -340,15 +364,14 @@
         </div>
 
         <div class="action-toolbar">
-          <label class="sr-only" for="inp-piano-directive">AI応答への指示</label>
-          <input class="field" id="inp-piano-directive" type="text" placeholder="AI応答への指示（例：高音域で透明なアルペジオで答えて、弱音で終止）" style="flex:1;min-width:220px;" />
+          <label class="sr-only" for="inp-piano-directive">音楽監督への指示</label>
+          <input class="field" id="inp-piano-directive" type="text" placeholder="音楽監督への指示（例：高音域で透明なアルペジオを重ね、弱奏でウナ・コルダを踏む）" style="flex:1;min-width:220px;" />
           <button class="btn" id="btn-piano-directive" type="button">指示を反映</button>
-          <label class="sr-only" for="sel-piano-preset">ピアノ対話プリセット</label>
-          <select class="field" id="sel-piano-preset" aria-label="ピアノ対話プリセット" style="width:auto;min-width:210px;">
-            <option value="piano_chromatic_cadence">ピアノ半音階終止・半ペダル</option>
-            <option value="overtone_mud_clearance">中音域倍音クリアランス・透明声部</option>
-            <option value="cello_low_legato">チェロ低音レガート・静的カンタービレ</option>
-            <option value="cello_leap_spiccato">チェロ跳躍スピッカート・対位法</option>
+          <label class="sr-only" for="sel-piano-preset">レイヤリング方針</label>
+          <select class="field" id="sel-piano-preset" aria-label="レイヤリング方針" style="width:auto;min-width:210px;">
+            <option value="piano_parallel_layering">単旋律 同時並行レイヤリング</option>
+            <option value="piano_3x_reharmonize">3回反復・LLMリハーモナイズ</option>
+            <option value="piano_chromatic_cadence">半音階内声・ハーフペダル終止</option>
           </select>
           <span class="mono-sub" id="piano-last-input">鍵盤待機中</span>
         </div>
@@ -357,35 +380,35 @@
       <div class="live-split">
         <div class="card" style="display:flex;flex-direction:column;gap:14px;">
           <div class="card-head">
-            <h2 class="panel-heading">自己打鍵分離・先読み待機 ＆ 左右ペダル</h2>
-            <span class="mono-sub" id="piano-perception-meta">自己打鍵分離フィルター有効</span>
+            <h2 class="panel-heading">自己打鍵分離・指先ガード ＆ 両ペダル</h2>
+            <span class="mono-sub" id="piano-perception-meta">指先±2半音衝突ゼロ・自己打鍵遮断有効</span>
           </div>
 
           <div class="pedal-gauges" aria-label="ピアノ物理ペダル配置：左UNA CORDA・右DAMPER">
             <div class="pedal-box">
               <div class="pedal-head">
                 <span>左ペダル UNA CORDA (CC#67)</span>
-                <strong id="piano-p67-val">0</strong>
+                <strong id="piano-p67-val">26</strong>
               </div>
               <div class="pedal-track">
                 <div class="pedal-half-zone"></div>
-                <div class="pedal-fill-67" id="piano-p67-fill"></div>
+                <div class="pedal-fill-67" id="piano-p67-fill" style="width:20%;"></div>
               </div>
             </div>
             <div class="pedal-box">
               <div class="pedal-head">
                 <span>右ペダル DAMPER (CC#64)</span>
-                <strong id="piano-p64-val">0</strong>
+                <strong id="piano-p64-val">54</strong>
               </div>
               <div class="pedal-track">
                 <div class="pedal-half-zone"></div>
-                <div class="pedal-fill-64" id="piano-p64-fill"></div>
+                <div class="pedal-fill-64" id="piano-p64-fill" style="width:42%;"></div>
               </div>
             </div>
           </div>
 
           <details class="mobile-accordion" open>
-            <summary class="mobile-accordion-summary">自己打鍵分離・先読み待機メトリクス</summary>
+            <summary class="mobile-accordion-summary">自己打鍵遮断・指先衝突回避メトリクス</summary>
             <div class="metric-grid-2" style="padding-top:8px;">
               <div class="metric-tile">
                 <div class="metric-k">自己打鍵キャンセル済</div>
@@ -396,12 +419,12 @@
                 <div class="metric-v" id="piano-voices-val">0 / 30 音</div>
               </div>
               <div class="metric-tile">
-                <div class="metric-k">先読み投機的ドラフト</div>
-                <div class="metric-v" id="piano-spec-val">待機中</div>
+                <div class="metric-k">Fast Loop 重音応答</div>
+                <div class="metric-v" id="piano-spec-val">&lt; 15 ms</div>
               </div>
               <div class="metric-tile">
-                <div class="metric-k">フレーズ終止検知</div>
-                <div class="metric-v" id="piano-breath-val">0%</div>
+                <div class="metric-k">指先衝突回避 / 停止着地</div>
+                <div class="metric-v" id="piano-breath-val">0 件</div>
                 <div class="breath-track"><div class="breath-fill" id="piano-breath-fill"></div></div>
               </div>
             </div>
@@ -410,19 +433,19 @@
 
         <div class="card" style="display:flex;flex-direction:column;gap:14px;">
           <div class="card-head">
-            <div class="tablist" role="tablist" aria-label="ピアノ対話 譜面・論理思考トレース切替" style="margin-bottom:0;border-bottom:none;">
-              <button class="tab-btn" id="tab-piano-score" type="button" role="tab" aria-selected="true" aria-controls="panel-piano-score">ピアノ対話 大譜表 ＆ 4候補</button>
+            <div class="tablist" role="tablist" aria-label="譜面・論理思考トレース切替" style="margin-bottom:0;border-bottom:none;">
+              <button class="tab-btn" id="tab-piano-score" type="button" role="tab" aria-selected="true" aria-controls="panel-piano-score">同時並走 大譜表 ＆ 4候補</button>
               <button class="tab-btn" id="tab-piano-trace" type="button" role="tab" aria-selected="false" aria-controls="panel-piano-trace">論理思考トレース (6段階)</button>
             </div>
             <div class="action-toolbar">
               <span class="mono-sub" id="piano-hero-cand-label">表示中: 採用候補</span>
-              <button class="btn compact" id="btn-piano-audition" type="button">表示候補を試聴</button>
+              <button class="btn compact" id="btn-piano-audition" type="button">表示フレーズを試聴</button>
             </div>
           </div>
 
           <div id="panel-piano-score" role="tabpanel" aria-labelledby="tab-piano-score">
             <div class="hero-staff-wrap">
-              <div class="vex-score-host" id="canvas-piano-hero-staff" aria-label="ピアノ対話 リアルタイム大譜表"></div>
+              <div class="vex-score-host" id="canvas-piano-hero-staff" aria-label="鍵盤並走 リアルタイム大譜表"></div>
             </div>
 
             <div class="cand-cards-row" id="piano-cand-cards" style="margin-top:14px;">
@@ -453,10 +476,10 @@
             <div class="trace-grid">
               <div class="trace-stage" data-trace-slot="1">
                 <div class="trace-stage-head">
-                  <span class="trace-stage-code">1. 音響・打鍵知覚</span>
+                  <span class="trace-stage-code">1. 単旋律・打鍵知覚</span>
                   <span class="trace-stage-meta" id="piano-tr-l1-meta">待機中</span>
                 </div>
-                <div class="trace-stage-body" id="piano-tr-l1-body">音名・打鍵分離・終止検知を待機しています。</div>
+                <div class="trace-stage-body" id="piano-tr-l1-body">単旋律ピッチ・打鍵分離状態を待機しています。</div>
                 <div class="trace-stage-sub" id="piano-tr-l1-sub">自己打鍵キャンセル: 0件</div>
               </div>
               <div class="trace-stage" data-trace-slot="2">
@@ -464,20 +487,20 @@
                   <span class="trace-stage-code">2. 文脈トークン圧縮</span>
                   <span class="trace-stage-meta" id="piano-tr-tok-meta">-- → -- tok</span>
                 </div>
-                <div class="trace-stage-body" id="piano-tr-tok-body">圧縮文脈はターン実行後に表示されます。</div>
+                <div class="trace-stage-body" id="piano-tr-tok-body">圧縮文脈は入力後に表示されます。</div>
                 <div class="trace-stage-sub" id="piano-tr-tok-sub">節約率: --%</div>
               </div>
               <div class="trace-stage full-span" data-trace-slot="3">
                 <div class="trace-stage-head">
-                  <span class="trace-stage-code">3. 和声・声部設計</span>
-                  <span class="trace-stage-meta" id="piano-tr-l2-meta">第1幕 / --</span>
+                  <span class="trace-stage-code">3. Deep LLM 和声引力設計</span>
+                  <span class="trace-stage-meta" id="piano-tr-l2-meta">第1層 / --</span>
                 </div>
-                <div class="trace-stage-body" id="piano-tr-l2-body">音楽的仮説（声部・和声機能・ペダル方針）はターン後に記録されます。</div>
+                <div class="trace-stage-body" id="piano-tr-l2-body">和声進行・ボイシング・両ペダル方針は並走更新されます。</div>
                 <div class="trace-stage-sub" id="piano-tr-l2-sub">CC#67 / CC#64 方針待機</div>
               </div>
               <div class="trace-stage full-span" data-trace-slot="4">
                 <div class="trace-stage-head">
-                  <span class="trace-stage-code">4. 4候補並列採点</span>
+                  <span class="trace-stage-code">4. 和声ボイシング比較監査</span>
                   <span class="trace-stage-meta" id="piano-tr-l3-meta">4候補並列比較</span>
                 </div>
                 <div class="trace-cand-list">
@@ -489,7 +512,7 @@
               </div>
               <div class="trace-stage" data-trace-slot="5">
                 <div class="trace-stage-head">
-                  <span class="trace-stage-code">5. 和声リアライザー補正</span>
+                  <span class="trace-stage-code">5. 指先保護・短2度ゼロ監査</span>
                   <span class="trace-stage-meta" id="piano-tr-rz-meta">単音・不協和音補正</span>
                 </div>
                 <div class="trace-stage-body" id="piano-tr-rz-body">和声リアライザー差分を待機しています。</div>
@@ -497,11 +520,11 @@
               </div>
               <div class="trace-stage" data-trace-slot="6">
                 <div class="trace-stage-head">
-                  <span class="trace-stage-code">6. 応答レイテンシ内訳</span>
+                  <span class="trace-stage-code">6. 並走レイテンシ内訳</span>
                   <span class="trace-stage-meta" id="piano-tr-tm-meta">合計 -- ms</span>
                 </div>
-                <div class="trace-stage-body" id="piano-tr-tm-body">知覚 / RTT / GPU推論 / 先読み補正の内訳</div>
-                <div class="trace-stage-sub" id="piano-tr-tm-sub">推論先: --</div>
+                <div class="trace-stage-body" id="piano-tr-tm-body">Fast Loop / RTT / Deep LLM / 先読み補正の内訳</div>
+                <div class="trace-stage-sub" id="piano-tr-tm-sub">監督先: --</div>
               </div>
             </div>
           </div>
@@ -517,14 +540,14 @@
     <section class="mode-workspace" id="view-notagen" role="tabpanel" aria-labelledby="mode-tab-notagen" hidden>
       <div class="card hero-header-card">
         <div class="card-head">
-          <h2 class="panel-heading">NotaGen / 作曲専用AI 一からリアルタイム生成ライブデモ</h2>
+          <h2 class="panel-heading">NotaGen / 作曲専用AI 単旋律モチーフから一から自動展開</h2>
           <span class="mono-sub" id="ng-status-pill">待機中 / RTX 3070 VRAM安全管理 有効</span>
         </div>
 
         <div class="notagen-form-grid">
           <div class="field-group span-2">
             <label class="field-label" for="inp-ng-prompt">楽曲コンセプト / 日本語演奏指示</label>
-            <textarea class="field field-textarea" id="inp-ng-prompt" rows="2">静かな問いかけから始まり、中盤で和声的に高揚し、ウナ・コルダで静かに閉じる作品</textarea>
+            <textarea class="field field-textarea" id="inp-ng-prompt" rows="2">単旋律の静かな提示から始まり、中盤で借用和音と対旋律で高揚し、ウナ・コルダで静かに閉じる作品</textarea>
           </div>
           <div class="field-group">
             <label class="field-label" for="sel-ng-backend">生成エンジン</label>
@@ -549,7 +572,7 @@
             </select>
           </div>
           <div class="field-group">
-            <label class="field-label" for="inp-ng-seed">最初の種モチーフ (音名またはMIDI)</label>
+            <label class="field-label" for="inp-ng-seed">最初の単旋律モチーフ (音名またはMIDI)</label>
             <input class="field" id="inp-ng-seed" type="text" value="D4 F4 A4 G4" placeholder="例: D4 F4 A4 G4" />
           </div>
           <div class="field-group">
@@ -630,7 +653,7 @@ K:Dm
     </section>
 
     <!-- ================================================================ -->
-    <!-- MODE [4]: CURATED 100-PIECE LIBRARY & TIME-MACHINE ARCHIVE        -->
+    <!-- MODE [4]: CURATED 100-PIECE LIBRARY & SOLO/LAYER COMPARISON      -->
     <!-- ================================================================ -->
     <section class="mode-workspace" id="view-library" role="tabpanel" aria-labelledby="mode-tab-library" hidden>
       <div class="studio-body">
@@ -645,8 +668,8 @@ K:Dm
             <div class="filter-pills">
               <button class="btn compact filter-btn active" data-filter="all" type="button">全100曲</button>
               <button class="btn compact filter-btn" data-filter="mp3" type="button">高音質MP3 (10)</button>
-              <button class="btn compact filter-btn" data-filter="cello" type="button">チェロ共演</button>
-              <button class="btn compact filter-btn" data-filter="piano" type="button">ピアノ共演</button>
+              <button class="btn compact filter-btn" data-filter="cello" type="button">並走A (50)</button>
+              <button class="btn compact filter-btn" data-filter="piano" type="button">並走B (50)</button>
             </div>
             <div class="filter-controls">
               <label class="sr-only" for="style-select">様式フィルター</label>
@@ -664,7 +687,7 @@ K:Dm
             <div class="deck-title-row">
               <div>
                 <h2 class="work-title" id="work-title">作品を選択してください</h2>
-                <div class="work-subtitle" id="work-subtitle">Disklavier Auto 100-Piece Archive</div>
+                <div class="work-subtitle" id="work-subtitle">Disklavier Auto 単旋律・同時並行ポリフォニー作品集</div>
               </div>
               <div class="vu-box">
                 <span>出力</span>
@@ -676,6 +699,7 @@ K:Dm
             <div class="deck-controls">
               <button class="btn primary-fill" id="btn-play" type="button">再生</button>
               <button class="btn" id="btn-stop" type="button">停止</button>
+              <button class="btn active" id="btn-lib-solo-toggle" type="button" aria-pressed="false">AI同時重音: ON (聴き比べ)</button>
               <div class="seek-wrap">
                 <input class="seek-slider" id="seek-slider" type="range" min="0" max="1000" value="0" aria-label="タイムマシン再生位置シークバー" />
                 <span class="time-readout" id="time-readout">0:00.0 / 0:00.0</span>
@@ -759,10 +783,10 @@ K:Dm
 
     <!-- Fixed Mobile Bottom Navigation Bar (56px height, >=48x48px tap targets) -->
     <nav class="mobile-bottom-nav" role="tablist" aria-label="モバイルモード切替">
-      <button class="mobile-nav-btn" type="button" role="tab" aria-selected="true" data-mode-view="cello">チェロ対話</button>
-      <button class="mobile-nav-btn" type="button" role="tab" aria-selected="false" data-mode-view="piano">ピアノ対話</button>
-      <button class="mobile-nav-btn" type="button" role="tab" aria-selected="false" data-mode-view="notagen">一から作曲</button>
-      <button class="mobile-nav-btn" type="button" role="tab" aria-selected="false" data-mode-view="library">デモ試聴</button>
+      <button class="mobile-nav-btn" type="button" role="tab" aria-selected="true" data-mode-view="parallel">同時並走</button>
+      <button class="mobile-nav-btn" type="button" role="tab" aria-selected="false" data-mode-view="piano">鍵盤・再解釈</button>
+      <button class="mobile-nav-btn" type="button" role="tab" aria-selected="false" data-mode-view="notagen">自動展開</button>
+      <button class="mobile-nav-btn" type="button" role="tab" aria-selected="false" data-mode-view="library">Solo比較</button>
     </nav>
 
     <!-- ================================================================ -->
@@ -776,16 +800,16 @@ K:Dm
         </div>
         <div class="help-list">
           <div class="help-box">
-            <strong>[1] チェロ対話モード:</strong> AKG C519ML + UR22（実機）または仮想チェロのフレーズに対し、MIDI-GPT CPU伴奏と6並列ワーカーが呼吸・終止を検知して応答します。左が UNA CORDA (CC#67)、右が DAMPER (CC#64) です。
+            <strong>[1] 単旋律・同時並走スタジオ:</strong> Disklavier USB-MIDI で弾いた1本の単旋律に対し、Fast Loop が15ms未満で低音バス・内声アルペジオ・対旋律・両ペダル（左 UNA CORDA CC#67 / 右 DAMPER CC#64）を同時並行で重ねます。
           </div>
           <div class="help-box">
-            <strong>[2] ピアノ対話モード:</strong> 画面鍵盤のクリック、PCキーボード (<code>A W S E D F T G Y H U J K</code>)、または Disklavier の生打鍵に対し、Anticipatory Transformer (128M FP16) と自己打鍵分離でリアルタイムに掛け合います。
+            <strong>[2] 鍵盤衝突ガード・3回反復再解釈:</strong> 人間が押下中の鍵盤および前後±2半音を保護ロックして指先衝突をゼロにし、同じ単旋律を繰り返すたびに Deep Loop のローカル LLM が借用和音・対旋律へと再解釈を進めます。
           </div>
           <div class="help-box">
-            <strong>[3] NotaGen / LLM 作曲ライブ:</strong> RTX 3070 (8GB VRAM) の動的マネージャが Ollama を安全に退避させて NotaGen-Small へ8GBを割り当て、前楽節（半終止）→後楽節（完全終止）のABC記譜を1小節ずつ即時生成・演奏します。
+            <strong>[3] NotaGen / LLM 自動展開:</strong> RTX 3070 の動的VRAM管理で単旋律モチーフから多声楽曲を1小節ずつ逐次生成・演奏します。
           </div>
           <div class="help-box">
-            <strong>実機Disklavier推奨設定:</strong> 本体メニューで <strong>Delay In = OFF</strong>。緊急停止は右上の <strong>PANIC 全消音</strong> または <code>Esc</code> キー、舞台投影クリーン表示は <code>F10</code> キーです。
+            <strong>実機Disklavier推奨設定:</strong> 本体メニューで <strong>Delay In = OFF</strong>。緊急停止は <strong>PANIC 全消音</strong> または <code>Esc</code> キー、舞台投影クリーン表示は <code>F10</code> キーです。
           </div>
         </div>
       </div>

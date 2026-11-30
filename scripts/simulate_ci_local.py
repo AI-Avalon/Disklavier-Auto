@@ -102,6 +102,8 @@ def main() -> int:
     ]
     if (ROOT / "tests" / "test_parallel_and_notagen.py").exists():
         test_files = [*test_files, "tests/test_parallel_and_notagen.py"]
+    if (ROOT / "tests" / "test_parallel_layering.py").exists():
+        test_files = [*test_files, "tests/test_parallel_layering.py"]
 
     print("[CI-SIM 1/3] Running CI pytest suite with heavy/hardware packages blocked...")
     rc = pytest.main(["-v", *test_files])

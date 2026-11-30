@@ -4,7 +4,7 @@ turn_id: 6
 mode: "cello"
 adopted_candidate: "B"
 total_score: 95.43
-token_compression_pct: 58.6
+token_compression_pct: 58.2
 tags: [stage-session, musicality-critic, dual-pedal]
 ---
 
@@ -16,7 +16,7 @@ tags: [stage-session, musicality-critic, dual-pedal]
 ## 人間フレーズ知覚 ＆ TokenEconomizer 圧縮
 - **人間音列**: `A3→D4→F4→A4→G4→F4` (staccato)
 - **和声進行設計**: `BbM7 -> Gm11 -> A7sus4 -> A7b9` (`D_minor`)
-- **TokenEconomizer 削減率**: `58.6%` (`555 -> 230` tokens)
+- **TokenEconomizer 削減率**: `58.2%` (`550 -> 230` tokens)
 - **両ペダル制御**: Damper CC#64 `0..98` (repedals=1) / Una Corda CC#67 `0..22`
 
 ## 4候補 音楽性監査 (MusicalityCritic 6-Axis)

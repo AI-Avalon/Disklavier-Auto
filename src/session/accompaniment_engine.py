@@ -16,7 +16,7 @@ import asyncio
 import time
 from typing import Any, Callable, Dict, List
 
-from src.audio.c519ml_monitor import C519MLAudioMonitor
+from archive.legacy_cello.c519ml_monitor import C519MLAudioMonitor
 from src.safety.disklavier_safety_guard import DisklavierSafetyGuard
 from src.telemetry.telemetry_store import TelemetryStore
 

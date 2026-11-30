@@ -901,23 +901,27 @@ def run_audit(round_num: int = 1, update_docs_images: bool = False, quick: bool 
                     page.screenshot(path=str(p_wd))
                     screenshots["web_demo_1920x1080"] = str(p_wd)
 
-            # Offline Mode 1 Cello Logic Trace & Mode 2 Piano test inside static bundle
-            page.click("#mode-tab-cello")
+            # Offline Mode 1 Parallel Simultaneous Layering & Mode 2 Piano test inside static bundle
+            page.click("#mode-tab-parallel")
             time.sleep(0.2)
-            page.click("#tab-cello-trace")
+            page.click("#btn-solo-toggle")
+            time.sleep(0.15)
+            page.click("#btn-solo-toggle")
+            time.sleep(0.15)
+            page.click("#tab-parallel-trace")
             time.sleep(0.2)
             wd_trace_ok = page.evaluate(
                 """() => {
-                    const p = document.getElementById('panel-cello-trace');
+                    const p = document.getElementById('panel-parallel-trace');
                     if (!p || p.hidden) return false;
-                    return ['cello-tr-l1-body', 'cello-tr-tok-body', 'cello-tr-l2-body', 'cello-tr-c-A', 'cello-tr-rz-body', 'cello-tr-tm-body']
+                    return ['parallel-tr-l1-body', 'parallel-tr-tok-body', 'parallel-tr-l2-body', 'parallel-tr-c-A', 'parallel-tr-rz-body', 'parallel-tr-tm-body']
                         .every((id) => (document.getElementById(id)?.textContent || '').trim().length > 0);
                 }"""
             )
             functional_checks["web_demo_logic_trace"] = bool(wd_trace_ok)
             if not wd_trace_ok:
                 violations.append("web-demo Logic Trace 6-stage panel failed to render cleanly")
-            page.click("#tab-cello-score")
+            page.click("#tab-parallel-score")
             time.sleep(0.15)
             page.click("#mode-tab-piano")
             time.sleep(0.25)
@@ -931,7 +935,7 @@ def run_audit(round_num: int = 1, update_docs_images: bool = False, quick: bool 
 
             page.set_viewport_size({"width": 1920, "height": 1080})
             page.goto(f"{stage_url}/studio", wait_until="domcontentloaded")
-            page.wait_for_function("document.querySelectorAll('#cello-cand-cards .cand-pick-card').length === 4", timeout=12000)
+            page.wait_for_function("document.querySelectorAll('#parallel-cand-cards .cand-pick-card').length === 4", timeout=12000)
             time.sleep(0.25)
 
             # Art Direction checklist checks: Web fonts, Skip-link, Modal focus/Escape, prefers-reduced-motion
@@ -993,13 +997,13 @@ def run_audit(round_num: int = 1, update_docs_images: bool = False, quick: bool 
             if not rm_ok:
                 violations.append(f"prefers-reduced-motion check failed: transitionDuration={rm_dur}s")
 
-            # Mode 1: Cello Dialogue + 5s Card Stability Check (Rule 4) + Rejected Candidate + Export Toast + Logic Trace
-            init_cand_lbl = page.locator("#cello-hero-cand-label").inner_text()
-            functional_checks["initial_adopted_selected"] = "採用候補" in init_cand_lbl
+            # Mode 1: Parallel Layering + 5s Card Stability Check (Rule 4) + Rejected Candidate + Export Toast + Logic Trace
+            init_cand_lbl = page.locator("#parallel-hero-cand-label").inner_text()
+            functional_checks["initial_adopted_selected"] = "採用" in init_cand_lbl
             if not functional_checks["initial_adopted_selected"]:
                 violations.append(f"/studio initial load did not select adopted candidate: {init_cand_lbl}")
-            geometry_reports.append(_check_layout_geometry(page, "studio_mode1_cello_1920x1080"))
-            stability_report = _check_card_stability(page, "studio_mode1_cello", "#cello-cand-cards", wait_s=1.2 if quick else 5.0)
+            geometry_reports.append(_check_layout_geometry(page, "studio_mode1_parallel_1920x1080"))
+            stability_report = _check_card_stability(page, "studio_mode1_parallel", "#parallel-cand-cards", wait_s=1.2 if quick else 5.0)
             functional_checks["card_stability"] = stability_report
             if stability_report["swaps"] > 0 or stability_report["recreated"] > 0 or stability_report["cls"] >= 0.01:
                 violations.append(f"Rule 4 card stability violation: {stability_report}")
@@ -1008,29 +1012,37 @@ def run_audit(round_num: int = 1, update_docs_images: bool = False, quick: bool 
             screenshots["studio_mode1_cello"] = str(p_m1)
             screenshots["desktop_mode1_cello"] = str(p_m1)
 
-            if page.locator("#cello-cand-cards .cand-pick-card.rejected").count() > 0:
-                page.locator("#cello-cand-cards .cand-pick-card.rejected").first.click()
+            # Solo comparison toggle check on Mode 1
+            page.click("#btn-solo-toggle")
+            time.sleep(0.2)
+            solo_txt = page.locator("#btn-solo-toggle").inner_text()
+            functional_checks["solo_toggle_ok"] = "Solo" in solo_txt
+            page.click("#btn-solo-toggle")
+            time.sleep(0.15)
+
+            if page.locator("#parallel-cand-cards .cand-pick-card.rejected").count() > 0:
+                page.locator("#parallel-cand-cards .cand-pick-card.rejected").first.click()
                 time.sleep(0.22)
                 geometry_reports.append(_check_layout_geometry(page, "studio_mode1_rejected_1920x1080"))
-                if page.locator("#cello-cand-cards .cand-pick-card.adopted").count() > 0:
-                    page.locator("#cello-cand-cards .cand-pick-card.adopted").first.click()
+                if page.locator("#parallel-cand-cards .cand-pick-card.adopted").count() > 0:
+                    page.locator("#parallel-cand-cards .cand-pick-card.adopted").first.click()
                     time.sleep(0.18)
 
-            page.click("#btn-cello-save")
-            page.wait_for_function("!document.getElementById('cello-export-toast')?.hidden", timeout=15000)
+            page.click("#btn-parallel-save")
+            page.wait_for_function("!document.getElementById('parallel-export-toast')?.hidden", timeout=15000)
             time.sleep(0.15)
             geometry_reports.append(_check_layout_geometry(page, "studio_toast_state_1920x1080"))
-            if page.locator("#cello-export-toast-close").count() > 0:
-                page.click("#cello-export-toast-close")
+            if page.locator("#parallel-export-toast-close").count() > 0:
+                page.click("#parallel-export-toast-close")
                 time.sleep(0.1)
 
-            page.click("#tab-cello-trace")
+            page.click("#tab-parallel-trace")
             time.sleep(0.2)
             studio_trace_ok = page.evaluate(
                 """() => {
-                    const p = document.getElementById('panel-cello-trace');
+                    const p = document.getElementById('panel-parallel-trace');
                     if (!p || p.hidden) return false;
-                    return ['cello-tr-l1-body', 'cello-tr-tok-body', 'cello-tr-l2-body', 'cello-tr-c-A', 'cello-tr-rz-body', 'cello-tr-tm-body']
+                    return ['parallel-tr-l1-body', 'parallel-tr-tok-body', 'parallel-tr-l2-body', 'parallel-tr-c-A', 'parallel-tr-rz-body', 'parallel-tr-tm-body']
                         .every((id) => (document.getElementById(id)?.textContent || '').trim().length > 0);
                 }"""
             )
@@ -1041,7 +1053,7 @@ def run_audit(round_num: int = 1, update_docs_images: bool = False, quick: bool 
             p_lt = out_dir / "logic_trace_inspector.png"
             page.screenshot(path=str(p_lt))
             screenshots["logic_trace_inspector"] = str(p_lt)
-            page.click("#tab-cello-score")
+            page.click("#tab-parallel-score")
             time.sleep(0.15)
 
             # Mode 2: Piano Dialogue + interactive piano key canvas click
@@ -1102,7 +1114,7 @@ def run_audit(round_num: int = 1, update_docs_images: bool = False, quick: bool 
             # Check Studio Modes 1, 2, 3, 4 at 1366x768 laptop resolution
             page.set_viewport_size({"width": 1366, "height": 768})
             for mtab, gname in (
-                ("#mode-tab-cello", "studio_mode1_cello_1366x768"),
+                ("#mode-tab-parallel", "studio_mode1_parallel_1366x768"),
                 ("#mode-tab-piano", "studio_mode2_piano_1366x768"),
                 ("#mode-tab-notagen", "studio_mode3_notagen_1366x768"),
                 ("#mode-tab-library", "studio_mode4_library_1366x768"),
@@ -1110,7 +1122,7 @@ def run_audit(round_num: int = 1, update_docs_images: bool = False, quick: bool 
                 page.click(mtab)
                 time.sleep(0.25)
                 geometry_reports.append(_check_layout_geometry(page, gname))
-                if mtab == "#mode-tab-cello":
+                if mtab == "#mode-tab-parallel":
                     p_1366 = out_dir / "studio_mode1_cello_1366x768.png"
                     page.screenshot(path=str(p_1366))
                     screenshots["studio_mode1_cello_1366x768"] = str(p_1366)
@@ -1171,18 +1183,18 @@ def run_audit(round_num: int = 1, update_docs_images: bool = False, quick: bool 
             hi_page = hi_ctx.new_page()
             _attach_error_listeners(hi_page, errors)
             hi_page.goto(f"{stage_url}/studio", wait_until="domcontentloaded")
-            hi_page.wait_for_function("document.querySelectorAll('#cello-cand-cards .cand-pick-card').length === 4", timeout=12000)
-            hi_page.wait_for_selector("#canvas-cello-hero-staff svg.grand-staff-svg", timeout=8000)
+            hi_page.wait_for_function("document.querySelectorAll('#parallel-cand-cards .cand-pick-card').length === 4", timeout=12000)
+            hi_page.wait_for_selector("#canvas-parallel-hero-staff svg.grand-staff-svg", timeout=8000)
             time.sleep(0.3)
             p_gs_ok = out_dir / "audit_grand_staff_closeup.png"
-            hi_page.locator("#canvas-cello-hero-staff").screenshot(path=str(p_gs_ok))
+            hi_page.locator("#canvas-parallel-hero-staff").screenshot(path=str(p_gs_ok))
             screenshots["audit_grand_staff_closeup"] = str(p_gs_ok)
 
-            if hi_page.locator("#cello-cand-cards .cand-pick-card.rejected").count() > 0:
-                hi_page.locator("#cello-cand-cards .cand-pick-card.rejected").first.click()
+            if hi_page.locator("#parallel-cand-cards .cand-pick-card.rejected").count() > 0:
+                hi_page.locator("#parallel-cand-cards .cand-pick-card.rejected").first.click()
                 time.sleep(0.25)
                 p_gs_rej = out_dir / "audit_grand_staff_rejected_closeup.png"
-                hi_page.locator("#canvas-cello-hero-staff").screenshot(path=str(p_gs_rej))
+                hi_page.locator("#canvas-parallel-hero-staff").screenshot(path=str(p_gs_rej))
                 screenshots["audit_grand_staff_rejected_closeup"] = str(p_gs_rej)
             hi_ctx.close()
 
@@ -1207,11 +1219,11 @@ def run_audit(round_num: int = 1, update_docs_images: bool = False, quick: bool 
 
             # D2. Live /studio All 4 Modes on Mobile (390x844)
             mob_page.goto(f"{stage_url}/studio", wait_until="domcontentloaded")
-            mob_page.wait_for_function("document.querySelectorAll('#cello-cand-cards .cand-pick-card').length === 4", timeout=12000)
+            mob_page.wait_for_function("document.querySelectorAll('#parallel-cand-cards .cand-pick-card').length === 4", timeout=12000)
             time.sleep(0.3)
 
             for m_key, sc_key in (
-                ("cello", "mobile_mode1_cello"),
+                ("parallel", "mobile_mode1_cello"),
                 ("piano", "mobile_mode2_piano"),
                 ("notagen", "mobile_mode3_notagen"),
                 ("library", "mobile_mode4_library"),
@@ -1224,20 +1236,20 @@ def run_audit(round_num: int = 1, update_docs_images: bool = False, quick: bool 
                 screenshots[sc_key] = str(p_mob)
 
             # Mobile Logic Trace Inspector + Help Modal + Rejected Candidate + Grand Staff closeup (390x844)
-            mob_page.click(".mobile-nav-btn[data-mode-view='cello']")
+            mob_page.click(".mobile-nav-btn[data-mode-view='parallel']")
             time.sleep(0.22)
-            if mob_page.locator("#canvas-cello-hero-staff").count() > 0:
-                mob_page.locator("#canvas-cello-hero-staff").scroll_into_view_if_needed()
+            if mob_page.locator("#canvas-parallel-hero-staff").count() > 0:
+                mob_page.locator("#canvas-parallel-hero-staff").scroll_into_view_if_needed()
                 time.sleep(0.2)
                 p_mgs = out_dir / "mobile_grand_staff_390x844.png"
-                mob_page.locator("#canvas-cello-hero-staff").screenshot(path=str(p_mgs))
+                mob_page.locator("#canvas-parallel-hero-staff").screenshot(path=str(p_mgs))
                 screenshots["mobile_grand_staff_390x844"] = str(p_mgs)
-            if mob_page.locator("#cello-cand-cards .cand-pick-card.rejected").count() > 0:
-                mob_page.locator("#cello-cand-cards .cand-pick-card.rejected").first.click()
+            if mob_page.locator("#parallel-cand-cards .cand-pick-card.rejected").count() > 0:
+                mob_page.locator("#parallel-cand-cards .cand-pick-card.rejected").first.click()
                 time.sleep(0.22)
                 geometry_reports.append(_check_layout_geometry(mob_page, "mobile_mode1_rejected_390x844"))
-                if mob_page.locator("#cello-cand-cards .cand-pick-card.adopted").count() > 0:
-                    mob_page.locator("#cello-cand-cards .cand-pick-card.adopted").first.click()
+                if mob_page.locator("#parallel-cand-cards .cand-pick-card.adopted").count() > 0:
+                    mob_page.locator("#parallel-cand-cards .cand-pick-card.adopted").first.click()
                     time.sleep(0.18)
 
             mob_page.click("#btn-help")
@@ -1246,21 +1258,21 @@ def run_audit(round_num: int = 1, update_docs_images: bool = False, quick: bool 
             mob_page.keyboard.press("Escape")
             time.sleep(0.15)
 
-            mob_page.click("#tab-cello-trace")
+            mob_page.click("#tab-parallel-trace")
             time.sleep(0.22)
             geometry_reports.append(_check_layout_geometry(mob_page, "mobile_logic_trace_390x844"))
             p_mlt = out_dir / "mobile_logic_trace_390x844.png"
             mob_page.screenshot(path=str(p_mlt))
             screenshots["mobile_logic_trace_390x844"] = str(p_mlt)
-            mob_page.click("#tab-cello-score")
+            mob_page.click("#tab-parallel-score")
             time.sleep(0.15)
 
             # Ultra-narrow 320px Smartphone Reflow Check (anything-frontend-art-direction 320px floor)
             mob_page.set_viewport_size({"width": 320, "height": 640})
             time.sleep(0.22)
-            mob_page.click(".mobile-nav-btn[data-mode-view='cello']")
+            mob_page.click(".mobile-nav-btn[data-mode-view='parallel']")
             time.sleep(0.25)
-            geometry_reports.append(_check_layout_geometry(mob_page, "mobile_narrow_cello_320x640"))
+            geometry_reports.append(_check_layout_geometry(mob_page, "mobile_narrow_parallel_320x640"))
             mob_page.click(".mobile-nav-btn[data-mode-view='library']")
             time.sleep(0.25)
             geometry_reports.append(_check_layout_geometry(mob_page, "mobile_narrow_library_320x640"))

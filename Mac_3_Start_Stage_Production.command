@@ -38,7 +38,7 @@ echo "  Remote URL     : ${DISKLAVIER_REMOTE_URL:-'(Mac Local Standalone)'}"
 echo "  Hybrid Mode    : AUTO (自宅RTX優先 / 遅延・断線時 Mac自動フェイルオーバー)"
 echo "  Field Recorder : ON (recordings/session_YYYYMMDD_HHMMSS/ へ黒箱全記録)"
 echo "  [本番チェック] : 1) Disklavier本体メニュー Delay In = OFF"
-echo "                   2) Steinberg UR22 Ch1(48V ON)=Cello / Ch2=Piano参照"
+echo "                   2) Disklavier USB-MIDI 1本接続 (同時並行ポリフォニー共鳴)"
 echo "                   3) 緊急全消音 = Esc キー / F10 = 舞台投影クリーン表示"
 echo "============================================================================"
 

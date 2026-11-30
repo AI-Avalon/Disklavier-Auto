@@ -236,6 +236,7 @@ class HybridInferenceClient:
         payload: Dict[str, Any],
         local_fallback_fn: Callable[[], Dict[str, Any]],
         allow_emergency_fallback: bool = True,
+        endpoint: str = "/api/v1/infer/deliberate",
     ) -> Dict[str, Any]:
         """
         Executes turn inference via Remote RTX 3070 with transparent failover to `local_fallback_fn`.
@@ -269,8 +270,9 @@ class HybridInferenceClient:
 
         t_req0 = time.perf_counter()
         try:
+            ep = endpoint if endpoint.startswith("/") else f"/{endpoint}"
             resp = self._session.post(
-                f"{url}/api/v1/infer/deliberate",
+                f"{url}{ep}",
                 json=payload,
                 headers=headers,
                 timeout=(min(1.0, timeout_s), timeout_s),

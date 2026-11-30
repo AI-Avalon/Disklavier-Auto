@@ -11,7 +11,7 @@ tags: [stage-session, musicality-critic, dual-pedal]
 # Stage Turn #10 (PIANO) — Adopted Candidate A (97.2 pts)
 
 ## 実演家メモ (L2 Deliberation)
-> ピアノD4→A4のレガートを検出。案DはA4とG#4が短2度衝突し濁るため捨て、案Aの両手和音D2-C6をウナ・コルダ＋踏替で置く。
+> ピアノD4→A4→G4→F4→E4→A4の連弾を検出。案Bは開離余白と内声推進力が劣るため捨て、案Aの両手D2-C6をウナ・コルダで置く。
 
 ## 人間フレーズ知覚 ＆ TokenEconomizer 圧縮
 - **人間音列**: `D4→A4→G4→F4→E4→A4` (legato)

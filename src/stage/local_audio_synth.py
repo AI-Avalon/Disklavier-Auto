@@ -26,7 +26,45 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
-from scipy.signal import fftconvolve, lfilter
+
+try:
+    from scipy.signal import fftconvolve, lfilter
+except Exception:  # pragma: no cover - fallback when scipy native binaries are blocked or absent
+
+    def fftconvolve(in1: np.ndarray, in2: np.ndarray, mode: str = "full") -> np.ndarray:
+        a = np.asarray(in1, dtype=np.float64)
+        b = np.asarray(in2, dtype=np.float64)
+        out_len = len(a) + len(b) - 1
+        nfft = 1 << (max(1, out_len - 1)).bit_length()
+        full = np.fft.irfft(np.fft.rfft(a, n=nfft) * np.fft.rfft(b, n=nfft), n=nfft)[:out_len]
+        if mode == "same":
+            start = (len(b) - 1) // 2
+            return full[start : start + len(a)]
+        if mode == "valid":
+            return full[len(b) - 1 : len(a)]
+        return full
+
+    def lfilter(b: Any, a: Any, x: np.ndarray) -> np.ndarray:
+        x_arr = np.asarray(x, dtype=np.float64)
+        b_arr = np.asarray(b, dtype=np.float64)
+        a_arr = np.asarray(a, dtype=np.float64)
+        b0 = b_arr / (a_arr[0] if abs(a_arr[0]) > 1e-12 else 1.0)
+        if len(a_arr) == 2 and len(b_arr) == 1 and abs(a_arr[1]) < 0.999:
+            # Fast exact-to-1e-12 1-pole impulse response convolution via NumPy rfft
+            pole = -float(a_arr[1] / (a_arr[0] if abs(a_arr[0]) > 1e-12 else 1.0))
+            k = min(len(x_arr), max(32, int(math.ceil(-24.0 / math.log(max(1e-6, abs(pole)))))))
+            ir = float(b0[0]) * (pole ** np.arange(k, dtype=np.float64))
+            return fftconvolve(x_arr, ir, mode="full")[: len(x_arr)]
+        y = np.zeros_like(x_arr, dtype=np.float64)
+        a_norm = a_arr / (a_arr[0] if abs(a_arr[0]) > 1e-12 else 1.0)
+        for n in range(len(x_arr)):
+            acc = 0.0
+            for j in range(min(len(b0), n + 1)):
+                acc += float(b0[j]) * float(x_arr[n - j])
+            for k in range(1, min(len(a_norm), n + 1)):
+                acc -= float(a_norm[k]) * float(y[n - k])
+            y[n] = acc
+        return y
 
 try:
     import sounddevice as sd

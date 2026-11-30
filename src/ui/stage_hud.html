@@ -667,63 +667,62 @@
       <div class="ctrl-group">
         <span class="stage-brand">DISKLAVIER STAGE HUD</span>
         <a class="btn compact" href="/studio">スタジオ画面へ</a>
-        <button class="btn compact active" id="btn-mode-cello" type="button">[1] チェロ対話</button>
-        <button class="btn compact" id="btn-mode-piano" type="button">[2] ピアノ対話</button>
+        <button class="btn compact active" id="btn-mode-piano" type="button">単旋律 同時並走 (USB-MIDI)</button>
+        <button class="btn compact" id="btn-hud-solo-toggle" type="button">AI重音: ON</button>
       </div>
       <div class="ctrl-group">
         <button class="btn primary-fill" id="btn-demo-toggle" type="button">デモ開始</button>
         <button class="btn compact active" id="btn-audio-toggle" type="button">PC音声: ON</button>
-        <button class="btn compact" id="btn-turn-now" type="button">今すぐ応答生成</button>
-        <button class="btn compact" id="btn-retake" type="button">別解釈で再生成</button>
-        <button class="btn compact" id="btn-calibrate" type="button">エコー較正</button>
-        <button class="btn compact" id="btn-reset" type="button">第1幕へ戻る</button>
+        <button class="btn compact" id="btn-turn-now" type="button">次の反復層へ進む</button>
+        <button class="btn compact" id="btn-retake" type="button">別和声で再解釈</button>
+        <button class="btn compact" id="btn-reset" type="button">第1層へ戻る</button>
         <button class="btn compact" id="btn-f10-toggle" type="button">舞台投影モード (F10)</button>
         <button class="btn compact vermilion" id="btn-panic" type="button">PANIC 全消音</button>
       </div>
     </header>
 
     <main id="main-content" tabindex="-1" style="display:flex;flex-direction:column;gap:18px;">
-    <!-- Zone A: Act Progression, Harmony & Large Factual Chamber Music Memo -->
+    <!-- Zone A: Evolution Arc, Harmony & Large Factual Director Memo -->
     <section class="zone-a">
       <div class="zone-a-top">
         <div class="act-arc" id="act-arc">
-          <span class="act-pill active" data-act="1">第1幕: 呈示</span>
-          <span class="act-pill" data-act="2">第2幕: 展開</span>
-          <span class="act-pill climax" data-act="3">第3幕: 頂点</span>
-          <span class="act-pill" data-act="4">第4幕: 終止</span>
+          <span class="act-pill active" data-act="1">第1層: 透明な五度</span>
+          <span class="act-pill" data-act="2">第2層: 借用和音再解釈</span>
+          <span class="act-pill climax" data-act="3">第3層: 半音内声・対旋律</span>
+          <span class="act-pill" data-act="4">終章: ウナ・コルダ余韻</span>
         </div>
         <div class="chord-readout">
-          <span class="chord-val" id="chord-val">Dm</span>
-          <span class="chord-roman" id="chord-roman">半終止（問いかけ）</span>
-          <span class="turn-meta" id="turn-meta">第0ターン · 6並列稼働</span>
+          <span class="chord-val" id="chord-val">Dm9</span>
+          <span class="chord-roman" id="chord-roman">第1層: 透明な五度と低音支え</span>
+          <span class="turn-meta" id="turn-meta">第0ターン · Fast + Deep 並走</span>
         </div>
       </div>
-      <div class="monologue-box" id="monologue-text">舞台待機中。デモ開始またはチェロ・ピアノの実演奏入力を検知すると、作曲根拠メモと四声大譜表が即時更新されます。</div>
+      <div class="monologue-box" id="monologue-text">舞台待機中。Disklavierの単旋律打鍵またはデモ開始により、低音バス・内声アルペジオ・対旋律と論理思考メモが同時並行で更新されます。</div>
     </section>
 
-    <!-- Zone B & C: Perception / Spatial Pedals + Large Hero Grand Staff & 4 Cards -->
+    <!-- Zone B & C: Fast/Deep Telemetry / Spatial Pedals + Large Hero Grand Staff & 4 Cards -->
     <section class="stage-main-grid">
       <div class="panel">
         <div class="panel-title-row">
-          <h2 class="panel-title">音響知覚・物理ペダル</h2>
+          <h2 class="panel-title">同時並走エンジン・物理ペダル</h2>
           <span class="sub-mono" id="hud-ws-status">WS 待機中</span>
         </div>
 
         <div class="metric-tiles">
           <div class="tile">
-            <div class="tile-k">検出音高 / F0</div>
-            <div class="tile-v" id="hud-f0">-- (-- Hz)</div>
+            <div class="tile-k">最新単旋律 / ルバート</div>
+            <div class="tile-v" id="hud-f0">-- (76 BPM)</div>
           </div>
           <div class="tile">
-            <div class="tile-k">NLMS エコー抑圧</div>
-            <div class="tile-v" id="hud-erle">+0.0 dB</div>
+            <div class="tile-k">指先保護(±2) / 自己打鍵遮断</div>
+            <div class="tile-v" id="hud-erle">0回 / 0音</div>
           </div>
           <div class="tile">
-            <div class="tile-k">並列生成 / L5ジッター</div>
+            <div class="tile-k">Fast並走 / L5ジッター</div>
             <div class="tile-v" id="hud-latency">-- ms</div>
           </div>
           <div class="tile">
-            <div class="tile-k">呼吸検知（発音待機）</div>
+            <div class="tile-k">Deep LLM 層進化密度</div>
             <div class="tile-v" id="hud-breath">0%</div>
             <div class="breath-bar"><div class="breath-fill" id="hud-breath-fill"></div></div>
           </div>
@@ -798,7 +797,7 @@
                 <span class="trace-stage-meta" id="hud-tr-l1-meta">待機中</span>
               </div>
               <div class="trace-stage-body" id="hud-tr-l1-body">音名・F0・コード・奏法・呼吸検知を待機しています。</div>
-              <div class="trace-stage-sub" id="hud-tr-l1-sub">NLMS エコー抑圧: -- dB</div>
+              <div class="trace-stage-sub" id="hud-tr-l1-sub">自己打鍵遮断: -- 音</div>
             </div>
             <div class="trace-stage">
               <div class="trace-stage-head">
@@ -855,10 +854,9 @@
         <label class="sr-only" for="sel-preset">演奏解釈プリセット</label>
         <span class="sub-mono" aria-hidden="true">演奏解釈プリセット:</span>
         <select class="field" id="sel-preset" aria-label="演奏解釈プリセット">
-          <option value="cello_low_legato">チェロ低音レガート・静的カンタービレ</option>
-          <option value="cello_leap_spiccato">チェロ跳躍スピッカート・対位法</option>
-          <option value="piano_chromatic_cadence">ピアノ半音階終止・半ペダル</option>
-          <option value="overtone_mud_clearance">中音域倍音クリアランス・透明声部</option>
+          <option value="piano_parallel_layering">単旋律 同時並行レイヤリング</option>
+          <option value="piano_3x_reharmonize">3回反復・LLMリハーモナイズ</option>
+          <option value="piano_chromatic_cadence">半音階内声・ハーフペダル終止</option>
         </select>
         <label class="sr-only" for="sel-hud-hybrid">推論接続モード</label>
         <select class="field" id="sel-hud-hybrid" aria-label="推論接続モード">
@@ -973,9 +971,9 @@
         const reasonJa = E ? E.formatTurnReasonJa(l1.turn_reason) : (l1.turn_reason || "--");
         setTxt(
           "hud-tr-l1-body",
-          `検出動機: ${hNotes} / 奏法: ${artJa} (ビブラート ${Math.round(l1.vibrato_cents || 0)} ct) / 呼吸: ${Math.round(Number(l1.breath_gauge || 0) * 100)}% (${reasonJa})`
+          `検出単旋律: ${hNotes} / 奏法: ${artJa}`
         );
-        setTxt("hud-tr-l1-sub", `NLMS エコー抑圧: +${Number(l1.nlms_erle_db || 0).toFixed(1)} dB / 自己打鍵抑制: ${l1.echo_suppressed_count || 0}件`);
+        setTxt("hud-tr-l1-sub", `自己打鍵抑制: ${l1.echo_suppressed_count || 0}件`);
 
         const rawTok = Number(tok.raw_tokens_est || 0);
         const compTok = Number(tok.compressed_tokens_est || 0);
@@ -1048,38 +1046,47 @@
         });
 
         const chords = intent.chord_progression || [];
-        const mainChord = chords[0] || intent.tonal_center || "Dm";
+        const par = s.parallel_engine || {};
+        const hf = par.harmonic_field || {};
+        const lp = hf.layer_plan || {};
+        const mainChord = hf.current_chord || chords[0] || intent.tonal_center || "Dm9";
         if ($("chord-val")) $("chord-val").textContent = E ? E.formatChordSymbol(mainChord) : mainChord;
-        if ($("chord-roman")) $("chord-roman").textContent = E ? E.formatPhraseFunctionJa(intent.phrase_function) : (intent.phrase_function || "半終止");
-        if ($("turn-meta")) $("turn-meta").textContent = `第${s.turn_id || 0}ターン · ${th.active_workers || 6}/${th.total_workers || 6} 並列稼働`;
-        if ($("monologue-text") && intent.monologue_ja) {
-          $("monologue-text").textContent = E ? E.formatMusicText(intent.monologue_ja) : intent.monologue_ja;
+        if ($("chord-roman")) $("chord-roman").textContent = hf.evolution_label_ja || (E ? E.formatPhraseFunctionJa(intent.phrase_function) : (intent.phrase_function || "第1層"));
+        if ($("turn-meta")) $("turn-meta").textContent = `第${s.turn_id || 0}ターン · 反復${hf.repetition_index || 1}回目 · Fast + Deep 並走`;
+        if ($("monologue-text")) {
+          const memoTxt = hf.monologue_ja || intent.monologue_ja;
+          if (memoTxt) $("monologue-text").textContent = E ? E.formatMusicText(memoTxt) : memoTxt;
         }
 
-        const isCello = s.mode !== "piano";
-        $("btn-mode-cello")?.classList.toggle("active", isCello);
-        $("btn-mode-piano")?.classList.toggle("active", !isCello);
+        $("btn-mode-piano")?.classList.toggle("active", true);
+        if ($("btn-hud-solo-toggle")) {
+          const solo = Boolean(s.solo_human_only);
+          $("btn-hud-solo-toggle").classList.toggle("vermilion", solo);
+          $("btn-hud-solo-toggle").textContent = solo ? "単旋律のみ (Solo)" : "AI重音: ON";
+        }
         $("btn-demo-toggle")?.classList.toggle("vermilion", Boolean(s.demo_enabled));
         if ($("btn-demo-toggle")) $("btn-demo-toggle").textContent = s.demo_enabled ? "デモ停止" : "デモ開始";
         $("btn-audio-toggle")?.classList.toggle("active", Boolean(s.monitor_audio));
         if ($("btn-audio-toggle")) $("btn-audio-toggle").textContent = `PC音声: ${s.monitor_audio ? "ON" : "OFF"}`;
 
         if ($("hud-f0")) {
-          const hz = p.f0_hz ? `${Number(p.f0_hz).toFixed(1)} Hz` : "-- Hz";
+          const bpm = Number(par.bpm || 76).toFixed(0);
           const nn = E ? E.formatNoteName(p.note_name || "--") : (p.note_name || "--");
-          $("hud-f0").textContent = `${nn} (${hz})`;
+          $("hud-f0").textContent = `${nn} (${bpm} BPM)`;
         }
-        if ($("hud-erle")) $("hud-erle").textContent = `+${Number(p.nlms_erle_db || 0).toFixed(1)} dB`;
+        if ($("hud-erle")) $("hud-erle").textContent = `${par.collisions_avoided || 0}回 / ${par.echo_suppressed_count || 0}音`;
         if ($("hud-latency")) {
-          const pcMs = Number(th.parallel_compose_ms || 0).toFixed(1);
+          const flMs = Number(par.fast_latency_ms || th.parallel_compose_ms || 0).toFixed(1);
           const jitMs = Number(th.l5_jitter_ms || 0).toFixed(1);
-          $("hud-latency").textContent = `${pcMs}ms / ${jitMs}ms`;
+          $("hud-latency").textContent = `${flMs}ms / ${jitMs}ms`;
         }
-        const bPct = Math.max(0, Math.min(100, Math.round(Number(p.breath_gauge || 0) * 100)));
-        if ($("hud-breath")) $("hud-breath").textContent = `${bPct}%`;
+        const avgLayerPct = Math.round(
+          ((Number(lp.bass_anchor_density || 0.7) + Number(lp.inner_harmony_density || 0.3) + Number(lp.counterpoint_obligato_density || 0.1)) / 3.0) * 100
+        );
+        if ($("hud-breath")) $("hud-breath").textContent = `${avgLayerPct}%`;
         if ($("hud-breath-fill")) {
-          $("hud-breath-fill").style.width = `${bPct}%`;
-          $("hud-breath-fill").classList.toggle("ready", Boolean(p.turn_ready));
+          $("hud-breath-fill").style.width = `${avgLayerPct}%`;
+          $("hud-breath-fill").classList.toggle("ready", (hf.repetition_index || 1) >= 2);
         }
 
         const p67 = Math.max(0, Math.min(127, Math.round(out.pedal_cc67 ?? p.pedal_cc67 ?? 0)));
@@ -1162,8 +1169,8 @@
         });
       });
 
-      $("btn-mode-cello")?.addEventListener("click", () => postJson("/api/stage/mode", { mode: "cello" }));
       $("btn-mode-piano")?.addEventListener("click", () => postJson("/api/stage/mode", { mode: "piano" }));
+      $("btn-hud-solo-toggle")?.addEventListener("click", () => postJson("/api/parallel/solo_toggle", { solo_human_only: !Boolean(latestState?.solo_human_only) }));
       $("btn-demo-toggle")?.addEventListener("click", () => postJson("/api/stage/demo", { enabled: !Boolean(latestState?.demo_enabled) }));
       $("btn-audio-toggle")?.addEventListener("click", () => postJson("/api/stage/audio_monitor", { enabled: !Boolean(latestState?.monitor_audio) }));
       $("btn-turn-now")?.addEventListener("click", () => postJson("/api/stage/turn", {}));

@@ -1,14 +1,14 @@
 # Disklavier-Auto 運用・技術ドキュメント Wiki
 
-YAMAHA Disklavier 自動演奏グランドピアノと人間の生演奏者（チェロ / ピアノ）が舞台上でリアルタイムに聴き合い、和声的・対位法的に共作するための舞台制御・AI推論システム **Disklavier-Auto** の公式ドキュメントです。
+YAMAHA Disklavier 自動演奏グランドピアノと人間のピアニストが **USB-MIDI 1本** で向き合い、人間が弾く単旋律に対して AI が同時並行で音と両ペダルを重ねていくリアルタイム共鳴システム **Disklavier-Auto（Piano-Only Simultaneous Polyphony × Concurrent LLM Musical Director）** の公式ドキュメントです。
 
-会場に重いデスクトップPCを持ち込めないライブ環境（名古屋工業大学での接続実証テスト等）に対応するため、**「会場 M1 MacBook Pro（超低遅延MIDI/音響/安全装置/HUD）」** と **「自宅 RTX 3070 Windows PC（LLM / NotaGen / 4候補並列作曲推論サーバ）」** を外部ネットワーク経由で分離結合し、遅延や回線断線時にも演奏を止めない無停止自動フェイルオーバーを備えています。
+会場に重いデスクトップPCを持ち込めないライブ環境に対応するため、**「会場 M1 MacBook Pro（Fast Loop `< 15ms` 同時重音・指先`±2`半音衝突ガード・L5 30音安全ガード・HUD）」** と **「自宅 RTX 3070 Windows PC（Deep Loop LLM 音楽監督・借用和音再解釈・NotaGen）」** を非同期に分離結合し、遅延や回線断線時にも演奏を止めない無停止自動フェイルオーバーを備えています。
 
 ## Wiki 目次
 
-1. [01. システム構成と会場Mac⇔自宅RTXハイブリッド設計](01-Architecture-and-Hybrid-RTX-Mac)
+1. [01. 2層同時並走エンジン & 会場Mac⇔自宅RTXハイブリッド設計](01-Architecture-and-Hybrid-RTX-Mac)
 2. [02. 導入・外部公開・起動手順 (Windows RTX ＆ M1 Mac)](02-Installation-Windows-RTX-and-M1-Mac)
-3. [03. 舞台運用・実機Disklavier/UR22設定・黒箱全記録](03-Live-Stage-Operations-and-Hardware)
+3. [03. 舞台運用・実機Disklavier USB-MIDI設定・黒箱全記録](03-Live-Stage-Operations-and-Hardware)
 4. [04. 6段階「論理思考トレース」・音楽エンジン仕様](04-Logic-Trace-and-Musical-Engine)
 5. [05. UIアートディレクション・書体選定・アクセシビリティ規約](05-UI-Design-Direction-and-Accessibility)
 6. [06. 実測性能ベンチマーク・負荷試験・トラブルシューティング](06-Performance-Benchmarks-and-QA)
@@ -28,13 +28,11 @@ start_remote_gpu_host.bat
 start_external_tunnel.bat
 ```
 
-### 会場 M1 MacBook Pro（名工大接続テスト）
+### 会場 M1 MacBook Pro（Finder ダブルクリックまたは CLI）
 
-```bash
-./setup_mac.sh
-python3 scripts/check_remote_connection.py --url "<TailscaleまたはCloudflare URL>" --token "<TOKEN>"
-./start_mac_stage.sh --remote-url "<URL>" --token "<TOKEN>" --mode AUTO --production
-```
+- **`Mac_1_Check_RTX.command`**: 事前接続・Disklavier USB-MIDI / CoreAudio出力テスト
+- **`Mac_2_Start_Demo_with_RTX.command`**: デモ起動（`/studio?demo=1` + Macスピーカー試聴）
+- **`Mac_3_Start_Stage_Production.command`**: 本番ステージ起動（`/stage` + USB-MIDI直結）
 
 ## リンク
 

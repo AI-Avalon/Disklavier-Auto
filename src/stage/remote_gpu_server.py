@@ -31,6 +31,7 @@ from fastapi import FastAPI, Header, HTTPException, WebSocket, WebSocketDisconne
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
+from src.parallel.deep_loop_director import DeepLoopMusicalDirector
 from src.stage.co_composition_architect import CoCompositionArchitect
 from src.stage.config_scanner import DEFAULT_CONFIG_PATH, scan_ollama_environment
 from src.stage.corpus_phrase_model import CorpusPhraseModelManager
@@ -94,6 +95,16 @@ class RemoteDeliberateRequest(BaseModel):
     compressed_context: Optional[str] = None
 
 
+class RemoteHarmonicFieldRequest(BaseModel):
+    mode: str = "piano"
+    turn_id: int = 1
+    repetition_index: int = 1
+    human_notes: List[Dict[str, Any]] = Field(default_factory=list)
+    directive_hints: Dict[str, Any] = Field(default_factory=dict)
+    compressed_context: Optional[str] = None
+    use_ollama: Optional[bool] = None
+
+
 class RemoteGPUInferenceEngine:
     """Thread-safe GPU inference orchestrator (no physical audio/MIDI device access)."""
 
@@ -140,6 +151,12 @@ class RemoteGPUInferenceEngine:
         )
         self.composer.anticipatory_engine = self.notagen_engine.anticipatory_engine
         self.composer.midigpt_engine = self.notagen_engine.midigpt_engine
+        self.parallel_director = DeepLoopMusicalDirector(
+            model_name=selected_model,
+            use_ollama=ollama_ready,
+            timeout_s=6.0,
+            start_worker=False,
+        )
 
         self._lock = threading.Lock()
         self.inference_queue_length: int = 0
@@ -367,7 +384,41 @@ class RemoteGPUInferenceEngine:
                 self.inference_queue_length = max(0, self.inference_queue_length - 1)
                 self.total_requests_served += 1
 
+    def run_harmonic_field(self, req: RemoteHarmonicFieldRequest) -> Dict[str, Any]:
+        with self._lock:
+            self.inference_queue_length += 1
+        t0 = time.perf_counter()
+        try:
+            orig_ol = self.parallel_director.use_ollama
+            if req.use_ollama is False:
+                self.parallel_director.use_ollama = False
+            try:
+                if self.parallel_director.use_ollama:
+                    self.vram_manager.acquire_for("ollama", required_gb=3.4)
+                field = self.parallel_director.evaluate_harmonic_field(
+                    human_notes=list(req.human_notes or []),
+                    repetition_index=int(req.repetition_index or 1),
+                    directive_text=str((req.directive_hints or {}).get("raw_text") or ""),
+                )
+            finally:
+                self.parallel_director.use_ollama = orig_ol
+            gpu_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+            return {
+                "ok": True,
+                "source": "remote_rtx",
+                "harmonic_field": field.model_dump(exclude={"pitch_gravity_map"}),
+                "timing": {"gpu_infer_ms": gpu_ms},
+            }
+        finally:
+            with self._lock:
+                self.inference_queue_length = max(0, self.inference_queue_length - 1)
+                self.total_requests_served += 1
+
     def close(self) -> None:
+        try:
+            self.parallel_director.close()
+        except Exception:
+            pass
         try:
             self.notagen_engine.stop_generation()
         except Exception:
@@ -426,6 +477,15 @@ def create_remote_gpu_app(
     ) -> JSONResponse:
         _require_bearer(authorization)
         res = await asyncio.to_thread(engine.run_deliberate, req)
+        return JSONResponse(res)
+
+    @app.post("/api/v1/infer/harmonic_field")
+    async def api_v1_infer_harmonic_field(
+        req: RemoteHarmonicFieldRequest,
+        authorization: Optional[str] = Header(default=None),
+    ) -> JSONResponse:
+        _require_bearer(authorization)
+        res = await asyncio.to_thread(engine.run_harmonic_field, req)
         return JSONResponse(res)
 
     @app.websocket("/ws/v1/stream_compose")

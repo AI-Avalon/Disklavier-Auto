@@ -32,7 +32,7 @@ from typing import Any, Callable, Dict, List, Tuple
 
 import numpy as np
 
-from src.audio.c519ml_monitor import C519MLAudioMonitor, midi_to_name
+from archive.legacy_cello.c519ml_monitor import C519MLAudioMonitor, midi_to_name
 from src.midi.imslp_library import _add_syncopated_pedal, save_piece_to_smf
 from src.safety.disklavier_safety_guard import DisklavierSafetyGuard
 from src.telemetry.telemetry_store import TELEMETRY_DIR, TelemetryStore

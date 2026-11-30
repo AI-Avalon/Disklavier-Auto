@@ -16,10 +16,10 @@
   };
 
   const MODE_LABELS = {
-    cello: "チェロ対話",
-    piano: "ピアノ対話",
-    notagen: "NotaGen ライブ",
-    library: "楽曲ライブラリ",
+    parallel: "単旋律・同時並走",
+    piano: "鍵盤衝突ガード・再解釈",
+    notagen: "NotaGen / LLM 自動展開",
+    library: "デモ試聴・Solo比較",
   };
 
   const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
@@ -226,20 +226,21 @@
   // State
   // ===========================================================================
   const state = {
-    activeView: LIVE_MODE ? "cello" : "library",
+    activeView: LIVE_MODE ? "parallel" : "library",
     connProduction: false,
     monitorAudio: true,
+    soloHumanOnly: false,
     diagVisible: true,
     projectionClean: false,
     stage: null,
     ws: null,
     wsConnected: false,
     inspectedCand: {
-      cello: null,
+      parallel: null,
       piano: null,
     },
     userPinnedCand: {
-      cello: null,
+      parallel: null,
       piano: null,
     },
     hasLiveSync: false,
@@ -287,20 +288,21 @@
   let pieceAbortCtrl = null;
   let lastFocusedBeforeHelp = null;
 
-  // Offline / Static Demo Fallback Snapshot so Modes 1 & 2 look meaningful even offline
-  function createDefaultOfflineStage(mode = "cello") {
+  // Offline / Static Demo Fallback Snapshot for Piano-Only Simultaneous Layering
+  function createDefaultOfflineStage(mode = "piano") {
     return {
       mode,
       production_mode: false,
       demo_enabled: false,
       monitor_audio: true,
       live_listening: true,
+      solo_human_only: false,
       human_active_pitches: [],
-      active_preset: "晩年ロマン派・静的Cantabile",
+      active_preset: "単旋律 同時並行レイヤリング",
       turn_id: 1,
       turn_revision: -1,
       hybrid: {
-        mode: LIVE_MODE ? "MAC_LOCAL_ONLY" : "MAC_LOCAL_ONLY",
+        mode: "MAC_LOCAL_ONLY",
         active_backend: LIVE_MODE ? "mac_local" : "webaudio_demo",
         last_rtt_ms: 0.0,
         failover_active: false,
@@ -313,12 +315,42 @@
         midi_out_count: 0,
         trace_count: 0,
       },
+      parallel_engine: {
+        phase: "layering",
+        bpm: 76.0,
+        rubato_ratio: 1.0,
+        fast_latency_ms: 1.2,
+        collisions_avoided: 2,
+        semitone_clashes_slid: 1,
+        echo_suppressed_count: 0,
+        occupied_zone_pitches: [60, 61, 62, 63, 64],
+        harmonic_field: {
+          repetition_index: 1,
+          evolution_stage: "stage1_transparent_fifth",
+          evolution_label_ja: "第1層: 透明な五度と低音支え",
+          tonal_center: "D_minor",
+          tonal_center_ja: "ニ短調",
+          current_chord: "Dm9",
+          chord_progression: ["Dm9", "Gm11", "BbM7", "A7sus4"],
+          monologue_ja: "単旋律D4→F4→A4に対し、D2-A2の透明な五度バスと浅いハーフペダルを重ねて空間を開く。",
+          layer_plan: {
+            bass_anchor_density: 0.72,
+            inner_harmony_density: 0.26,
+            counterpoint_obligato_density: 0.05,
+            upper_resonance_density: 0.10,
+          },
+          pedal_policy: {
+            damper_cc64_depth: 54,
+            una_corda_cc67_depth: 26,
+          },
+        },
+      },
       telemetry_hud: {
-        parallel_compose_ms: 31.4,
+        parallel_compose_ms: 1.2,
         llm_ttft_ms: 282.0,
-        speculative_hits: 3,
+        speculative_hits: 2,
         speculative_misses: 0,
-        l5_jitter_ms: 1.4,
+        l5_jitter_ms: 1.1,
         active_workers: 6,
         total_workers: 6,
         active_voices: 4,
@@ -327,50 +359,50 @@
         vram_total_gb: 8.0,
       },
       perception: {
-        f0_hz: 146.83,
-        note_name: "D3",
+        f0_hz: 293.66,
+        note_name: "D4",
         articulation: "Cantabile",
-        vibrato_cents: 14,
-        nlms_erle_db: 15.2,
+        vibrato_cents: 0,
+        nlms_erle_db: 0.0,
         breath_gauge: 0.68,
         turn_ready: true,
         echo_suppressed_count: 0,
-        pedal_cc64: 72,
-        pedal_cc67: 48,
+        pedal_cc64: 54,
+        pedal_cc67: 26,
       },
       intent: {
         act_number: 1,
         tonal_center: "Dm",
-        chord_progression: ["Dm9", "Gm6/Bb", "A7sus4", "Dm"],
+        chord_progression: ["Dm9", "Gm11", "BbM7", "A7sus4"],
         monologue_ja:
-          "D短調の主題を受け、左手A2-E3の5度持続と右手F4-A4の穏やかな3和音で余白を残して応答する。",
+          "単旋律D4→F4→A4に対し、D2-A2の透明な五度バスと浅いハーフペダルを重ねて空間を開く。",
       },
       output: {
-        active_pitches: [50, 57, 65, 69],
+        active_pitches: [38, 45, 65, 69],
         active_voices: 4,
         hard_limit: 30,
-        pedal_cc64: 72,
-        pedal_cc67: 48,
+        pedal_cc64: 54,
+        pedal_cc67: 26,
       },
       candidates: [
         {
           candidate_id: "A",
-          label_ja: "案A — 分散和音・4声対話",
-          total_score: 0.942,
+          label_ja: "案A — 透明な五度＋低音支え",
+          total_score: 0.946,
           adopted: true,
-          pitch_range_str: "A2–A5",
-          beauty_summary: "採用: 両手声部連結が滑らかでNLMS分離後の帯域と調和 (94.2%)",
+          pitch_range_str: "D2–A4",
+          beauty_summary: "採用: 指先±2半音回避・短2度衝突ゼロで透明五度を重ねる (94.6%)",
           rejection_tag_ja: "採用",
           events: [
-            { pitch: 50, onset_s: 0.0, duration_s: 1.4, velocity: 52, hand: "human" },
-            { pitch: 53, onset_s: 0.65, duration_s: 1.2, velocity: 54, hand: "human" },
-            { pitch: 57, onset_s: 1.3, duration_s: 1.4, velocity: 56, hand: "human" },
-            { pitch: 38, onset_s: 0.1, duration_s: 2.4, velocity: 46, hand: "lh" },
-            { pitch: 45, onset_s: 0.55, duration_s: 1.9, velocity: 44, hand: "lh" },
-            { pitch: 65, onset_s: 0.15, duration_s: 1.3, velocity: 56, hand: "rh" },
-            { pitch: 69, onset_s: 0.9, duration_s: 1.4, velocity: 60, hand: "rh" },
-            { pitch: 72, onset_s: 1.7, duration_s: 1.4, velocity: 58, hand: "rh" },
-            { pitch: 74, onset_s: 2.4, duration_s: 1.5, velocity: 54, hand: "rh" },
+            { pitch: 62, onset_s: 0.0, duration_s: 0.8, velocity: 70, hand: "human" },
+            { pitch: 65, onset_s: 0.6, duration_s: 0.8, velocity: 74, hand: "human" },
+            { pitch: 69, onset_s: 1.2, duration_s: 1.0, velocity: 78, hand: "human" },
+            { pitch: 67, onset_s: 1.9, duration_s: 1.1, velocity: 72, hand: "human" },
+            { pitch: 38, onset_s: 0.02, duration_s: 2.2, velocity: 54, hand: "lh" },
+            { pitch: 45, onset_s: 0.04, duration_s: 1.9, velocity: 46, hand: "lh" },
+            { pitch: 53, onset_s: 0.62, duration_s: 1.3, velocity: 48, hand: "lh" },
+            { pitch: 74, onset_s: 1.24, duration_s: 1.2, velocity: 52, hand: "rh" },
+            { pitch: 72, onset_s: 1.94, duration_s: 1.2, velocity: 50, hand: "rh" },
           ],
         },
         {
@@ -378,27 +410,25 @@
           label_ja: "案B — 密集テノール内声",
           total_score: 0.748,
           adopted: false,
-          pitch_range_str: "C3–E4",
-          rejection_tag_ja: "棄却: チェロ中音帯域と短2度衝突 (-19.4点)",
+          pitch_range_str: "C4–E4",
+          rejection_tag_ja: "棄却: 人間の指先±2半音占有ゾーンへ近接 (-19.8点)",
           events: [
-            { pitch: 50, onset_s: 0.0, duration_s: 1.1, velocity: 52, hand: "human" },
-            { pitch: 48, onset_s: 0.2, duration_s: 1.1, velocity: 50, hand: "lh" },
-            { pitch: 52, onset_s: 0.25, duration_s: 1.1, velocity: 52, hand: "lh" },
-            { pitch: 55, onset_s: 0.8, duration_s: 1.0, velocity: 54, hand: "rh" },
+            { pitch: 62, onset_s: 0.0, duration_s: 0.9, velocity: 62, hand: "human" },
+            { pitch: 61, onset_s: 0.15, duration_s: 0.9, velocity: 50, hand: "lh" },
+            { pitch: 64, onset_s: 0.45, duration_s: 0.9, velocity: 52, hand: "lh" },
           ],
         },
         {
           candidate_id: "C",
           label_ja: "案C — 高域アルペジオ",
-          total_score: 0.704,
+          total_score: 0.712,
           adopted: false,
           pitch_range_str: "C5–G6",
-          rejection_tag_ja: "棄却: 左手バスの支え不足により和声安定度低下 (-23.8点)",
+          rejection_tag_ja: "棄却: 低音バスの支え不足により和声安定度低下 (-23.4点)",
           events: [
             { pitch: 72, onset_s: 0.0, duration_s: 0.6, velocity: 54, hand: "rh" },
             { pitch: 76, onset_s: 0.45, duration_s: 0.6, velocity: 56, hand: "rh" },
             { pitch: 79, onset_s: 0.9, duration_s: 0.7, velocity: 58, hand: "rh" },
-            { pitch: 84, onset_s: 1.35, duration_s: 0.9, velocity: 55, hand: "rh" },
           ],
         },
         {
@@ -407,7 +437,7 @@
           total_score: 0.562,
           adopted: false,
           pitch_range_str: "D4–A4",
-          rejection_tag_ja: "棄却: 動機跳躍の回復がなく単音律動に偏向 (-38.0点)",
+          rejection_tag_ja: "棄却: 反復時の再解釈がなく単調 (-38.4点)",
           events: [
             { pitch: 62, onset_s: 0.0, duration_s: 0.4, velocity: 50, hand: "rh" },
             { pitch: 64, onset_s: 0.4, duration_s: 0.4, velocity: 50, hand: "rh" },
@@ -419,49 +449,49 @@
       latest_logic_trace: {
         turn_id: 1,
         L1_PERCEPTION: {
-          mode,
-          note_name: "D3",
-          midi_pitch: 50,
-          f0_hz: 146.83,
-          detected_chord: "Dm",
+          mode: "piano",
+          note_name: "D4",
+          midi_pitch: 62,
+          f0_hz: 293.66,
+          detected_chord: "Dm9",
           articulation: "Cantabile",
-          vibrato_cents: 14.0,
+          vibrato_cents: 0.0,
           breath_gauge: 0.68,
           turn_ready: true,
-          turn_reason: "フレーズ終止 (呼吸検知)",
-          nlms_erle_db: 15.2,
+          turn_reason: "同時並行レイヤリング稼働",
+          nlms_erle_db: 0.0,
           echo_suppressed_count: 0,
-          human_notes_pitches: ["D3", "F3", "A3"],
+          human_notes_pitches: ["D4", "F4", "A4", "G4"],
         },
         TOKEN_ECON: {
           raw_tokens_est: 420,
-          compressed_tokens_est: 108,
-          tokens_saved: 312,
-          compression_ratio_pct: 74.3,
-          compact_context_preview: "key=Dm | motif=[D3,F3,A3] | art=Cantabile | act=1 | pedal=half_clear",
+          compressed_tokens_est: 96,
+          tokens_saved: 324,
+          compression_ratio_pct: 77.1,
+          compact_context_preview: "key=Dm | motif=[D4,F4,A4,G4] | rep=1 | guard=±2st | pedal=transparent_half",
         },
         L2_LOGIC_CHAIN: {
           act_number: 1,
-          act_label_ja: "第1幕",
-          phrase_function: "question_half_cadence",
+          act_label_ja: "第1層: 透明な五度＋バス",
+          phrase_function: "stage1_transparent_fifth",
           hypothesis_ja:
-            "第1幕の問いかけとして半終止（V）を開き、D3–F3–A3 動機に対し右手 F4–A4 で余白を残して応答する（調性: ニ短調 / 対位法応答 / 左手開離5度＋右手カンタービレ / ペダル: 半踏みクリア）",
+            "単旋律初回提示に対し、D2-A2の透明な五度バスと浅いハーフペダルを重ねて空間を開く。",
           interaction_stance: "counterpoint",
           tonal_center: "Dm",
           voicing_structure: "LH_open5th + RH_cantabile",
           pedal_strategy: "half_clear",
-          damper_cc64_plan: [72, 64, 48],
-          una_corda_cc67_plan: [48, 52],
+          damper_cc64_plan: [54, 64, 48],
+          una_corda_cc67_plan: [26, 32],
           llm_source: "webaudio_demo",
         },
         L3_CANDIDATES: [
           {
             candidate_id: "A",
-            label_ja: "案A — 分散和音・4声対話",
+            label_ja: "案A — 透明な五度＋低音支え",
             adopted: true,
-            total_score_pct: 94.2,
-            scores: { consonance_pct: 96, polyphony_pct: 93, cantabile_pct: 94, pedal_sync_pct: 92 },
-            rejection_reason_ja: "採用（両手声部連結が滑らかでNLMS帯域と調和）",
+            total_score_pct: 94.6,
+            scores: { consonance_pct: 97, polyphony_pct: 92, cantabile_pct: 94, pedal_sync_pct: 92 },
+            rejection_reason_ja: "採用（指先保護±2半音・短2度衝突ゼロ通過）",
           },
           {
             candidate_id: "B",
@@ -469,15 +499,15 @@
             adopted: false,
             total_score_pct: 74.8,
             scores: { consonance_pct: 68, polyphony_pct: 80, cantabile_pct: 76, pedal_sync_pct: 75 },
-            rejection_reason_ja: "棄却: チェロ中音帯域と短2度衝突 (-19.4点)",
+            rejection_reason_ja: "棄却: 人間の指先±2半音占有ゾーンへ近接 (-19.8点)",
           },
           {
             candidate_id: "C",
             label_ja: "案C — 高域アルペジオ",
             adopted: false,
-            total_score_pct: 70.4,
+            total_score_pct: 71.2,
             scores: { consonance_pct: 79, polyphony_pct: 62, cantabile_pct: 72, pedal_sync_pct: 68 },
-            rejection_reason_ja: "棄却: 左手バスの支え不足により安定度低下 (-23.8点)",
+            rejection_reason_ja: "棄却: 低音バスの支え不足により安定度低下 (-23.4点)",
           },
           {
             candidate_id: "D",
@@ -485,7 +515,7 @@
             adopted: false,
             total_score_pct: 56.2,
             scores: { consonance_pct: 72, polyphony_pct: 41, cantabile_pct: 58, pedal_sync_pct: 54 },
-            rejection_reason_ja: "棄却: 単音律動偏向・動機回復不足 (-38.0点)",
+            rejection_reason_ja: "棄却: 単調な順次進行・再解釈不足 (-38.4点)",
           },
         ],
         REALIZER_DIFF: {
@@ -497,23 +527,22 @@
           vertical_clashes_before: 1,
           vertical_clashes_after: 0,
           dissonances_resolved: 1,
-          repair_pass_triggered: false,
           pedal_events_added: 3,
-          summary_ja: "単音区間12.5%→0.0%・偶発的不協和1→0件（左5度保続補完・監査クリア）",
+          summary_ja: "指先衝突回避 2件・短2度スライド解除 1件（和声監査クリア）",
         },
         TIMING_BUDGET: {
-          perception_ms: 8.2,
+          perception_ms: 1.2,
           network_rtt_ms: 0.0,
-          gpu_infer_ms: 31.4,
+          gpu_infer_ms: 28.4,
           lookahead_ms: 14.0,
-          total_response_ms: 39.6,
+          total_response_ms: 29.6,
           backend_source: LIVE_MODE ? "mac_local" : "webaudio_demo",
         },
       },
     };
   }
 
-  state.stage = createDefaultOfflineStage(state.activeView === "piano" ? "piano" : "cello");
+  state.stage = createDefaultOfflineStage("piano");
 
   // ===========================================================================
   // Helpers for API & Safe DOM access
@@ -636,6 +665,12 @@
       if (exp > now) humanSet.add(p);
       else state.browserHumanKeys.delete(p);
     }
+    const occupiedSet = new Set(state.stage?.parallel_engine?.occupied_zone_pitches || []);
+    humanSet.forEach((hp) => {
+      for (let d = -2; d <= 2; d += 1) {
+        if (hp + d >= PIANO_MIN && hp + d <= PIANO_MAX) occupiedSet.add(hp + d);
+      }
+    });
     const outputSet = new Set(state.stage?.output?.active_pitches || []);
 
     const candList = state.stage?.candidates || [];
@@ -643,7 +678,7 @@
     const aiPreviewSet = new Set(
       (adoptedCand?.events || [])
         .map(normNote)
-        .filter((n) => n && n.h !== "human")
+        .filter((n) => n && n.h !== "human" && !occupiedSet.has(n.p))
         .slice(0, 8)
         .map((n) => n.p)
     );
@@ -663,8 +698,9 @@
     whiteNotes.forEach((m, idx) => {
       const x = idx * whiteW;
       let fill = "#EAE6DF";
-      if (outputSet.has(m)) fill = "#C83E2B";
-      else if (humanSet.has(m)) fill = "#A8C8E8";
+      if (humanSet.has(m)) fill = "#A8C8E8";
+      else if (occupiedSet.has(m)) fill = "#6C849A";
+      else if (outputSet.has(m)) fill = "#C83E2B";
       else if (aiPreviewSet.has(m)) fill = "#E5C88F";
 
       ctx.fillStyle = fill;
@@ -688,8 +724,9 @@
       const whiteIdxBefore = whiteNotes.filter((wm) => wm < m).length;
       const x = whiteIdxBefore * whiteW - blackW * 0.5;
       let fill = "#141317";
-      if (outputSet.has(m)) fill = "#C83E2B";
-      else if (humanSet.has(m)) fill = "#A8C8E8";
+      if (humanSet.has(m)) fill = "#A8C8E8";
+      else if (occupiedSet.has(m)) fill = "#3B5670";
+      else if (outputSet.has(m)) fill = "#C83E2B";
       else if (aiPreviewSet.has(m)) fill = "#D4AF6A";
 
       ctx.fillStyle = fill;
@@ -795,13 +832,21 @@
     const shown = candidates.find((c) => c.candidate_id === selectedId) || adopted;
     const lbl = $(labelId);
     if (lbl && shown) {
-      lbl.textContent = shown.adopted
-        ? `表示中: 案${shown.candidate_id}（採用候補）`
-        : `表示中: 案${shown.candidate_id}（棄却案を比較確認中）`;
+      if (state.soloHumanOnly && shown.adopted) {
+        lbl.textContent = "表示中: 人間の単旋律のみ (Solo)";
+      } else {
+        lbl.textContent = shown.adopted
+          ? `表示中: 案${shown.candidate_id}（採用候補）`
+          : `表示中: 案${shown.candidate_id}（棄却案を比較確認中）`;
+      }
     }
     const chords = (state.stage.intent?.chord_progression || []).map((c) => ({ chord: c }));
     const out = state.stage.output || {};
-    renderGrandStaff($(staffCanvasId), shown?.events || [], {
+    const rawEvents = shown?.events || [];
+    const displayEvents = state.soloHumanOnly && shown?.adopted
+      ? rawEvents.filter((ev) => String(ev.hand || "") === "human" || String(ev.role || "").includes("human"))
+      : rawEvents;
+    renderGrandStaff($(staffCanvasId), displayEvents, {
       chords,
       tonality: state.stage.intent?.tonal_center || "D_minor",
       bpm: 72,
@@ -849,7 +894,7 @@
     );
     setTxt(
       `${prefix}-tr-l1-sub`,
-      `NLMS エコー抑圧: +${Number(l1.nlms_erle_db || 0).toFixed(1)} dB / 自己打鍵抑制: ${l1.echo_suppressed_count || 0}件`
+      `自己打鍵遮断: ${l1.echo_suppressed_count || 0}音 / 指先±2半音衝突ガード稼働`
     );
 
     const rawTok = Number(tok.raw_tokens_est || 0);
@@ -924,17 +969,21 @@
       else rttEl.textContent = `${Number(hyb.last_rtt_ms || 0).toFixed(1)} ms`;
     }
     const parEl = $("diag-parallel");
-    if (parEl && th.parallel_compose_ms != null) {
-      parEl.textContent = `${Number(th.parallel_compose_ms).toFixed(1)} ms`;
+    if (parEl) {
+      const pe = s.parallel_engine || {};
+      const ms = pe.fast_latency_ms != null ? Number(pe.fast_latency_ms) : Number(th.parallel_compose_ms || 4.2);
+      parEl.textContent = `${ms.toFixed(1)} ms`;
     }
     const llmEl = $("diag-llm");
     if (llmEl && th.llm_ttft_ms != null) {
       llmEl.textContent = `${Math.round(th.llm_ttft_ms)} ms`;
     }
     const specEl = $("diag-speculative");
-    if (specEl && th.speculative_hits != null) {
-      const total = Number(th.speculative_hits || 0) + Number(th.speculative_misses || 0);
-      specEl.textContent = `${th.speculative_hits} / ${total}`;
+    if (specEl) {
+      const pe = s.parallel_engine || {};
+      const col = Number(pe.collisions_avoided || 0);
+      const cls = Number(pe.semitone_clashes_slid ?? pe.clashes_prevented ?? 0);
+      specEl.textContent = `${col} / ${cls} 件`;
     }
     const jitEl = $("diag-jitter");
     if (jitEl && th.l5_jitter_ms != null) {
@@ -963,22 +1012,44 @@
     const intent = s.intent || {};
     const out = s.output || {};
     const th = s.telemetry_hud || {};
-    const chords = intent.chord_progression || [];
-    const primaryChord = chords[0] || intent.tonal_center || "Dm";
-    const actNum = Number(intent.act_number || 1);
+    const pe = s.parallel_engine || {};
+    const field = pe.harmonic_field || {};
+    const lp = field.layer_plan || field.layers || {};
+    const pp = field.pedal_policy || field.pedals || {};
+    const chords = (field.chord_progression && field.chord_progression.length ? field.chord_progression : (field.chord_symbols && field.chord_symbols.length ? field.chord_symbols : intent.chord_progression)) || [];
+    const primaryChord = field.current_chord || field.active_chord_symbol || chords[0] || intent.tonal_center || "Dm9";
+    const stageStr = String(field.evolution_stage || "");
+    const stageNum = stageStr.startsWith("stage4") ? 4 : (stageStr.startsWith("stage3") ? 3 : (stageStr.startsWith("stage2") ? 2 : 1));
+    const actNum = Number(field.reharm_stage || (stageStr ? stageNum : 0) || intent.act_number || 1);
+    const repNum = Number(field.repetition_index || pe.motif_repeat_count || actNum || 1);
     const turnId = Number(s.turn_id || 0);
     const turnRev = Number(s.turn_revision ?? turnId);
     if (state.lastRenderedTurnId < 0 || turnRev !== state.lastTurnRevision) {
-      state.userPinnedCand.cello = null;
+      state.userPinnedCand.parallel = null;
       state.userPinnedCand.piano = null;
       const adoptedNew = (s.candidates || []).find((c) => c.adopted);
       if (adoptedNew) {
-        state.inspectedCand.cello = adoptedNew.candidate_id;
+        state.inspectedCand.parallel = adoptedNew.candidate_id;
         state.inspectedCand.piano = adoptedNew.candidate_id;
       }
     }
     state.lastTurnRevision = turnRev;
     state.lastRenderedTurnId = turnId;
+    if (s.solo_human_only != null) {
+      state.soloHumanOnly = Boolean(s.solo_human_only);
+    }
+
+    const syncSoloButtons = () => {
+      const solo = Boolean(state.soloHumanOnly);
+      [$("btn-solo-toggle"), $("btn-lib-solo-toggle")].forEach((btn) => {
+        if (!btn) return;
+        btn.classList.toggle("vermilion", solo);
+        btn.classList.toggle("active", !solo);
+        btn.setAttribute("aria-pressed", solo ? "true" : "false");
+        btn.textContent = solo ? "Solo比較: 人間単旋律のみ (AI消音中)" : "AI重音: ON (Solo比較切替)";
+      });
+    };
+    syncSoloButtons();
 
     // Sync top connection button state in LIVE_MODE
     if (LIVE_MODE) {
@@ -986,12 +1057,12 @@
       const connBtn = $("btn-conn-mode");
       if (connBtn) {
         connBtn.classList.toggle("production", state.connProduction);
-        connBtn.textContent = state.connProduction ? "接続: 実機本番 (Disklavier/UR22)" : "接続: デモ（仮想演奏）";
+        connBtn.textContent = state.connProduction ? "接続: 実機本番 (Disklavier USB)" : "接続: デモ（仮想演奏）";
       }
-      const demoBtn = $("btn-cello-demo");
+      const demoBtn = $("btn-parallel-demo");
       if (demoBtn) {
         demoBtn.classList.toggle("vermilion", Boolean(s.demo_enabled));
-        demoBtn.textContent = s.demo_enabled ? "仮想チェロデモ停止" : "仮想チェロでデモ開始";
+        demoBtn.textContent = s.demo_enabled ? "単旋律デモ停止" : "単旋律で同時並走デモ開始";
       }
       const monBtn = $("btn-audio-monitor");
       if (monBtn) {
@@ -1006,7 +1077,7 @@
         listenBtn.classList.toggle("primary-fill", ll);
         listenBtn.classList.toggle("active", ll);
         listenBtn.setAttribute("aria-pressed", ll ? "true" : "false");
-        listenBtn.textContent = `リアルタイム即興待受: ${ll ? "ON" : "OFF"}`;
+        listenBtn.textContent = `同時並行レイヤリング: ${ll ? "ON" : "OFF"}`;
       }
       const hybSel = $("sel-hybrid-mode");
       if (hybSel && s.hybrid?.mode && document.activeElement !== hybSel) {
@@ -1021,46 +1092,73 @@
       }
     }
 
-    // Mode [1] Cello View
-    if (state.activeView === "cello") {
-      updateActPills("cello-act-arc", actNum);
-      if ($("cello-chord-val")) $("cello-chord-val").textContent = fmtChord(primaryChord);
-      if ($("cello-chord-roman")) $("cello-chord-roman").textContent = fmtFunc(intent.phrase_function || "i");
-      if ($("cello-key-tonal")) $("cello-key-tonal").textContent = `${fmtTonal(intent.tonal_center || "Dm")} / 第${turnId}ターン`;
-      if ($("cello-monologue") && intent.monologue_ja) $("cello-monologue").textContent = fmtMusic(intent.monologue_ja);
-      if ($("cello-f0-val")) {
-        const hz = p.f0_hz ? `${Number(p.f0_hz).toFixed(1)} Hz` : "-- Hz";
-        $("cello-f0-val").textContent = `${fmtNote(p.note_name || "--")} (${hz})`;
+    // Mode [1] Parallel Simultaneous Layering View
+    if (state.activeView === "parallel") {
+      updateActPills("parallel-act-arc", actNum);
+      if ($("parallel-chord-val")) $("parallel-chord-val").textContent = fmtChord(primaryChord);
+      if ($("parallel-chord-roman")) {
+        $("parallel-chord-roman").textContent = fmtFunc(field.evolution_label_ja || field.functional_harmony_ja || intent.phrase_function || "stage1_transparent_fifth");
       }
-      if ($("cello-art-val")) {
-        $("cello-art-val").textContent = `${fmtArt(p.articulation || "Cantabile")} / ${Math.round(p.vibrato_cents || 0)} ct`;
+      if ($("parallel-key-tonal")) {
+        $("parallel-key-tonal").textContent = `${fmtTonal(field.tonal_center || field.tonality || intent.tonal_center || "Dm")} / 反復 ${repNum}回目`;
       }
-      if ($("cello-erle-val")) {
-        const erle = Number(p.nlms_erle_db || 0).toFixed(1);
-        $("cello-erle-val").textContent = `+${erle} dB / ${p.echo_suppressed_count || 0}件`;
+      if ($("parallel-monologue")) {
+        const memo = field.monologue_ja || field.director_memo_ja || intent.monologue_ja;
+        if (memo) $("parallel-monologue").textContent = fmtMusic(memo);
       }
-      const breathPct = clamp(Math.round(Number(p.breath_gauge || 0) * 100), 0, 100);
-      if ($("cello-breath-val")) $("cello-breath-val").textContent = `${breathPct}%${p.turn_ready ? " (応答可)" : ""}`;
-      if ($("cello-breath-fill")) {
-        $("cello-breath-fill").style.width = `${breathPct}%`;
-        $("cello-breath-fill").classList.toggle("ready", Boolean(p.turn_ready));
+
+      const setLayerBar = (key, val) => {
+        const pct = clamp(Math.round(Number(val ?? 0) * 100), 0, 100);
+        if ($(`layer-${key}-val`)) $(`layer-${key}-val`).textContent = `${pct}%`;
+        if ($(`layer-${key}-fill`)) $(`layer-${key}-fill`).style.width = `${pct}%`;
+      };
+      setLayerBar("bass", lp.bass_anchor_density ?? lp.bass_anchor ?? 0.72);
+      setLayerBar("inner", lp.inner_harmony_density ?? lp.inner_arpeggio ?? 0.35);
+      setLayerBar("obligato", lp.counterpoint_obligato_density ?? lp.counterpoint_obligato ?? 0.12);
+      setLayerBar("upper", lp.upper_resonance_density ?? lp.upper_harmonics ?? 0.15);
+
+      if ($("parallel-latency-val")) {
+        const ms = Number(pe.fast_latency_ms ?? th.parallel_compose_ms ?? 3.8);
+        $("parallel-latency-val").textContent = `${ms.toFixed(1)} ms`;
       }
-      setPedalVisual("cello", out.pedal_cc67 ?? p.pedal_cc67, out.pedal_cc64 ?? p.pedal_cc64);
-      renderCandidateCards("cello", "cello-cand-cards", "canvas-cello-hero-staff", "cello-hero-cand-label");
-      renderLogicTrace("cello", s.latest_logic_trace);
+      if ($("parallel-rubato-val")) {
+        const bpm = Number(pe.rubato_bpm ?? pe.bpm ?? 76.0);
+        const ratio = Number(pe.rubato_ratio || 1.0);
+        $("parallel-rubato-val").textContent = `${bpm.toFixed(1)} BPM (${ratio.toFixed(2)}x)`;
+      }
+      if ($("parallel-guard-val")) {
+        const col = Number(pe.collisions_avoided || 0);
+        const cls = Number(pe.semitone_clashes_slid ?? pe.clashes_prevented ?? 0);
+        $("parallel-guard-val").textContent = `${col} / ${cls} 件`;
+      }
+      if ($("parallel-echo-val")) {
+        const echo = Number(pe.echo_suppressed_count ?? p.echo_suppressed_count ?? 0);
+        $("parallel-echo-val").textContent = `${echo} 音`;
+      }
+      setPedalVisual(
+        "parallel",
+        out.pedal_cc67 ?? pp.una_corda_cc67_depth ?? pp.cc67 ?? p.pedal_cc67,
+        out.pedal_cc64 ?? pp.damper_cc64_depth ?? pp.cc64 ?? p.pedal_cc64
+      );
+      renderCandidateCards("parallel", "parallel-cand-cards", "canvas-parallel-hero-staff", "parallel-hero-cand-label");
+      renderLogicTrace("parallel", s.latest_logic_trace);
     }
 
-    // Mode [2] Piano View
+    // Mode [2] Key Collision Guard & Interactive Keyboard View
     if (state.activeView === "piano") {
       updateActPills("piano-act-arc", actNum);
       if ($("piano-chord-val")) $("piano-chord-val").textContent = fmtChord(primaryChord);
-      if ($("piano-chord-roman")) $("piano-chord-roman").textContent = fmtFunc(intent.phrase_function || "i");
-      if ($("piano-key-tonal")) $("piano-key-tonal").textContent = `${fmtTonal(intent.tonal_center || "Dm")} / 第${turnId}ターン`;
-      if ($("piano-monologue") && intent.monologue_ja) $("piano-monologue").textContent = fmtMusic(intent.monologue_ja);
-      if ($("piano-echo-val")) $("piano-echo-val").textContent = `${p.echo_suppressed_count || 0} 音`;
+      if ($("piano-chord-roman")) $("piano-chord-roman").textContent = fmtFunc(field.evolution_label_ja || field.functional_harmony_ja || intent.phrase_function || "i");
+      if ($("piano-key-tonal")) $("piano-key-tonal").textContent = `${fmtTonal(field.tonal_center || field.tonality || intent.tonal_center || "Dm")} / 反復 ${repNum}回目`;
+      if ($("piano-monologue") && (field.monologue_ja || field.director_memo_ja || intent.monologue_ja)) {
+        $("piano-monologue").textContent = fmtMusic(field.monologue_ja || field.director_memo_ja || intent.monologue_ja);
+      }
+      if ($("piano-echo-val")) $("piano-echo-val").textContent = `${pe.echo_suppressed_count ?? p.echo_suppressed_count ?? 0} 音`;
       if ($("piano-voices-val")) $("piano-voices-val").textContent = `${out.active_voices || 0} / ${out.hard_limit || 30} 音`;
       if ($("piano-spec-val")) {
-        $("piano-spec-val").textContent = th.speculative_ready ? "準備完了 (即応)" : "生成待機中";
+        const col = Number(pe.collisions_avoided || 0);
+        const cls = Number(pe.semitone_clashes_slid ?? pe.clashes_prevented ?? 0);
+        $("piano-spec-val").textContent = `回避 ${col} / 短2度 ${cls}`;
       }
       const breathPct = clamp(Math.round(Number(p.breath_gauge || 0) * 100), 0, 100);
       if ($("piano-breath-val")) $("piano-breath-val").textContent = `${breathPct}%`;
@@ -1149,63 +1247,153 @@
   // ===========================================================================
   // Interactive Piano Action & Offline AI Dialogue Simulator
   // ===========================================================================
-  function triggerOfflineDialogueReply(triggerPitches, modeKey) {
-    const pitches = triggerPitches.length ? triggerPitches : [62, 65, 69];
+  function triggerOfflineDialogueReply(triggerPitches, modeKey, passHint = null) {
+    const pitches = triggerPitches.length ? triggerPitches : [62, 65, 69, 67];
     const root = pitches[0];
-    const isMinor = true;
-    const third = isMinor ? root + 3 : root + 4;
-    const fifth = root + 7;
+    const prevStage = Number(state.stage?.parallel_engine?.reharm_stage || 1);
+    const reharmStage = passHint != null ? passHint : ((prevStage % 4) + 1);
     const bass = root - 24 >= 33 ? root - 24 : root - 12;
 
+    const stageConfigs = {
+      1: {
+        chord: "Dm9",
+        cc64: 58,
+        cc67: 28,
+        layers: { bass_anchor: 0.72, inner_arpeggio: 0.25, counterpoint_obligato: 0.08, upper_harmonics: 0.12 },
+        evo: "stage1_transparent_fifth",
+        memo: `第1層：単旋律の下へ ${fmtNote(midiToName(bass))} バスと透明な五度を同時並走で配置。`,
+        aiOffsets: [
+          { p: bass, dt: 0.012, d: 1.85, v: 52, h: "lh" },
+          { p: bass + 7, dt: 0.36, d: 1.45, v: 46, h: "lh" },
+          { p: bass + 12, dt: 0.92, d: 1.25, v: 50, h: "lh" },
+        ],
+      },
+      2: {
+        chord: "BbMaj7#11",
+        cc64: 74,
+        cc67: 44,
+        layers: { bass_anchor: 0.78, inner_arpeggio: 0.72, counterpoint_obligato: 0.32, upper_harmonics: 0.28 },
+        evo: "stage2_borrowed_reharmonize",
+        memo: `第2層：同一モチーフに借用和音 ${fmtChord("BbMaj7#11")} を張って内声アルペジオで再解釈。`,
+        aiOffsets: [
+          { p: bass - 4, dt: 0.011, d: 1.95, v: 56, h: "lh" },
+          { p: bass + 3, dt: 0.22, d: 1.4, v: 50, h: "lh" },
+          { p: bass + 10, dt: 0.48, d: 1.25, v: 52, h: "lh" },
+          { p: root - 5, dt: 0.78, d: 1.15, v: 54, h: "rh" },
+          { p: root + 9, dt: 1.12, d: 1.1, v: 56, h: "rh" },
+        ],
+      },
+      3: {
+        chord: "Gm9/F",
+        cc64: 86,
+        cc67: 18,
+        layers: { bass_anchor: 0.92, inner_arpeggio: 0.85, counterpoint_obligato: 0.82, upper_harmonics: 0.64 },
+        evo: "stage3_chromatic_climax",
+        memo: `第3層：半音内声と上声反行オブリガートを重ね、高揚ある多声テクスチャへ展開。`,
+        aiOffsets: [
+          { p: bass - 7, dt: 0.011, d: 2.0, v: 64, h: "lh" },
+          { p: bass + 2, dt: 0.2, d: 1.35, v: 58, h: "lh" },
+          { p: bass + 9, dt: 0.42, d: 1.25, v: 56, h: "lh" },
+          { p: root + 12, dt: 0.34, d: 1.0, v: 66, h: "rh" },
+          { p: root + 10, dt: 0.72, d: 1.05, v: 64, h: "rh" },
+          { p: root + 15, dt: 1.05, d: 1.2, v: 68, h: "rh" },
+        ],
+      },
+      4: {
+        chord: "Dm(add9)",
+        cc64: 94,
+        cc67: 96,
+        layers: { bass_anchor: 0.55, inner_arpeggio: 0.3, counterpoint_obligato: 0.14, upper_harmonics: 0.42 },
+        evo: "stage4_una_corda_dissolve",
+        memo: `終章：ウナ・コルダ踏み込みで内声の掛留音を解決し、静かな余韻へ着地。`,
+        aiOffsets: [
+          { p: bass, dt: 0.012, d: 2.3, v: 42, h: "lh" },
+          { p: bass + 19, dt: 0.45, d: 1.9, v: 40, h: "rh" },
+          { p: root + 14, dt: 0.95, d: 1.8, v: 38, h: "rh" },
+        ],
+      },
+    };
+    const cfg = stageConfigs[reharmStage] || stageConfigs[1];
+    const isOccupiedGuard = (p) => pitches.some((hp) => Math.abs(hp - p) <= 2);
+    const safeAiNotes = cfg.aiOffsets.map((n) => {
+      let pitch = n.p;
+      while (isOccupiedGuard(pitch) && pitch >= 28) {
+        pitch -= 12;
+      }
+      return {
+        pitch,
+        onset_s: n.dt,
+        duration_s: n.d,
+        velocity: n.v,
+        hand: n.h,
+      };
+    });
+
     const events = [
-      ...pitches.map((p, i) => ({ pitch: p, onset_s: i * 0.35, duration_s: 0.65, velocity: 68, hand: "human" })),
-      { pitch: bass, onset_s: 0.25, duration_s: 2.1, velocity: 54, hand: "lh" },
-      { pitch: bass + 7, onset_s: 0.65, duration_s: 1.6, velocity: 48, hand: "lh" },
-      { pitch: third + 12, onset_s: 0.85, duration_s: 1.4, velocity: 60, hand: "rh" },
-      { pitch: fifth + 12, onset_s: 1.25, duration_s: 1.3, velocity: 62, hand: "rh" },
-      { pitch: root + 14, onset_s: 1.65, duration_s: 1.5, velocity: 58, hand: "rh" },
+      ...pitches.map((p, i) => ({ pitch: p, onset_s: i * 0.34, duration_s: 0.75, velocity: 68, hand: "human" })),
+      ...safeAiNotes,
     ];
 
     const rootName = NOTE_NAMES[((root % 12) + 12) % 12] + "m";
     const nextTurn = (state.stage?.turn_id || 0) + 1;
-    const nextAct = ((state.stage?.turn_id || 0) % 4) + 1;
     const hNames = pitches.map((p) => fmtNote(midiToName(p)));
-    const monoMsg = `人間の入力モチーフ (${hNames.join("–")}) を検出し、${fmtNote(midiToName(bass))} バス支えと上声部 ${fmtNote(midiToName(third + 12))}–${fmtNote(midiToName(root + 14))} で応答。`;
+    const monoMsg = cfg.memo;
     state.stage = {
       ...state.stage,
-      mode: modeKey,
+      mode: "piano",
       turn_id: nextTurn,
       turn_revision: nextTurn,
       perception: {
         ...state.stage?.perception,
         f0_hz: midiToFreq(pitches[pitches.length - 1]),
         note_name: midiToName(pitches[pitches.length - 1]),
-        pedal_cc64: 74,
-        pedal_cc67: 44,
-        breath_gauge: 0.88,
+        pedal_cc64: cfg.cc64,
+        pedal_cc67: cfg.cc67,
+        breath_gauge: 0.92,
         turn_ready: true,
       },
       output: {
-        active_pitches: [bass, third + 12, fifth + 12],
-        active_voices: 4,
+        active_pitches: safeAiNotes.map((n) => n.pitch),
+        active_voices: safeAiNotes.length,
         hard_limit: 30,
-        pedal_cc64: 74,
-        pedal_cc67: 44,
+        pedal_cc64: cfg.cc64,
+        pedal_cc67: cfg.cc67,
+      },
+      parallel_engine: {
+        ...(state.stage?.parallel_engine || {}),
+        fast_latency_ms: 4.1,
+        reharm_stage: reharmStage,
+        motif_repeat_count: reharmStage,
+        rubato_bpm: 74.5,
+        rubato_ratio: 0.98,
+        collisions_avoided: Number(state.stage?.parallel_engine?.collisions_avoided || 0) + 1,
+        clashes_prevented: Number(state.stage?.parallel_engine?.clashes_prevented || 0) + 1,
+        echo_suppressed_count: Number(state.stage?.parallel_engine?.echo_suppressed_count || 0) + pitches.length,
+        harmonic_field: {
+          active_chord_symbol: cfg.chord,
+          tonality: "D_minor",
+          reharm_stage: reharmStage,
+          evolution_label_ja: cfg.evo,
+          director_memo_ja: monoMsg,
+          layers: cfg.layers,
+          pedals: { cc64: cfg.cc64, cc67: cfg.cc67 },
+        },
       },
       intent: {
-        act_number: nextAct,
+        act_number: reharmStage,
         tonal_center: rootName,
-        chord_progression: [rootName, `${rootName}9`],
+        chord_progression: [cfg.chord, "A7alt"],
+        phrase_function: cfg.evo,
         monologue_ja: monoMsg,
       },
       candidates: [
         {
           candidate_id: "A",
-          label_ja: "案A — 4声和声応答",
-          total_score: 0.954,
+          label_ja: `案A — ${cfg.chord} 同時並走ボイシング`,
+          total_score: 0.962,
           adopted: true,
           pitch_range_str: `${fmtNote(midiToName(bass))}–${fmtNote(midiToName(root + 14))}`,
-          beauty_summary: `採用: 入力モチーフの共通音を保持しつつ両手ポリフォニーで応答 (95.4%)`,
+          beauty_summary: `採用: 人間の指先±2半音を回避し、${fmtChord(cfg.chord)} で同時並行レイヤリング (96.2%)`,
           events,
         },
         ...(state.stage?.candidates || []).slice(1, 4),
@@ -1214,66 +1402,64 @@
         ...(state.stage?.latest_logic_trace || {}),
         turn_id: nextTurn,
         L1_PERCEPTION: {
-          mode: modeKey,
+          mode: "piano",
           note_name: midiToName(pitches[pitches.length - 1]),
           midi_pitch: pitches[pitches.length - 1],
           f0_hz: Number(midiToFreq(pitches[pitches.length - 1]).toFixed(2)),
-          detected_chord: rootName,
+          detected_chord: cfg.chord,
           articulation: "Cantabile",
-          vibrato_cents: 12.0,
-          breath_gauge: 0.88,
+          vibrato_cents: 0.0,
+          breath_gauge: 0.92,
           turn_ready: true,
-          turn_reason: "終止フレーズ確定",
-          nlms_erle_db: 15.6,
-          echo_suppressed_count: modeKey === "piano" ? pitches.length : 0,
+          turn_reason: "同時並行並走中",
+          nlms_erle_db: 0.0,
+          echo_suppressed_count: pitches.length,
           human_notes_pitches: hNames,
         },
         TOKEN_ECON: {
           raw_tokens_est: 440,
-          compressed_tokens_est: 104,
-          tokens_saved: 336,
-          compression_ratio_pct: 76.4,
-          compact_context_preview: `key=${rootName} | motif=[${hNames.join(",")}] | bass=${midiToName(bass)} | act=${nextAct}`,
+          compressed_tokens_est: 96,
+          tokens_saved: 344,
+          compression_ratio_pct: 78.2,
+          compact_context_preview: `chord=${cfg.chord} | pass=${reharmStage} | motif=[${hNames.join(",")}] | bass=${midiToName(bass)}`,
         },
         L2_LOGIC_CHAIN: {
-          act_number: nextAct,
-          act_label_ja: `第${nextAct}幕`,
+          act_number: reharmStage,
+          act_label_ja: `第${reharmStage}層`,
           tonal_center: rootName,
-          pedal_strategy: "half_clear",
-          damper_cc64_plan: [74, 62, 48],
-          una_corda_cc67_plan: [44, 48],
+          pedal_strategy: reharmStage === 4 ? "una_corda_soft" : "half_clear",
+          damper_cc64_plan: [cfg.cc64, Math.max(40, cfg.cc64 - 14)],
+          una_corda_cc67_plan: [cfg.cc67, cfg.cc67 + 4],
           llm_source: "webaudio_demo",
           hypothesis_ja: monoMsg,
         },
         REALIZER_DIFF: {
           raw_note_count: events.length - 1,
           realized_note_count: events.length,
-          monophonic_gaps_before_pct: 10.0,
+          monophonic_gaps_before_pct: 12.0,
           monophonic_gaps_after_pct: 0.0,
-          mono_gaps_fixed_pct: 10.0,
-          vertical_clashes_before: 0,
+          mono_gaps_fixed_pct: 12.0,
+          vertical_clashes_before: 1,
           vertical_clashes_after: 0,
-          dissonances_resolved: 0,
+          dissonances_resolved: 1,
           pedal_events_added: 3,
-          summary_ja: `左手${midiToName(bass)}バスの5度保続を補完し単音率0.0%・衝突0件で通過`,
+          summary_ja: `指先±2半音衝突 0件・短2度スライド解決 1件・${fmtChord(cfg.chord)} で同時補完`,
         },
         TIMING_BUDGET: {
-          perception_ms: 7.4,
+          perception_ms: 1.8,
           network_rtt_ms: 0.0,
-          gpu_infer_ms: 29.8,
-          lookahead_ms: 12.0,
-          total_response_ms: 37.2,
+          gpu_infer_ms: 4.1,
+          lookahead_ms: 10.0,
+          total_response_ms: 4.1,
           backend_source: "webaudio_demo",
         },
       },
     };
-    state.inspectedCand[modeKey] = "A";
+    state.inspectedCand[modeKey === "cello" ? "parallel" : modeKey] = "A";
     renderStageViews();
 
-    if (state.monitorAudio) {
-      events
-        .filter((e) => e.hand !== "human")
-        .forEach((e) => audio.playNote(e.pitch, e.velocity, e.duration_s, { delayS: e.onset_s, cc64: 74, cc67: 44 }));
+    if (state.monitorAudio && !state.soloHumanOnly) {
+      safeAiNotes.forEach((e) => audio.playNote(e.pitch, e.velocity, e.duration_s, { delayS: e.onset_s, cc64: cfg.cc64, cc67: cfg.cc67 }));
     }
   }
 
@@ -1286,7 +1472,7 @@
       audio.playNote(midi, velocity, 0.7, { human: true, cc64: 64 });
     }
     if ($("piano-last-input")) {
-      $("piano-last-input").textContent = `人間の打鍵: ${fmtNote(midiToName(midi))} (音量 ${velocity})`;
+      $("piano-last-input").textContent = `人間の打鍵: ${fmtNote(midiToName(midi))} (音量 ${velocity} / ±2半音保護)`;
     }
     renderPianoKeyboard();
 
@@ -1302,14 +1488,14 @@
       if (recentHumanQueue.length > 5) recentHumanQueue.shift();
       clearTimeout(offlineReplyTimer);
       offlineReplyTimer = setTimeout(() => {
-        triggerOfflineDialogueReply(recentHumanQueue.slice(-4), "piano");
-      }, 420);
+        triggerOfflineDialogueReply(recentHumanQueue.slice(-4), state.activeView === "parallel" ? "parallel" : "piano");
+      }, 120);
     }
   }
 
   function auditionCandidateEvents(modeKey) {
     const candidates = state.stage?.candidates || [];
-    const cid = state.inspectedCand[modeKey];
+    const cid = state.inspectedCand[modeKey] || state.inspectedCand.parallel;
     const cand = candidates.find((c) => c.candidate_id === cid) || candidates[0];
     if (!cand || !cand.events?.length) return;
     audio.stopAll();
@@ -1317,6 +1503,7 @@
     cand.events.forEach((raw) => {
       const n = normNote(raw);
       if (!n) return;
+      if (state.soloHumanOnly && n.h !== "human") return;
       audio.playNote(n.p, n.v, n.d, {
         delayS: Math.max(0, n.t - t0),
         human: n.h === "human",
@@ -1443,10 +1630,10 @@
     const list = $("mixer-list");
     if (!list) return;
     const meta = [
-      { key: "human", name: "人間・主役動機", desc: "チェロ・人間演奏パート", swatch: "#A8C8E8" },
-      { key: "melody", name: "AI 右手主旋律", desc: "右手 カンタービレ主旋律", swatch: "#EAE6DF" },
-      { key: "harmony", name: "AI 右手内声和音", desc: "右手 内声ハーモニー", swatch: "#D8D3CA" },
-      { key: "bass", name: "AI 左手バス・対位", desc: "左手 バス・分散和音", swatch: "#B4AEA3" },
+      { key: "human", name: "人間・単旋律", desc: "人間が弾く単旋律パート", swatch: "#A8C8E8" },
+      { key: "melody", name: "AI 対旋律オブリガート", desc: "上声・反行対旋律パート", swatch: "#EAE6DF" },
+      { key: "harmony", name: "AI 内声ハーモニー", desc: "開離アルペジオ・内声和音", swatch: "#D8D3CA" },
+      { key: "bass", name: "AI 左手バス支え", desc: "低音バスアンカー・対位線", swatch: "#B4AEA3" },
     ];
     list.innerHTML = "";
     meta.forEach((m) => {
@@ -1503,7 +1690,7 @@
       btn.setAttribute("data-piece-id", p.id);
       btn.innerHTML = `
         <div class="piece-item-top">
-          <span class="piece-id-tag">#${String(p.index).padStart(3, "0")} · ${p.mode === "cello" ? "チェロ" : "ピアノ"} · ${p.tonality_ja || fmtTonal(p.tonality)}</span>
+          <span class="piece-id-tag">#${String(p.index).padStart(3, "0")} · ${p.mode === "cello" ? "並走A" : "並走B"} · ${p.tonality_ja || fmtTonal(p.tonality)}</span>
           ${p.showcase_mp3 ? '<span class="mp3-tag">MP3</span>' : ""}
         </div>
         <div class="piece-title">${fmtMusic(p.title_ja || p.title_en)}</div>
@@ -1781,7 +1968,7 @@
 
     if ($("work-title")) $("work-title").textContent = fmtMusic(piece.title_ja || piece.title_en || meta.id);
     if ($("work-subtitle")) {
-      $("work-subtitle").textContent = `第${meta.index || piece.index || ""}番 · ${piece.mode_label_ja || (piece.mode === "cello" ? "チェロ × ピアノ共演" : "ピアノ × ピアノ共演")} · テンポ ${piece.bpm || 72} · ${piece.tonality_ja || fmtTonal(piece.tonality)}`;
+      $("work-subtitle").textContent = `第${meta.index || piece.index || ""}番 · ピアノ単旋律 × 同時並走AI · テンポ ${piece.bpm || 72} · ${piece.tonality_ja || fmtTonal(piece.tonality)}`;
     }
     if ($("composer-note")) $("composer-note").textContent = fmtMusic(piece.composer_note_ja || "");
 
@@ -1852,7 +2039,7 @@
 
   function switchModeView(targetView) {
     state.activeView = targetView;
-    const views = ["cello", "piano", "notagen", "library"];
+    const views = ["parallel", "piano", "notagen", "library"];
     views.forEach((v) => {
       const tab = $(`mode-tab-${v}`);
       const panel = $(`view-${v}`);
@@ -1864,8 +2051,8 @@
       btn.setAttribute("aria-selected", btn.dataset.modeView === targetView ? "true" : "false");
     });
 
-    if (LIVE_MODE && (targetView === "cello" || targetView === "piano")) {
-      postJson("/api/stage/mode", { mode: targetView });
+    if (LIVE_MODE && (targetView === "parallel" || targetView === "piano")) {
+      postJson("/api/stage/mode", { mode: "piano" });
     }
 
     requestAnimationFrame(() => {
@@ -1910,7 +2097,7 @@
           if (!state.hasLiveSync) {
             state.hasLiveSync = true;
             state.lastTurnRevision = -999;
-            state.userPinnedCand.cello = null;
+            state.userPinnedCand.parallel = null;
             state.userPinnedCand.piano = null;
           }
           state.stage = data;
@@ -1935,7 +2122,7 @@
         if (!state.hasLiveSync) {
           state.hasLiveSync = true;
           state.lastTurnRevision = -999;
-          state.userPinnedCand.cello = null;
+          state.userPinnedCand.parallel = null;
           state.userPinnedCand.piano = null;
         }
         state.stage = data;
@@ -2068,78 +2255,110 @@
     };
     $("btn-panic")?.addEventListener("click", handlePanic);
 
-    // Mode [1] Cello Controls
-    $("btn-cello-demo")?.addEventListener("click", () => {
+    // Solo Human vs AI Layer 1-click comparison toggle
+    const handleSoloToggle = async () => {
+      state.soloHumanOnly = !state.soloHumanOnly;
+      state.layers.human.solo = state.soloHumanOnly;
+      renderMixerControls();
+      if (LIVE_MODE) {
+        await postJson("/api/parallel/solo_toggle", { solo_human_only: state.soloHumanOnly });
+      }
+      renderStageViews();
+      auditionCandidateEvents(state.activeView === "piano" ? "piano" : "parallel");
+    };
+    $("btn-solo-toggle")?.addEventListener("click", handleSoloToggle);
+    $("btn-lib-solo-toggle")?.addEventListener("click", () => {
+      state.soloHumanOnly = !state.soloHumanOnly;
+      state.layers.human.solo = state.soloHumanOnly;
+      state.layers.human.mute = false;
+      renderMixerControls();
+      renderStageViews();
+    });
+
+    // Mode [1] Simultaneous Parallel Layering Controls
+    $("btn-parallel-demo")?.addEventListener("click", () => {
       if (LIVE_MODE) {
         const nextDemo = !Boolean(state.stage?.demo_enabled);
         postJson("/api/stage/demo", { enabled: nextDemo });
       } else {
-        triggerOfflineDialogueReply([50, 53, 57, 55], "cello");
+        triggerOfflineDialogueReply([62, 65, 69, 67], "parallel");
       }
     });
-    $("btn-cello-turn")?.addEventListener("click", () => {
+    $("btn-parallel-turn")?.addEventListener("click", () => {
       if (LIVE_MODE) postJson("/api/stage/turn", {});
-      else triggerOfflineDialogueReply([57, 60, 62, 65], "cello");
+      else triggerOfflineDialogueReply([62, 65, 69, 67], "parallel");
     });
-    $("btn-cello-retake")?.addEventListener("click", () => {
-      if (LIVE_MODE) postJson("/api/stage/retake", { text: "別解釈でより豊かな響きを探索" });
-      else triggerOfflineDialogueReply([53, 57, 60, 64], "cello");
+    $("btn-parallel-retake")?.addEventListener("click", () => {
+      if (LIVE_MODE) postJson("/api/stage/retake", { text: "代理和音と半音内声で別解釈へ再構成" });
+      else triggerOfflineDialogueReply([60, 64, 67, 65], "parallel", 2);
     });
-    $("btn-cello-cal")?.addEventListener("click", () => {
-      if (LIVE_MODE) postJson("/api/stage/calibrate", {});
-      else if ($("cello-erle-val")) $("cello-erle-val").textContent = "+16.8 dB / 較正完了";
-    });
-    $("btn-cello-reset")?.addEventListener("click", () => {
-      if (LIVE_MODE) postJson("/api/stage/reset", {});
+    $("btn-parallel-reset")?.addEventListener("click", () => {
+      if (LIVE_MODE) postJson("/api/parallel/reset", {});
       else {
-        state.stage = createDefaultOfflineStage("cello");
+        state.stage = createDefaultOfflineStage("piano");
         renderStageViews();
       }
     });
-    $("btn-cello-save")?.addEventListener("click", async () => {
+    $("btn-parallel-save")?.addEventListener("click", async () => {
       const res = await postJson("/api/stage/synthesize_work", { play_audio: false });
-      showExportToast("cello-export-toast", res);
+      showExportToast("parallel-export-toast", res);
     });
-    $("btn-cello-directive")?.addEventListener("click", () => {
-      const text = $("inp-cello-directive")?.value?.trim();
+    $("btn-parallel-directive")?.addEventListener("click", () => {
+      const text = $("inp-parallel-directive")?.value?.trim();
       if (!text) return;
       if (LIVE_MODE) postJson("/api/stage/directive", { text });
-      else triggerOfflineDialogueReply([50, 55, 57], "cello");
+      else triggerOfflineDialogueReply([62, 65, 69, 67], "parallel");
     });
-    $("sel-cello-preset")?.addEventListener("change", (e) => {
+    $("sel-parallel-preset")?.addEventListener("change", (e) => {
       if (LIVE_MODE) postJson("/api/stage/preset", { preset: e.target.value });
     });
-    $("btn-cello-audition")?.addEventListener("click", () => auditionCandidateEvents("cello"));
+    $("btn-parallel-audition")?.addEventListener("click", () => auditionCandidateEvents("parallel"));
 
-    document.querySelectorAll("[data-cello-phrase]").forEach((btn) => {
+    document.querySelectorAll("[data-parallel-phrase]").forEach((btn) => {
       const map = {
-        question: [
-          { pitch: 50, duration_s: 0.6, velocity: 64 },
-          { pitch: 53, duration_s: 0.6, velocity: 68 },
-          { pitch: 57, duration_s: 0.8, velocity: 72 },
-        ],
-        cantabile: [
-          { pitch: 57, duration_s: 0.55, velocity: 72 },
-          { pitch: 61, duration_s: 0.55, velocity: 76 },
-          { pitch: 64, duration_s: 0.55, velocity: 80 },
-          { pitch: 67, duration_s: 0.85, velocity: 74 },
-        ],
-        lament: [
-          { pitch: 58, duration_s: 0.6, velocity: 84 },
-          { pitch: 57, duration_s: 0.6, velocity: 78 },
-          { pitch: 55, duration_s: 0.6, velocity: 70 },
-          { pitch: 53, duration_s: 1.0, velocity: 62 },
-        ],
+        pass1: {
+          pass: 1,
+          notes: [
+            { pitch: 62, duration_s: 0.48, velocity: 66 },
+            { pitch: 65, duration_s: 0.48, velocity: 70 },
+            { pitch: 69, duration_s: 0.52, velocity: 74 },
+            { pitch: 67, duration_s: 0.85, velocity: 68 },
+          ],
+        },
+        pass2: {
+          pass: 2,
+          notes: [
+            { pitch: 62, duration_s: 0.48, velocity: 68 },
+            { pitch: 65, duration_s: 0.48, velocity: 74 },
+            { pitch: 69, duration_s: 0.52, velocity: 78 },
+            { pitch: 67, duration_s: 0.85, velocity: 72 },
+          ],
+        },
+        pass3: {
+          pass: 3,
+          notes: [
+            { pitch: 62, duration_s: 0.45, velocity: 76 },
+            { pitch: 65, duration_s: 0.45, velocity: 80 },
+            { pitch: 69, duration_s: 0.5, velocity: 86 },
+            { pitch: 67, duration_s: 0.9, velocity: 78 },
+          ],
+        },
       };
       btn.addEventListener("click", () => {
-        const phrase = map[btn.dataset.celloPhrase] || map.question;
+        const spec = map[btn.dataset.parallelPhrase] || map.pass1;
+        const phrase = spec.notes;
         if (state.monitorAudio) {
-          phrase.forEach((n, idx) => audio.playNote(n.pitch, n.velocity, n.duration_s, { delayS: idx * 0.35, human: true }));
+          phrase.forEach((n, idx) => audio.playNote(n.pitch, n.velocity, n.duration_s, { delayS: idx * 0.34, human: true }));
         }
         if (LIVE_MODE) {
-          postJson("/api/stage/human_phrase", { notes: phrase, mode: "cello", auto_turn: true });
+          postJson("/api/parallel/melody_phrase", {
+            notes: phrase,
+            repetition_index: spec.pass,
+            wait_deep_loop: true,
+            play_audio: Boolean(state.monitorAudio),
+          });
         } else {
-          triggerOfflineDialogueReply(phrase.map((n) => n.pitch), "cello");
+          triggerOfflineDialogueReply(phrase.map((n) => n.pitch), "parallel", spec.pass);
         }
       });
     });
@@ -2316,8 +2535,8 @@
         requestAnimationFrame(() => renderStageViews());
       }
     };
-    $("tab-cello-score")?.addEventListener("click", () => switchTraceSubtab("cello", false));
-    $("tab-cello-trace")?.addEventListener("click", () => switchTraceSubtab("cello", true));
+    $("tab-parallel-score")?.addEventListener("click", () => switchTraceSubtab("parallel", false));
+    $("tab-parallel-trace")?.addEventListener("click", () => switchTraceSubtab("parallel", true));
     $("tab-piano-score")?.addEventListener("click", () => switchTraceSubtab("piano", false));
     $("tab-piano-trace")?.addEventListener("click", () => switchTraceSubtab("piano", true));
 
@@ -2369,7 +2588,7 @@
         else startLibraryPlayback();
         return;
       }
-      if (state.activeView === "piano" && !e.repeat && PC_KEY_TO_MIDI[e.code] != null) {
+      if ((state.activeView === "parallel" || state.activeView === "piano") && !e.repeat && PC_KEY_TO_MIDI[e.code] != null) {
         handleHumanPianoKey(PC_KEY_TO_MIDI[e.code], 78);
       }
     });
