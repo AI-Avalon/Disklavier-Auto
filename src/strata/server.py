@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-import contextlib
 import os
 import threading
 import time
@@ -12,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import uvicorn
-from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, WebSocket
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -178,7 +177,8 @@ class StageSessionRuntime:
     def _async_director_refresh(self, analysis: Any, stage: int, ts: float) -> None:
         try:
             directive = self.director.request_direction(analysis, current_stage=stage, now=ts)
-            self.engine.set_directive(directive)
+            with self._lock:
+                self.engine.set_directive(directive)
         except RuntimeError:
             pass
 
@@ -340,10 +340,12 @@ def create_app(*, connect_midi: bool = False) -> FastAPI:
         try:
             while True:
                 await websocket.send_json(runtime.snapshot())
-                await asyncio.sleep(0.12)
-        except (WebSocketDisconnect, RuntimeError):
-            with contextlib.suppress(Exception):
-                await websocket.close()
+                try:
+                    await asyncio.wait_for(websocket.receive_text(), timeout=0.12)
+                except TimeoutError:
+                    continue
+        except Exception:  # noqa: BLE001
+            return
 
     return app
 

@@ -40,7 +40,7 @@ jobs:
           PYTHONUTF8: "1"
           PYTHONPATH: "src:."
         run: |
-          pytest -v
+          pytest -v --tb=short
 
       - name: Verify static web-demo assets
         env:

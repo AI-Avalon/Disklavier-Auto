@@ -96,9 +96,9 @@ def run_diagnostics(
 
         # Verify simulated >timeout failover -> Mac local -> auto recovery
         if self_test:
-            # Force fast timeout test
-            client.timeout_ms = 120
-            failover_dir = client.request_direction(analysis, current_stage=3, simulated_delay_ms=260, now=2.0)
+            # Force fast timeout test with wide margin against CI VM jitter
+            client.timeout_ms = 100
+            failover_dir = client.request_direction(analysis, current_stage=3, simulated_delay_ms=350, now=2.0)
             if failover_dir.source != "mac_local" or not client.status().failover_active:
                 print(f"[FAIL] Expected seamless mac_local failover, got {failover_dir.source}")
                 return 1
