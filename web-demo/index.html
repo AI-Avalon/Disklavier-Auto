@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strata Demo | 単旋律リアルタイム伴奏・壮大化聴き比べ</title>
+  <link rel="icon" href="./favicon.ico" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <h1>Strata 単旋律リアルタイム伴奏 デモ</h1>
+        <p class="subtitle">人間が弾く単旋律のみ (Solo) と AI伴奏・壮大化あり (Full) の同期聴き比べ</p>
+      </div>
+      <div class="controls-row">
+        <label class="ctrl-label" for="demo-scenario">曲目</label>
+        <select id="demo-scenario" class="flat-select"></select>
+        <button id="btn-play" class="flat-btn primary" type="button">再生</button>
+        <button id="btn-ab-toggle" class="flat-btn primary" type="button">試聴: AI壮大伴奏 (Full)</button>
+      </div>
+    </header>
+
+    <main class="demo-main">
+      <section class="player-bar" aria-label="再生位置とダウンロード">
+        <div class="scrubber-row">
+          <label class="ctrl-label" for="time-scrubber">再生位置</label>
+          <input id="time-scrubber" type="range" min="0" max="30" step="0.05" value="0" />
+          <span class="mono time-readout" id="val-time">00:00 / 00:00</span>
+        </div>
+        <div class="download-row">
+          <span class="desc-text" id="val-desc">読み込み中</span>
+          <div class="dl-links">
+            <a id="dl-solo-mid" class="flat-link" href="./audio/scenario_1_grand_arch_solo.mid" download>Solo MIDI</a>
+            <a id="dl-full-mid" class="flat-link" href="./audio/scenario_1_grand_arch_full.mid" download>Full MIDI</a>
+            <a id="dl-solo-mp3" class="flat-link" href="./audio/scenario_1_grand_arch_solo.mp3" download>Solo MP3</a>
+            <a id="dl-full-mp3" class="flat-link" href="./audio/scenario_1_grand_arch_full.mp3" download>Full MP3</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="status-strip" aria-label="解析ステータス">
+        <div class="metric-item">
+          <span class="metric-k">試聴モード</span>
+          <span class="metric-v" id="val-mode">AI壮大伴奏 (Full)</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-k">調性 / 和声</span>
+          <span class="metric-v" id="val-harmony">D Minor / Dm9</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-k">テンポ / モチーフ反復</span>
+          <span class="metric-v mono" id="val-tempo">72.0 BPM / 1回目</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-k">Fast Loop 追従時間</span>
+          <span class="metric-v mono" id="val-latency">0.20 ms</span>
+        </div>
+      </section>
+
+      <section class="arc-section" aria-label="5段階ダイナミック・アーク">
+        <div class="arc-steps">
+          <div class="arc-step active" data-stage="1">Stage 1 静謐な導入</div>
+          <div class="arc-step" data-stage="2">Stage 2 伴奏のうねり</div>
+          <div class="arc-step" data-stage="3">Stage 3 反応と対話</div>
+          <div class="arc-step" data-stage="4">Stage 4 壮大クライマックス</div>
+          <div class="arc-step" data-stage="5">Stage 5 余韻と終止</div>
+        </div>
+        <p class="rationale-line" id="val-rationale">再生ボタンを押すと音源と同期して楽譜・和声・ペダルが進行します。</p>
+      </section>
+
+      <section class="staff-section" aria-label="同期大譜表">
+        <div class="section-head">
+          <h2>同期大譜表</h2>
+          <div class="legend-row">
+            <span class="legend-item human">人間 単旋律</span>
+            <span class="legend-item ai">AI 伴奏・バス</span>
+            <span class="legend-item obligato">AI 対旋律</span>
+            <span class="legend-item active-hit">発音中</span>
+          </div>
+        </div>
+        <div id="grand-staff-container" class="grand-staff-container"></div>
+      </section>
+
+      <section class="pedals-section" aria-label="ペダル開度">
+        <div class="pedal-block">
+          <div class="pedal-head">
+            <span>左ペダル Una Corda (CC#67)</span>
+            <span class="mono" id="val-cc67">108 / 127</span>
+          </div>
+          <div class="pedal-track">
+            <div class="pedal-fill una" id="bar-cc67" style="width: 85%"></div>
+          </div>
+        </div>
+        <div class="pedal-block">
+          <div class="pedal-head">
+            <span>右ペダル Damper (CC#64)</span>
+            <span class="mono" id="val-cc64">64 / 127</span>
+          </div>
+          <div class="pedal-track">
+            <div class="pedal-fill damper" id="bar-cc64" style="width: 50%"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="keyboard-section" aria-label="88鍵盤衝突保護ビュー">
+        <div class="section-head">
+          <h2>88鍵盤・指先衝突保護 (±2半音ロック)</h2>
+          <span class="kbd-hint">赤: 人間打鍵 / 橙: ロック保護 / 青: AI伴奏</span>
+        </div>
+        <div id="keyboard-container" class="keyboard-container"></div>
+      </section>
+    </main>
+
+    <audio id="audio-solo" preload="auto"></audio>
+    <audio id="audio-full" preload="auto"></audio>
+  </div>
+
+  <script src="./vendor/vexflow-bravura.js"></script>
+  <script src="./grand_staff.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "version": "5.0.0",
+  "scenarios": [
+    {
+      "id": "scenario_1_grand_arch",
+      "title": "静謐な導入から壮大なクライマックスと終止",
+      "description": "D minor の静かな単旋律から始まり、中間部の呼吸・対話を経て Stage 4 のオーケストラ的頂点へ到達し、Stage 5 で静かに終止する。",
+      "bpm": 72.0,
+      "duration_s": 19.61,
+      "data_path": "./data/scenario_1_grand_arch_timeline.json",
+      "solo_mp3": "./audio/scenario_1_grand_arch_solo.mp3",
+      "full_mp3": "./audio/scenario_1_grand_arch_full.mp3",
+      "solo_midi": "./audio/scenario_1_grand_arch_solo.mid",
+      "full_midi": "./audio/scenario_1_grand_arch_full.mid"
+    },
+    {
+      "id": "scenario_2_rubato_breath",
+      "title": "激しいルバートと長い呼吸による対旋律応答",
+      "description": "F major にて急速な16分音符パッセージと長い呼吸隙間を交錯させ、細動中の抑制と隙間での対旋律挿入を検証する。",
+      "bpm": 80.0,
+      "duration_s": 12.93,
+      "data_path": "./data/scenario_2_rubato_breath_timeline.json",
+      "solo_mp3": "./audio/scenario_2_rubato_breath_solo.mp3",
+      "full_mp3": "./audio/scenario_2_rubato_breath_full.mp3",
+      "solo_midi": "./audio/scenario_2_rubato_breath_solo.mid",
+      "full_midi": "./audio/scenario_2_rubato_breath_full.mid"
+    },
+    {
+      "id": "scenario_3_modulation_accidentals",
+      "title": "転調と臨時記号・半音階経過音の安定追従",
+      "description": "A minor から C major を経由し E major へ転調しつつ半音階的経過音を含め、ヒステリシスと短2度回避を検証する。",
+      "bpm": 76.0,
+      "duration_s": 14.4,
+      "data_path": "./data/scenario_3_modulation_accidentals_timeline.json",
+      "solo_mp3": "./audio/scenario_3_modulation_accidentals_solo.mp3",
+      "full_mp3": "./audio/scenario_3_modulation_accidentals_full.mp3",
+      "solo_midi": "./audio/scenario_3_modulation_accidentals_solo.mid",
+      "full_midi": "./audio/scenario_3_modulation_accidentals_full.mid"
+    },
+    {
+      "id": "scenario_4_motif_reharmonize_4x",
+      "title": "同一モチーフ4回反復リハーモナイズ比較",
+      "description": "同一の6音モチーフを4回反復し、1回目ダイアトニック・2回目借用和音・3回目保続音・4回目壮大クライマックスと終止への色彩変化を検証する。",
+      "bpm": 74.0,
+      "duration_s": 16.24,
+      "data_path": "./data/scenario_4_motif_reharmonize_4x_timeline.json",
+      "solo_mp3": "./audio/scenario_4_motif_reharmonize_4x_solo.mp3",
+      "full_mp3": "./audio/scenario_4_motif_reharmonize_4x_full.mp3",
+      "solo_midi": "./audio/scenario_4_motif_reharmonize_4x_solo.mid",
+      "full_midi": "./audio/scenario_4_motif_reharmonize_4x_full.mid"
+    }
+  ]
+}

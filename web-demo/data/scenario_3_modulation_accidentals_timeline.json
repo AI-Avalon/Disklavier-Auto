@@ -1,0 +1,1244 @@
+{
+  "scenario": "scenario_3_modulation_accidentals",
+  "title": "転調と臨時記号・半音階経過音の安定追従",
+  "bpm": 76.0,
+  "duration_s": 14.4,
+  "timeline": [
+    {
+      "time_s": 0.0,
+      "duration_s": 0.56,
+      "fast_latency_ms": 0.11,
+      "stage": 1,
+      "stage_label": "Stage 1: 静謐な導入",
+      "arc_energy": 0.137,
+      "key_label": "A Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Am9",
+      "roman_numeral": "i",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 76.0,
+      "damper_cc64": 64,
+      "una_corda_cc67": 108,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "A Minor の Am9 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 69,
+        "velocity": 52,
+        "vex_key": "a/4"
+      },
+      "ai": [
+        {
+          "pitch": 45,
+          "velocity": 27,
+          "delay_s": 0.0,
+          "duration_s": 1.35,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 26,
+          "delay_s": 0.045,
+          "duration_s": 1.332,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        },
+        {
+          "pitch": 59,
+          "velocity": 26,
+          "delay_s": 0.095,
+          "duration_s": 1.312,
+          "role": "accompaniment",
+          "vex_key": "b/3"
+        }
+      ]
+    },
+    {
+      "time_s": 0.61,
+      "duration_s": 0.52,
+      "fast_latency_ms": 0.138,
+      "stage": 1,
+      "stage_label": "Stage 1: 静謐な導入",
+      "arc_energy": 0.158,
+      "key_label": "A Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Am9",
+      "roman_numeral": "i",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 82.3,
+      "damper_cc64": 64,
+      "una_corda_cc67": 108,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "A Minor の Am9 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 72,
+        "velocity": 56,
+        "vex_key": "c/5"
+      },
+      "ai": [
+        {
+          "pitch": 45,
+          "velocity": 29,
+          "delay_s": 0.0,
+          "duration_s": 1.248,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 26,
+          "delay_s": 0.0296,
+          "duration_s": 1.236,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        },
+        {
+          "pitch": 60,
+          "velocity": 26,
+          "delay_s": 0.0296,
+          "duration_s": 1.236,
+          "role": "accompaniment",
+          "vex_key": "c/4"
+        }
+      ]
+    },
+    {
+      "time_s": 1.18,
+      "duration_s": 0.48,
+      "fast_latency_ms": 0.136,
+      "stage": 1,
+      "stage_label": "Stage 1: 静謐な導入",
+      "arc_energy": 0.178,
+      "key_label": "A Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Bm7b5",
+      "roman_numeral": "ii0",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 86.8,
+      "damper_cc64": 64,
+      "una_corda_cc67": 108,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "A Minor の Bm7b5 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 71,
+        "velocity": 58,
+        "vex_key": "b/4"
+      },
+      "ai": [
+        {
+          "pitch": 47,
+          "velocity": 30,
+          "delay_s": 0.0,
+          "duration_s": 1.182,
+          "role": "bass",
+          "vex_key": "b/2"
+        },
+        {
+          "pitch": 61,
+          "velocity": 26,
+          "delay_s": 0.0394,
+          "duration_s": 1.166,
+          "role": "accompaniment",
+          "vex_key": "db/4"
+        }
+      ]
+    },
+    {
+      "time_s": 1.7,
+      "duration_s": 0.5,
+      "fast_latency_ms": 0.132,
+      "stage": 1,
+      "stage_label": "Stage 1: 静謐な導入",
+      "arc_energy": 0.194,
+      "key_label": "A Harmonic Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Bm7b5",
+      "roman_numeral": "ii0",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 91.9,
+      "damper_cc64": 64,
+      "una_corda_cc67": 108,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "A Harmonic Minor の Bm7b5 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 68,
+        "velocity": 60,
+        "vex_key": "ab/4"
+      },
+      "ai": [
+        {
+          "pitch": 47,
+          "velocity": 30,
+          "delay_s": 0.0,
+          "duration_s": 1.116,
+          "role": "bass",
+          "vex_key": "b/2"
+        },
+        {
+          "pitch": 61,
+          "velocity": 26,
+          "delay_s": 0.0264,
+          "duration_s": 1.105,
+          "role": "accompaniment",
+          "vex_key": "db/4"
+        }
+      ]
+    },
+    {
+      "time_s": 2.24,
+      "duration_s": 0.84,
+      "fast_latency_ms": 0.167,
+      "stage": 2,
+      "stage_label": "Stage 2: 伴奏のうねり",
+      "arc_energy": 0.246,
+      "key_label": "A Harmonic Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Am9",
+      "roman_numeral": "I",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 95.7,
+      "damper_cc64": 92,
+      "una_corda_cc67": 72,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "A調の初回提示として Am9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 69,
+        "velocity": 64,
+        "vex_key": "a/4"
+      },
+      "ai": [
+        {
+          "pitch": 45,
+          "velocity": 29,
+          "delay_s": 0.0,
+          "duration_s": 0.95,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 29,
+          "delay_s": 0.184,
+          "duration_s": 0.876,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 29,
+          "delay_s": 0.28,
+          "duration_s": 0.838,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 60,
+          "velocity": 30,
+          "delay_s": 0.295,
+          "duration_s": 0.832,
+          "role": "accompaniment",
+          "vex_key": "c/4"
+        },
+        {
+          "pitch": 64,
+          "velocity": 44,
+          "delay_s": 0.18,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "e/4"
+        }
+      ]
+    },
+    {
+      "time_s": 3.24,
+      "duration_s": 0.3,
+      "fast_latency_ms": 0.163,
+      "stage": 2,
+      "stage_label": "Stage 2: 伴奏のうねり",
+      "arc_energy": 0.274,
+      "key_label": "A Harmonic Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Amaj9",
+      "roman_numeral": "I",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 98.4,
+      "damper_cc64": 92,
+      "una_corda_cc67": 72,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "A Harmonic Minor の Amaj9 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 70,
+        "velocity": 68,
+        "vex_key": "bb/4"
+      },
+      "ai": [
+        {
+          "pitch": 45,
+          "velocity": 48,
+          "delay_s": 0.0,
+          "duration_s": 0.924,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 38,
+          "delay_s": 0.0827,
+          "duration_s": 0.891,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        },
+        {
+          "pitch": 61,
+          "velocity": 41,
+          "delay_s": 0.1702,
+          "duration_s": 0.856,
+          "role": "accompaniment",
+          "vex_key": "db/4"
+        },
+        {
+          "pitch": 64,
+          "velocity": 47,
+          "delay_s": 0.18,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "e/4"
+        }
+      ]
+    },
+    {
+      "time_s": 3.56,
+      "duration_s": 0.3,
+      "fast_latency_ms": 0.146,
+      "stage": 2,
+      "stage_label": "Stage 2: 伴奏のうねり",
+      "arc_energy": 0.306,
+      "key_label": "A Harmonic Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Bm7b5",
+      "roman_numeral": "ii0",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 100.3,
+      "damper_cc64": 92,
+      "una_corda_cc67": 72,
+      "obligato_triggered": false,
+      "repedaled": true,
+      "rationale_ja": "A Harmonic Minor の Bm7b5 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 71,
+        "velocity": 72,
+        "vex_key": "b/4"
+      },
+      "ai": [
+        {
+          "pitch": 47,
+          "velocity": 49,
+          "delay_s": 0.0,
+          "duration_s": 0.906,
+          "role": "bass",
+          "vex_key": "b/2"
+        },
+        {
+          "pitch": 59,
+          "velocity": 41,
+          "delay_s": 0.0668,
+          "duration_s": 0.88,
+          "role": "accompaniment",
+          "vex_key": "b/3"
+        },
+        {
+          "pitch": 62,
+          "velocity": 39,
+          "delay_s": 0.1384,
+          "duration_s": 0.851,
+          "role": "accompaniment",
+          "vex_key": "d/4"
+        }
+      ]
+    },
+    {
+      "time_s": 3.88,
+      "duration_s": 0.62,
+      "fast_latency_ms": 0.18,
+      "stage": 3,
+      "stage_label": "Stage 3: 反応と対話",
+      "arc_energy": 0.345,
+      "key_label": "A Harmonic Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Am9",
+      "roman_numeral": "ii0",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 103.3,
+      "damper_cc64": 100,
+      "una_corda_cc67": 52,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "A調の初回提示として Am9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 72,
+        "velocity": 78,
+        "vex_key": "c/5"
+      },
+      "ai": [
+        {
+          "pitch": 45,
+          "velocity": 40,
+          "delay_s": 0.0,
+          "duration_s": 0.833,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 57,
+          "delay_s": 0.0139,
+          "duration_s": 0.828,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 38,
+          "delay_s": 0.0741,
+          "duration_s": 0.804,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 60,
+          "velocity": 38,
+          "delay_s": 0.25,
+          "duration_s": 0.733,
+          "role": "accompaniment",
+          "vex_key": "c/4"
+        },
+        {
+          "pitch": 81,
+          "velocity": 54,
+          "delay_s": 0.14,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "a/5"
+        },
+        {
+          "pitch": 76,
+          "velocity": 48,
+          "delay_s": 0.33,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "e/5"
+        }
+      ]
+    },
+    {
+      "time_s": 4.56,
+      "duration_s": 0.56,
+      "fast_latency_ms": 0.17,
+      "stage": 3,
+      "stage_label": "Stage 3: 反応と対話",
+      "arc_energy": 0.425,
+      "key_label": "A Harmonic Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Am9",
+      "roman_numeral": "III",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 103.9,
+      "damper_cc64": 100,
+      "una_corda_cc67": 52,
+      "obligato_triggered": true,
+      "repedaled": false,
+      "rationale_ja": "A調の初回提示として Am9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 76,
+        "velocity": 82,
+        "vex_key": "e/5"
+      },
+      "ai": [
+        {
+          "pitch": 36,
+          "velocity": 40,
+          "delay_s": 0.0,
+          "duration_s": 0.829,
+          "role": "bass",
+          "vex_key": "c/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 40,
+          "delay_s": 0.0138,
+          "duration_s": 0.823,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 54,
+          "delay_s": 0.0276,
+          "duration_s": 0.818,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 59,
+          "velocity": 40,
+          "delay_s": 0.2578,
+          "duration_s": 0.726,
+          "role": "accompaniment",
+          "vex_key": "b/3"
+        },
+        {
+          "pitch": 84,
+          "velocity": 57,
+          "delay_s": 0.14,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "c/6"
+        },
+        {
+          "pitch": 81,
+          "velocity": 51,
+          "delay_s": 0.33,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "a/5"
+        }
+      ]
+    },
+    {
+      "time_s": 5.17,
+      "duration_s": 0.44,
+      "fast_latency_ms": 0.171,
+      "stage": 3,
+      "stage_label": "Stage 3: 反応と対話",
+      "arc_energy": 0.473,
+      "key_label": "A Harmonic Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Am9",
+      "roman_numeral": "iv",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 104.3,
+      "damper_cc64": 100,
+      "una_corda_cc67": 52,
+      "obligato_triggered": true,
+      "repedaled": false,
+      "rationale_ja": "A調の初回提示として Am9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 74,
+        "velocity": 78,
+        "vex_key": "d/5"
+      },
+      "ai": [
+        {
+          "pitch": 36,
+          "velocity": 46,
+          "delay_s": 0.0,
+          "duration_s": 0.826,
+          "role": "bass",
+          "vex_key": "c/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 39,
+          "delay_s": 0.0138,
+          "duration_s": 0.82,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 38,
+          "delay_s": 0.1275,
+          "duration_s": 0.775,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 59,
+          "velocity": 38,
+          "delay_s": 0.2569,
+          "duration_s": 0.723,
+          "role": "accompaniment",
+          "vex_key": "b/3"
+        },
+        {
+          "pitch": 84,
+          "velocity": 54,
+          "delay_s": 0.14,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "c/6"
+        },
+        {
+          "pitch": 88,
+          "velocity": 48,
+          "delay_s": 0.33,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "e/6"
+        }
+      ]
+    },
+    {
+      "time_s": 5.65,
+      "duration_s": 0.78,
+      "fast_latency_ms": 0.174,
+      "stage": 3,
+      "stage_label": "Stage 3: 反応と対話",
+      "arc_energy": 0.505,
+      "key_label": "A Harmonic Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Am9",
+      "roman_numeral": "iv",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 104.5,
+      "damper_cc64": 100,
+      "una_corda_cc67": 52,
+      "obligato_triggered": true,
+      "repedaled": false,
+      "rationale_ja": "A調の初回提示として Am9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 72,
+        "velocity": 76,
+        "vex_key": "c/5"
+      },
+      "ai": [
+        {
+          "pitch": 36,
+          "velocity": 37,
+          "delay_s": 0.0,
+          "duration_s": 0.823,
+          "role": "bass",
+          "vex_key": "c/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 37,
+          "delay_s": 0.0137,
+          "duration_s": 0.818,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 37,
+          "delay_s": 0.1839,
+          "duration_s": 0.75,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 60,
+          "velocity": 37,
+          "delay_s": 0.2562,
+          "duration_s": 0.721,
+          "role": "accompaniment",
+          "vex_key": "c/4"
+        },
+        {
+          "pitch": 84,
+          "velocity": 53,
+          "delay_s": 0.14,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "c/6"
+        },
+        {
+          "pitch": 88,
+          "velocity": 47,
+          "delay_s": 0.33,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "e/6"
+        }
+      ]
+    },
+    {
+      "time_s": 6.61,
+      "duration_s": 0.42,
+      "fast_latency_ms": 0.199,
+      "stage": 3,
+      "stage_label": "Stage 3: 反応と対話",
+      "arc_energy": 0.53,
+      "key_label": "A Harmonic Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "B7",
+      "roman_numeral": "V/V",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 104.7,
+      "damper_cc64": 100,
+      "una_corda_cc67": 52,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "A Harmonic Minor の B7 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 75,
+        "velocity": 86,
+        "vex_key": "eb/5"
+      },
+      "ai": [
+        {
+          "pitch": 35,
+          "velocity": 44,
+          "delay_s": 0.0,
+          "duration_s": 0.822,
+          "role": "bass",
+          "vex_key": "b/1"
+        },
+        {
+          "pitch": 42,
+          "velocity": 56,
+          "delay_s": 0.0137,
+          "duration_s": 0.816,
+          "role": "bass",
+          "vex_key": "gb/2"
+        },
+        {
+          "pitch": 51,
+          "velocity": 42,
+          "delay_s": 0.0374,
+          "duration_s": 0.807,
+          "role": "accompaniment",
+          "vex_key": "eb/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 42,
+          "delay_s": 0.2283,
+          "duration_s": 0.731,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 59,
+          "velocity": 58,
+          "delay_s": 0.2557,
+          "duration_s": 0.72,
+          "role": "accompaniment",
+          "vex_key": "b/3"
+        },
+        {
+          "pitch": 83,
+          "velocity": 60,
+          "delay_s": 0.18,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "b/5"
+        },
+        {
+          "pitch": 81,
+          "velocity": 54,
+          "delay_s": 0.37,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "a/5"
+        },
+        {
+          "pitch": 78,
+          "velocity": 50,
+          "delay_s": 0.56,
+          "duration_s": 0.52,
+          "role": "obligato",
+          "vex_key": "gb/5"
+        }
+      ]
+    },
+    {
+      "time_s": 7.07,
+      "duration_s": 0.52,
+      "fast_latency_ms": 0.176,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.559,
+      "key_label": "A Harmonic Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Am9",
+      "roman_numeral": "V/V",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 104.9,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": false,
+      "repedaled": true,
+      "rationale_ja": "A調の初回提示として Am9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 76,
+        "velocity": 92,
+        "vex_key": "e/5"
+      },
+      "ai": [
+        {
+          "pitch": 36,
+          "velocity": 86,
+          "delay_s": 0.0,
+          "duration_s": 1.049,
+          "role": "bass",
+          "vex_key": "c/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 80,
+          "delay_s": 0.0091,
+          "duration_s": 1.046,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 72,
+          "delay_s": 0.0383,
+          "duration_s": 1.034,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 59,
+          "velocity": 74,
+          "delay_s": 0.073,
+          "duration_s": 1.02,
+          "role": "accompaniment",
+          "vex_key": "b/3"
+        },
+        {
+          "pitch": 88,
+          "velocity": 74,
+          "delay_s": 0.1095,
+          "duration_s": 1.005,
+          "role": "accompaniment",
+          "vex_key": "e/6"
+        },
+        {
+          "pitch": 93,
+          "velocity": 73,
+          "delay_s": 0.1505,
+          "duration_s": 0.989,
+          "role": "accompaniment",
+          "vex_key": "a/6"
+        }
+      ]
+    },
+    {
+      "time_s": 7.64,
+      "duration_s": 0.6,
+      "fast_latency_ms": 0.191,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.619,
+      "key_label": "A Harmonic Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "E7",
+      "roman_numeral": "V",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 105.0,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "A Harmonic Minor の E7 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 80,
+        "velocity": 98,
+        "vex_key": "ab/5"
+      },
+      "ai": [
+        {
+          "pitch": 32,
+          "velocity": 92,
+          "delay_s": 0.0,
+          "duration_s": 1.048,
+          "role": "bass",
+          "vex_key": "ab/1"
+        },
+        {
+          "pitch": 44,
+          "velocity": 92,
+          "delay_s": 0.0137,
+          "duration_s": 1.043,
+          "role": "bass",
+          "vex_key": "ab/2"
+        },
+        {
+          "pitch": 64,
+          "velocity": 86,
+          "delay_s": 0.0273,
+          "duration_s": 1.037,
+          "role": "accompaniment",
+          "vex_key": "e/4"
+        },
+        {
+          "pitch": 88,
+          "velocity": 80,
+          "delay_s": 0.2552,
+          "duration_s": 0.946,
+          "role": "accompaniment",
+          "vex_key": "e/6"
+        },
+        {
+          "pitch": 95,
+          "velocity": 80,
+          "delay_s": 0.2689,
+          "duration_s": 0.941,
+          "role": "accompaniment",
+          "vex_key": "b/6"
+        },
+        {
+          "pitch": 74,
+          "velocity": 76,
+          "delay_s": 0.14,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "d/5"
+        },
+        {
+          "pitch": 71,
+          "velocity": 70,
+          "delay_s": 0.33,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "b/4"
+        }
+      ]
+    },
+    {
+      "time_s": 8.29,
+      "duration_s": 0.44,
+      "fast_latency_ms": 0.189,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.668,
+      "key_label": "A Harmonic Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Am9",
+      "roman_numeral": "V",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 105.1,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "A調の初回提示として Am9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 78,
+        "velocity": 94,
+        "vex_key": "gb/5"
+      },
+      "ai": [
+        {
+          "pitch": 36,
+          "velocity": 88,
+          "delay_s": 0.0,
+          "duration_s": 1.047,
+          "role": "bass",
+          "vex_key": "c/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 82,
+          "delay_s": 0.0073,
+          "duration_s": 1.044,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 72,
+          "delay_s": 0.0437,
+          "duration_s": 1.03,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 59,
+          "velocity": 76,
+          "delay_s": 0.0838,
+          "duration_s": 1.014,
+          "role": "accompaniment",
+          "vex_key": "b/3"
+        },
+        {
+          "pitch": 93,
+          "velocity": 76,
+          "delay_s": 0.1257,
+          "duration_s": 0.997,
+          "role": "accompaniment",
+          "vex_key": "a/6"
+        },
+        {
+          "pitch": 71,
+          "velocity": 73,
+          "delay_s": 0.14,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "b/4"
+        },
+        {
+          "pitch": 69,
+          "velocity": 67,
+          "delay_s": 0.33,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "a/4"
+        }
+      ]
+    },
+    {
+      "time_s": 8.77,
+      "duration_s": 0.96,
+      "fast_latency_ms": 0.347,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.759,
+      "key_label": "A Harmonic Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Am9",
+      "roman_numeral": "V",
+      "motif_repeat_count": 2,
+      "estimated_bpm": 105.1,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": true,
+      "repedaled": false,
+      "rationale_ja": "A調の初回提示として Am9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 76,
+        "velocity": 96,
+        "vex_key": "e/5"
+      },
+      "ai": [
+        {
+          "pitch": 36,
+          "velocity": 90,
+          "delay_s": 0.0,
+          "duration_s": 1.046,
+          "role": "bass",
+          "vex_key": "c/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 84,
+          "delay_s": 0.0091,
+          "duration_s": 1.043,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 76,
+          "delay_s": 0.0382,
+          "duration_s": 1.031,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 59,
+          "velocity": 77,
+          "delay_s": 0.0728,
+          "duration_s": 1.017,
+          "role": "accompaniment",
+          "vex_key": "b/3"
+        },
+        {
+          "pitch": 88,
+          "velocity": 78,
+          "delay_s": 0.1092,
+          "duration_s": 1.003,
+          "role": "accompaniment",
+          "vex_key": "e/6"
+        },
+        {
+          "pitch": 93,
+          "velocity": 76,
+          "delay_s": 0.1501,
+          "duration_s": 0.986,
+          "role": "accompaniment",
+          "vex_key": "a/6"
+        },
+        {
+          "pitch": 84,
+          "velocity": 74,
+          "delay_s": 0.18,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "c/6"
+        },
+        {
+          "pitch": 81,
+          "velocity": 68,
+          "delay_s": 0.37,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "a/5"
+        }
+      ]
+    },
+    {
+      "time_s": 9.95,
+      "duration_s": 0.72,
+      "fast_latency_ms": 0.232,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.79,
+      "key_label": "A Harmonic Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Gadd9",
+      "roman_numeral": "V",
+      "motif_repeat_count": 2,
+      "estimated_bpm": 103.2,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "モチーフ2回目反復を検出し、借用和音 Gadd9 へ再和声化して和声色彩を更新する。",
+      "human": {
+        "pitch": 71,
+        "velocity": 54,
+        "vex_key": "b/4"
+      },
+      "ai": [
+        {
+          "pitch": 31,
+          "velocity": 51,
+          "delay_s": 0.0,
+          "duration_s": 1.066,
+          "role": "bass",
+          "vex_key": "g/1"
+        },
+        {
+          "pitch": 43,
+          "velocity": 51,
+          "delay_s": 0.0139,
+          "duration_s": 1.06,
+          "role": "bass",
+          "vex_key": "g/2"
+        },
+        {
+          "pitch": 50,
+          "velocity": 45,
+          "delay_s": 0.0278,
+          "duration_s": 1.055,
+          "role": "accompaniment",
+          "vex_key": "d/3"
+        },
+        {
+          "pitch": 55,
+          "velocity": 45,
+          "delay_s": 0.2595,
+          "duration_s": 0.962,
+          "role": "accompaniment",
+          "vex_key": "g/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 45,
+          "delay_s": 0.2734,
+          "duration_s": 0.956,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 59,
+          "velocity": 45,
+          "delay_s": 0.2734,
+          "duration_s": 0.956,
+          "role": "accompaniment",
+          "vex_key": "b/3"
+        },
+        {
+          "pitch": 79,
+          "velocity": 39,
+          "delay_s": 0.2734,
+          "duration_s": 0.956,
+          "role": "accompaniment",
+          "vex_key": "g/5"
+        },
+        {
+          "pitch": 86,
+          "velocity": 39,
+          "delay_s": 0.2734,
+          "duration_s": 0.956,
+          "role": "accompaniment",
+          "vex_key": "d/6"
+        },
+        {
+          "pitch": 83,
+          "velocity": 42,
+          "delay_s": 0.18,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "b/5"
+        },
+        {
+          "pitch": 81,
+          "velocity": 36,
+          "delay_s": 0.37,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "a/5"
+        }
+      ]
+    },
+    {
+      "time_s": 10.75,
+      "duration_s": 1.4,
+      "fast_latency_ms": 0.178,
+      "stage": 5,
+      "stage_label": "Stage 5: 余韻と美しい終止",
+      "arc_energy": 0.28,
+      "key_label": "A Harmonic Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Am(add9)",
+      "roman_numeral": "I",
+      "motif_repeat_count": 2,
+      "estimated_bpm": 101.9,
+      "damper_cc64": 68,
+      "una_corda_cc67": 102,
+      "obligato_triggered": false,
+      "repedaled": true,
+      "rationale_ja": "終止移行を検出し、Am(add9) の開離和音とウナ・コルダで主音へ静かに着地する。",
+      "human": {
+        "pitch": 69,
+        "velocity": 44,
+        "vex_key": "a/4"
+      },
+      "ai": [
+        {
+          "pitch": 33,
+          "velocity": 26,
+          "delay_s": 0.0,
+          "duration_s": 1.937,
+          "role": "bass",
+          "vex_key": "a/1"
+        },
+        {
+          "pitch": 48,
+          "velocity": 26,
+          "delay_s": 0.0763,
+          "duration_s": 1.906,
+          "role": "accompaniment",
+          "vex_key": "c/3"
+        },
+        {
+          "pitch": 52,
+          "velocity": 26,
+          "delay_s": 0.1702,
+          "duration_s": 1.869,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        },
+        {
+          "pitch": 59,
+          "velocity": 26,
+          "delay_s": 0.2876,
+          "duration_s": 1.822,
+          "role": "accompaniment",
+          "vex_key": "b/3"
+        }
+      ]
+    }
+  ]
+}

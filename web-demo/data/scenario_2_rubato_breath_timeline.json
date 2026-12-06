@@ -1,0 +1,1060 @@
+{
+  "scenario": "scenario_2_rubato_breath",
+  "title": "激しいルバートと長い呼吸による対旋律応答",
+  "bpm": 80.0,
+  "duration_s": 12.93,
+  "timeline": [
+    {
+      "time_s": 0.0,
+      "duration_s": 0.65,
+      "fast_latency_ms": 0.133,
+      "stage": 1,
+      "stage_label": "Stage 1: 静謐な導入",
+      "arc_energy": 0.121,
+      "key_label": "F Minor",
+      "vex_key_sig": "Am",
+      "chord_symbol": "Fm9",
+      "roman_numeral": "i",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 76.0,
+      "damper_cc64": 64,
+      "una_corda_cc67": 108,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "F Minor の Fm9 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 65,
+        "velocity": 50,
+        "vex_key": "f/4"
+      },
+      "ai": [
+        {
+          "pitch": 41,
+          "velocity": 26,
+          "delay_s": 0.0,
+          "duration_s": 1.35,
+          "role": "bass",
+          "vex_key": "f/2"
+        },
+        {
+          "pitch": 48,
+          "velocity": 26,
+          "delay_s": 0.045,
+          "duration_s": 1.332,
+          "role": "accompaniment",
+          "vex_key": "c/3"
+        },
+        {
+          "pitch": 55,
+          "velocity": 26,
+          "delay_s": 0.095,
+          "duration_s": 1.312,
+          "role": "accompaniment",
+          "vex_key": "g/3"
+        }
+      ]
+    },
+    {
+      "time_s": 0.73,
+      "duration_s": 0.55,
+      "fast_latency_ms": 0.158,
+      "stage": 1,
+      "stage_label": "Stage 1: 静謐な導入",
+      "arc_energy": 0.126,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Fmaj9",
+      "roman_numeral": "I",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 77.7,
+      "damper_cc64": 64,
+      "una_corda_cc67": 108,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "F Major の Fmaj9 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 69,
+        "velocity": 54,
+        "vex_key": "a/4"
+      },
+      "ai": [
+        {
+          "pitch": 45,
+          "velocity": 27,
+          "delay_s": 0.0,
+          "duration_s": 1.32,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 55,
+          "velocity": 26,
+          "delay_s": 0.0313,
+          "duration_s": 1.307,
+          "role": "accompaniment",
+          "vex_key": "g/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 26,
+          "delay_s": 0.0313,
+          "duration_s": 1.307,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        }
+      ]
+    },
+    {
+      "time_s": 1.33,
+      "duration_s": 0.85,
+      "fast_latency_ms": 0.147,
+      "stage": 1,
+      "stage_label": "Stage 1: 静謐な導入",
+      "arc_energy": 0.152,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Fmaj9",
+      "roman_numeral": "I",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 79.0,
+      "damper_cc64": 64,
+      "una_corda_cc67": 108,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "F調の初回提示として Fmaj9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 72,
+        "velocity": 58,
+        "vex_key": "c/5"
+      },
+      "ai": [
+        {
+          "pitch": 41,
+          "velocity": 30,
+          "delay_s": 0.0,
+          "duration_s": 1.299,
+          "role": "bass",
+          "vex_key": "f/2"
+        },
+        {
+          "pitch": 48,
+          "velocity": 26,
+          "delay_s": 0.0433,
+          "duration_s": 1.282,
+          "role": "accompaniment",
+          "vex_key": "c/3"
+        },
+        {
+          "pitch": 55,
+          "velocity": 26,
+          "delay_s": 0.0914,
+          "duration_s": 1.263,
+          "role": "accompaniment",
+          "vex_key": "g/3"
+        }
+      ]
+    },
+    {
+      "time_s": 2.43,
+      "duration_s": 0.19,
+      "fast_latency_ms": 0.159,
+      "stage": 1,
+      "stage_label": "Stage 1: 静謐な導入",
+      "arc_energy": 0.181,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Bbmaj7",
+      "roman_numeral": "IV",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 79.9,
+      "damper_cc64": 64,
+      "una_corda_cc67": 108,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "F Major の Bbmaj7 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 70,
+        "velocity": 74,
+        "vex_key": "bb/4"
+      },
+      "ai": [
+        {
+          "pitch": 38,
+          "velocity": 38,
+          "delay_s": 0.0,
+          "duration_s": 1.284,
+          "role": "bass",
+          "vex_key": "d/2"
+        },
+        {
+          "pitch": 53,
+          "velocity": 29,
+          "delay_s": 0.0304,
+          "duration_s": 1.272,
+          "role": "accompaniment",
+          "vex_key": "f/3"
+        },
+        {
+          "pitch": 60,
+          "velocity": 29,
+          "delay_s": 0.0304,
+          "duration_s": 1.272,
+          "role": "accompaniment",
+          "vex_key": "c/4"
+        }
+      ]
+    },
+    {
+      "time_s": 2.63,
+      "duration_s": 0.18,
+      "fast_latency_ms": 0.16,
+      "stage": 2,
+      "stage_label": "Stage 2: 伴奏のうねり",
+      "arc_energy": 0.249,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Fmaj9",
+      "roman_numeral": "IV",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 80.5,
+      "damper_cc64": 92,
+      "una_corda_cc67": 72,
+      "obligato_triggered": false,
+      "repedaled": true,
+      "rationale_ja": "F調の初回提示として Fmaj9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 69,
+        "velocity": 75,
+        "vex_key": "a/4"
+      },
+      "ai": [
+        {
+          "pitch": 41,
+          "velocity": 34,
+          "delay_s": 0.0,
+          "duration_s": 0.95,
+          "role": "bass",
+          "vex_key": "f/2"
+        },
+        {
+          "pitch": 48,
+          "velocity": 34,
+          "delay_s": 0.184,
+          "duration_s": 0.876,
+          "role": "accompaniment",
+          "vex_key": "c/3"
+        },
+        {
+          "pitch": 53,
+          "velocity": 34,
+          "delay_s": 0.28,
+          "duration_s": 0.838,
+          "role": "accompaniment",
+          "vex_key": "f/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 34,
+          "delay_s": 0.295,
+          "duration_s": 0.832,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        }
+      ]
+    },
+    {
+      "time_s": 2.82,
+      "duration_s": 0.18,
+      "fast_latency_ms": 0.153,
+      "stage": 2,
+      "stage_label": "Stage 2: 伴奏のうねり",
+      "arc_energy": 0.308,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Fmaj9",
+      "roman_numeral": "IV",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 86.0,
+      "damper_cc64": 92,
+      "una_corda_cc67": 72,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "F調の初回提示として Fmaj9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 67,
+        "velocity": 76,
+        "vex_key": "g/4"
+      },
+      "ai": [
+        {
+          "pitch": 41,
+          "velocity": 53,
+          "delay_s": 0.0,
+          "duration_s": 0.89,
+          "role": "bass",
+          "vex_key": "f/2"
+        },
+        {
+          "pitch": 48,
+          "velocity": 42,
+          "delay_s": 0.0796,
+          "duration_s": 0.858,
+          "role": "accompaniment",
+          "vex_key": "c/3"
+        },
+        {
+          "pitch": 53,
+          "velocity": 46,
+          "delay_s": 0.1639,
+          "duration_s": 0.824,
+          "role": "accompaniment",
+          "vex_key": "f/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 39,
+          "delay_s": 0.2481,
+          "duration_s": 0.79,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        }
+      ]
+    },
+    {
+      "time_s": 3.01,
+      "duration_s": 0.18,
+      "fast_latency_ms": 0.136,
+      "stage": 2,
+      "stage_label": "Stage 2: 伴奏のうねり",
+      "arc_energy": 0.423,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Fmaj9",
+      "roman_numeral": "I",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 89.9,
+      "damper_cc64": 92,
+      "una_corda_cc67": 72,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "F調の初回提示として Fmaj9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 65,
+        "velocity": 78,
+        "vex_key": "f/4"
+      },
+      "ai": [
+        {
+          "pitch": 45,
+          "velocity": 54,
+          "delay_s": 0.0,
+          "duration_s": 0.851,
+          "role": "bass",
+          "vex_key": "a/2"
+        }
+      ]
+    },
+    {
+      "time_s": 3.2,
+      "duration_s": 0.18,
+      "fast_latency_ms": 0.137,
+      "stage": 3,
+      "stage_label": "Stage 3: 反応と対話",
+      "arc_energy": 0.506,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Fmaj9",
+      "roman_numeral": "I",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 111.8,
+      "damper_cc64": 100,
+      "una_corda_cc67": 52,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "F調の初回提示として Fmaj9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 67,
+        "velocity": 80,
+        "vex_key": "g/4"
+      },
+      "ai": [
+        {
+          "pitch": 45,
+          "velocity": 41,
+          "delay_s": 0.0,
+          "duration_s": 0.648,
+          "role": "bass",
+          "vex_key": "a/2"
+        }
+      ]
+    },
+    {
+      "time_s": 3.39,
+      "duration_s": 0.19,
+      "fast_latency_ms": 0.142,
+      "stage": 3,
+      "stage_label": "Stage 3: 反応と対話",
+      "arc_energy": 0.571,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Fmaj9",
+      "roman_numeral": "I",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 127.5,
+      "damper_cc64": 100,
+      "una_corda_cc67": 52,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "F調の初回提示として Fmaj9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 69,
+        "velocity": 82,
+        "vex_key": "a/4"
+      },
+      "ai": [
+        {
+          "pitch": 45,
+          "velocity": 40,
+          "delay_s": 0.0,
+          "duration_s": 0.648,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 65,
+          "velocity": 40,
+          "delay_s": 0.0108,
+          "duration_s": 0.644,
+          "role": "accompaniment",
+          "vex_key": "f/4"
+        }
+      ]
+    },
+    {
+      "time_s": 3.59,
+      "duration_s": 0.2,
+      "fast_latency_ms": 0.16,
+      "stage": 3,
+      "stage_label": "Stage 3: 反応と対話",
+      "arc_energy": 0.614,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Bbmaj7",
+      "roman_numeral": "IV",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 138.9,
+      "damper_cc64": 100,
+      "una_corda_cc67": 52,
+      "obligato_triggered": false,
+      "repedaled": true,
+      "rationale_ja": "F Major の Bbmaj7 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 70,
+        "velocity": 84,
+        "vex_key": "bb/4"
+      },
+      "ai": [
+        {
+          "pitch": 46,
+          "velocity": 49,
+          "delay_s": 0.0,
+          "duration_s": 0.648,
+          "role": "bass",
+          "vex_key": "bb/2"
+        },
+        {
+          "pitch": 53,
+          "velocity": 42,
+          "delay_s": 0.0108,
+          "duration_s": 0.644,
+          "role": "accompaniment",
+          "vex_key": "f/3"
+        },
+        {
+          "pitch": 58,
+          "velocity": 41,
+          "delay_s": 0.1001,
+          "duration_s": 0.608,
+          "role": "accompaniment",
+          "vex_key": "bb/3"
+        },
+        {
+          "pitch": 62,
+          "velocity": 41,
+          "delay_s": 0.2016,
+          "duration_s": 0.567,
+          "role": "accompaniment",
+          "vex_key": "d/4"
+        }
+      ]
+    },
+    {
+      "time_s": 3.8,
+      "duration_s": 1.15,
+      "fast_latency_ms": 0.193,
+      "stage": 3,
+      "stage_label": "Stage 3: 反応と対話",
+      "arc_energy": 0.663,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Fmaj9",
+      "roman_numeral": "IV",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 147.0,
+      "damper_cc64": 100,
+      "una_corda_cc67": 52,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "F調の初回提示として Fmaj9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 74,
+        "velocity": 86,
+        "vex_key": "d/5"
+      },
+      "ai": [
+        {
+          "pitch": 45,
+          "velocity": 42,
+          "delay_s": 0.0,
+          "duration_s": 0.648,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 65,
+          "velocity": 42,
+          "delay_s": 0.0108,
+          "duration_s": 0.644,
+          "role": "accompaniment",
+          "vex_key": "f/4"
+        },
+        {
+          "pitch": 67,
+          "velocity": 42,
+          "delay_s": 0.1447,
+          "duration_s": 0.59,
+          "role": "accompaniment",
+          "vex_key": "g/4"
+        },
+        {
+          "pitch": 84,
+          "velocity": 60,
+          "delay_s": 0.18,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "c/6"
+        },
+        {
+          "pitch": 81,
+          "velocity": 54,
+          "delay_s": 0.37,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "a/5"
+        },
+        {
+          "pitch": 79,
+          "velocity": 50,
+          "delay_s": 0.56,
+          "duration_s": 0.52,
+          "role": "obligato",
+          "vex_key": "g/5"
+        }
+      ]
+    },
+    {
+      "time_s": 5.3,
+      "duration_s": 0.2,
+      "fast_latency_ms": 0.2,
+      "stage": 3,
+      "stage_label": "Stage 3: 反応と対話",
+      "arc_energy": 0.621,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Fmaj9",
+      "roman_numeral": "vi",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 152.9,
+      "damper_cc64": 100,
+      "una_corda_cc67": 52,
+      "obligato_triggered": true,
+      "repedaled": false,
+      "rationale_ja": "F調の初回提示として Fmaj9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 72,
+        "velocity": 82,
+        "vex_key": "c/5"
+      },
+      "ai": [
+        {
+          "pitch": 45,
+          "velocity": 42,
+          "delay_s": 0.0,
+          "duration_s": 0.648,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 65,
+          "velocity": 54,
+          "delay_s": 0.0108,
+          "duration_s": 0.644,
+          "role": "accompaniment",
+          "vex_key": "f/4"
+        },
+        {
+          "pitch": 67,
+          "velocity": 40,
+          "delay_s": 0.0295,
+          "duration_s": 0.636,
+          "role": "accompaniment",
+          "vex_key": "g/4"
+        },
+        {
+          "pitch": 84,
+          "velocity": 57,
+          "delay_s": 0.18,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "c/6"
+        },
+        {
+          "pitch": 89,
+          "velocity": 51,
+          "delay_s": 0.37,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "f/6"
+        },
+        {
+          "pitch": 91,
+          "velocity": 47,
+          "delay_s": 0.56,
+          "duration_s": 0.52,
+          "role": "obligato",
+          "vex_key": "g/6"
+        }
+      ]
+    },
+    {
+      "time_s": 5.51,
+      "duration_s": 0.2,
+      "fast_latency_ms": 0.16,
+      "stage": 3,
+      "stage_label": "Stage 3: 反応と対話",
+      "arc_energy": 0.601,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Fmaj9",
+      "roman_numeral": "vi",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 157.1,
+      "damper_cc64": 100,
+      "una_corda_cc67": 52,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "F調の初回提示として Fmaj9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 74,
+        "velocity": 86,
+        "vex_key": "d/5"
+      },
+      "ai": [
+        {
+          "pitch": 45,
+          "velocity": 42,
+          "delay_s": 0.0,
+          "duration_s": 0.648,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 65,
+          "velocity": 42,
+          "delay_s": 0.0108,
+          "duration_s": 0.644,
+          "role": "accompaniment",
+          "vex_key": "f/4"
+        },
+        {
+          "pitch": 67,
+          "velocity": 42,
+          "delay_s": 0.0792,
+          "duration_s": 0.616,
+          "role": "accompaniment",
+          "vex_key": "g/4"
+        }
+      ]
+    },
+    {
+      "time_s": 5.72,
+      "duration_s": 0.21,
+      "fast_latency_ms": 0.181,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.612,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Dm7",
+      "roman_numeral": "vi",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 160.2,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": false,
+      "repedaled": true,
+      "rationale_ja": "F Major の Dm7 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 76,
+        "velocity": 90,
+        "vex_key": "e/5"
+      },
+      "ai": [
+        {
+          "pitch": 38,
+          "velocity": 85,
+          "delay_s": 0.0,
+          "duration_s": 0.828,
+          "role": "bass",
+          "vex_key": "d/2"
+        },
+        {
+          "pitch": 45,
+          "velocity": 85,
+          "delay_s": 0.0108,
+          "duration_s": 0.824,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 62,
+          "velocity": 79,
+          "delay_s": 0.0216,
+          "duration_s": 0.819,
+          "role": "accompaniment",
+          "vex_key": "d/4"
+        },
+        {
+          "pitch": 64,
+          "velocity": 79,
+          "delay_s": 0.2016,
+          "duration_s": 0.747,
+          "role": "accompaniment",
+          "vex_key": "e/4"
+        },
+        {
+          "pitch": 86,
+          "velocity": 73,
+          "delay_s": 0.2124,
+          "duration_s": 0.743,
+          "role": "accompaniment",
+          "vex_key": "d/6"
+        },
+        {
+          "pitch": 93,
+          "velocity": 73,
+          "delay_s": 0.2124,
+          "duration_s": 0.743,
+          "role": "accompaniment",
+          "vex_key": "a/6"
+        }
+      ]
+    },
+    {
+      "time_s": 5.94,
+      "duration_s": 1.2,
+      "fast_latency_ms": 0.207,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.76,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Fmaj9",
+      "roman_numeral": "vi",
+      "motif_repeat_count": 2,
+      "estimated_bpm": 162.4,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "F調の初回提示として Fmaj9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 77,
+        "velocity": 96,
+        "vex_key": "f/5"
+      },
+      "ai": [
+        {
+          "pitch": 33,
+          "velocity": 90,
+          "delay_s": 0.0,
+          "duration_s": 0.828,
+          "role": "bass",
+          "vex_key": "a/1"
+        },
+        {
+          "pitch": 45,
+          "velocity": 85,
+          "delay_s": 0.0058,
+          "duration_s": 0.826,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 65,
+          "velocity": 74,
+          "delay_s": 0.0346,
+          "duration_s": 0.814,
+          "role": "accompaniment",
+          "vex_key": "f/4"
+        },
+        {
+          "pitch": 89,
+          "velocity": 77,
+          "delay_s": 0.0662,
+          "duration_s": 0.802,
+          "role": "accompaniment",
+          "vex_key": "f/6"
+        },
+        {
+          "pitch": 96,
+          "velocity": 78,
+          "delay_s": 0.0994,
+          "duration_s": 0.788,
+          "role": "accompaniment",
+          "vex_key": "c/7"
+        },
+        {
+          "pitch": 69,
+          "velocity": 74,
+          "delay_s": 0.18,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "a/4"
+        },
+        {
+          "pitch": 67,
+          "velocity": 68,
+          "delay_s": 0.37,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "g/4"
+        },
+        {
+          "pitch": 60,
+          "velocity": 64,
+          "delay_s": 0.56,
+          "duration_s": 0.52,
+          "role": "obligato",
+          "vex_key": "c/4"
+        }
+      ]
+    },
+    {
+      "time_s": 7.44,
+      "duration_s": 0.72,
+      "fast_latency_ms": 0.206,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.75,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Fmaj9",
+      "roman_numeral": "I",
+      "motif_repeat_count": 2,
+      "estimated_bpm": 163.9,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": true,
+      "repedaled": false,
+      "rationale_ja": "F調の初回提示として Fmaj9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 72,
+        "velocity": 52,
+        "vex_key": "c/5"
+      },
+      "ai": [
+        {
+          "pitch": 33,
+          "velocity": 49,
+          "delay_s": 0.0,
+          "duration_s": 0.828,
+          "role": "bass",
+          "vex_key": "a/1"
+        },
+        {
+          "pitch": 45,
+          "velocity": 47,
+          "delay_s": 0.0072,
+          "duration_s": 0.825,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 65,
+          "velocity": 41,
+          "delay_s": 0.0302,
+          "duration_s": 0.816,
+          "role": "accompaniment",
+          "vex_key": "f/4"
+        },
+        {
+          "pitch": 84,
+          "velocity": 37,
+          "delay_s": 0.0576,
+          "duration_s": 0.805,
+          "role": "accompaniment",
+          "vex_key": "c/6"
+        },
+        {
+          "pitch": 89,
+          "velocity": 37,
+          "delay_s": 0.0864,
+          "duration_s": 0.793,
+          "role": "accompaniment",
+          "vex_key": "f/6"
+        },
+        {
+          "pitch": 81,
+          "velocity": 40,
+          "delay_s": 0.18,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "a/5"
+        },
+        {
+          "pitch": 79,
+          "velocity": 34,
+          "delay_s": 0.37,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "g/5"
+        },
+        {
+          "pitch": 77,
+          "velocity": 30,
+          "delay_s": 0.56,
+          "duration_s": 0.52,
+          "role": "obligato",
+          "vex_key": "f/5"
+        }
+      ]
+    },
+    {
+      "time_s": 8.26,
+      "duration_s": 0.8,
+      "fast_latency_ms": 0.212,
+      "stage": 5,
+      "stage_label": "Stage 5: 余韻と美しい終止",
+      "arc_energy": 0.28,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Fadd9",
+      "roman_numeral": "I",
+      "motif_repeat_count": 2,
+      "estimated_bpm": 165.1,
+      "damper_cc64": 68,
+      "una_corda_cc67": 102,
+      "obligato_triggered": false,
+      "repedaled": true,
+      "rationale_ja": "終止移行を検出し、Fadd9 の開離和音とウナ・コルダで主音へ静かに着地する。",
+      "human": {
+        "pitch": 69,
+        "velocity": 46,
+        "vex_key": "a/4"
+      },
+      "ai": [
+        {
+          "pitch": 41,
+          "velocity": 26,
+          "delay_s": 0.0,
+          "duration_s": 1.375,
+          "role": "bass",
+          "vex_key": "f/2"
+        },
+        {
+          "pitch": 48,
+          "velocity": 26,
+          "delay_s": 0.0542,
+          "duration_s": 1.353,
+          "role": "accompaniment",
+          "vex_key": "c/3"
+        },
+        {
+          "pitch": 55,
+          "velocity": 26,
+          "delay_s": 0.1208,
+          "duration_s": 1.327,
+          "role": "accompaniment",
+          "vex_key": "g/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 26,
+          "delay_s": 0.2042,
+          "duration_s": 1.293,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        }
+      ]
+    },
+    {
+      "time_s": 9.18,
+      "duration_s": 1.45,
+      "fast_latency_ms": 0.172,
+      "stage": 5,
+      "stage_label": "Stage 5: 余韻と美しい終止",
+      "arc_energy": 0.28,
+      "key_label": "F Major",
+      "vex_key_sig": "F",
+      "chord_symbol": "Fadd9",
+      "roman_numeral": "I",
+      "motif_repeat_count": 2,
+      "estimated_bpm": 165.9,
+      "damper_cc64": 68,
+      "una_corda_cc67": 102,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "終止移行を検出し、Fadd9 の開離和音とウナ・コルダで主音へ静かに着地する。",
+      "human": {
+        "pitch": 65,
+        "velocity": 40,
+        "vex_key": "f/4"
+      },
+      "ai": [
+        {
+          "pitch": 41,
+          "velocity": 26,
+          "delay_s": 0.0,
+          "duration_s": 1.375,
+          "role": "bass",
+          "vex_key": "f/2"
+        },
+        {
+          "pitch": 48,
+          "velocity": 26,
+          "delay_s": 0.0542,
+          "duration_s": 1.353,
+          "role": "accompaniment",
+          "vex_key": "c/3"
+        },
+        {
+          "pitch": 55,
+          "velocity": 26,
+          "delay_s": 0.1208,
+          "duration_s": 1.327,
+          "role": "accompaniment",
+          "vex_key": "g/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 26,
+          "delay_s": 0.2042,
+          "duration_s": 1.293,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        }
+      ]
+    }
+  ]
+}
