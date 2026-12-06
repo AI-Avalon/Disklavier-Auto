@@ -25,7 +25,7 @@ def main() -> int:
         if len(args) < 2:
             print("Usage: pyrun.py -c <code>", file=sys.stderr)
             return 2
-        exec(compile(args[1], "<string>", "exec"), {"__name__": "__main__"})
+        exec(compile(args[1], "<string>", "exec"), {"__name__": "__main__"})  # noqa: S102
         return 0
 
     if args[0] == "-m":
