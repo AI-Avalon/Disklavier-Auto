@@ -79,8 +79,10 @@
     trebleStave.addClef("treble").addKeySignature(safeKey);
     bassStave.addClef("bass").addKeySignature(safeKey);
 
-    trebleStave.setStyle({ strokeStyle: "#7A7770", fillStyle: "#F2EFE9" });
-    bassStave.setStyle({ strokeStyle: "#7A7770", fillStyle: "#F2EFE9" });
+    ctx.setFillStyle("#D4D0C8");
+    ctx.setStrokeStyle("#7A7770");
+    trebleStave.setStyle({ strokeStyle: "#7A7770", fillStyle: "#D4D0C8" });
+    bassStave.setStyle({ strokeStyle: "#7A7770", fillStyle: "#D4D0C8" });
     trebleStave.setContext(ctx).draw();
     bassStave.setContext(ctx).draw();
 
@@ -177,6 +179,16 @@
 
     trebleVoice.draw(ctx, trebleStave);
     bassVoice.draw(ctx, bassStave);
+
+    if (svg) {
+      svg.querySelectorAll("path").forEach((p) => {
+        if (p.closest(".vf-note, .vf-stavenote, .vf-notehead, .vf-stem, .vf-accidental")) return;
+        const fill = (p.getAttribute("fill") || "").toLowerCase();
+        if (!fill || fill === "black" || fill === "#000" || fill === "#000000") {
+          p.setAttribute("fill", "#D4D0C8");
+        }
+      });
+    }
   }
 
   global.StrataGrandStaff = {
