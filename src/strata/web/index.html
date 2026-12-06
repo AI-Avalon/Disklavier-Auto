@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strata | 単旋律リアルタイム伴奏スタジオ</title>
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar" id="topbar">
+      <div class="brand-block">
+        <h1>Strata 単旋律リアルタイム伴奏システム</h1>
+        <p class="subtitle">M1 MacBook Pro Fast Loop (&lt;15ms) / 自宅 RTX 3070 Deep Loop</p>
+      </div>
+      <div class="controls-row">
+        <label class="ctrl-label" for="scenario-select">曲目</label>
+        <select id="scenario-select" class="flat-select">
+          <option value="scenario_1_grand_arch">静謐な導入から壮大なクライマックスと終止</option>
+          <option value="scenario_2_rubato_breath">激しいルバートと長い呼吸による対旋律応答</option>
+          <option value="scenario_3_modulation_accidentals">転調と臨時記号・半音階経過音の安定追従</option>
+          <option value="scenario_4_motif_reharmonize_4x">同一モチーフ4回反復リハーモナイズ比較</option>
+        </select>
+
+        <button id="btn-demo-toggle" class="flat-btn primary" type="button">デモ再生</button>
+        <button id="btn-audio-toggle" class="flat-btn" type="button">試聴: Full (AI伴奏あり)</button>
+
+        <label class="ctrl-label" for="mode-select">監督経路</label>
+        <select id="mode-select" class="flat-select">
+          <option value="AUTO">AUTO (RTX優先・自動退避)</option>
+          <option value="REMOTE_ONLY">REMOTE_ONLY (RTX固定)</option>
+          <option value="MAC_LOCAL_ONLY">MAC_LOCAL_ONLY (Mac単体)</option>
+        </select>
+
+        <button id="btn-stage-f10" class="flat-btn" type="button">舞台投影 (F10)</button>
+        <button id="btn-panic" class="flat-btn danger" type="button">緊急停止 PANIC</button>
+      </div>
+    </header>
+
+    <div class="stage-restore-bar" id="stage-restore-bar" hidden>
+      <button id="btn-restore-f10" class="flat-btn" type="button">操作バーを表示 (F10)</button>
+    </div>
+
+    <main class="studio-main">
+      <section class="status-strip" aria-label="演奏および接続状態">
+        <div class="metric-item">
+          <span class="metric-k">接続経路</span>
+          <span class="metric-v" id="val-route">Mac Local</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-k">Fast Loop</span>
+          <span class="metric-v mono" id="val-latency">0.2 ms</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-k">調性 / 和声</span>
+          <span class="metric-v" id="val-harmony">D Minor / Dm9</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-k">テンポ / 反復</span>
+          <span class="metric-v mono" id="val-tempo">76.0 BPM / 1回目</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-k">同時発音 / 衝突保護</span>
+          <span class="metric-v mono" id="val-safety">0 / 30音 (回避 0)</span>
+        </div>
+      </section>
+
+      <section class="arc-section" aria-label="5段階ダイナミック・アーク">
+        <div class="arc-steps" id="arc-steps">
+          <div class="arc-step active" data-stage="1">Stage 1 静謐な導入</div>
+          <div class="arc-step" data-stage="2">Stage 2 伴奏のうねり</div>
+          <div class="arc-step" data-stage="3">Stage 3 反応と対話</div>
+          <div class="arc-step" data-stage="4">Stage 4 壮大クライマックス</div>
+          <div class="arc-step" data-stage="5">Stage 5 余韻と終止</div>
+        </div>
+        <p class="rationale-line" id="val-rationale">単旋律の入力待機中。鍵盤またはデモ再生でリアルタイム追従を開始します。</p>
+      </section>
+
+      <section class="staff-section" aria-label="大譜表">
+        <div class="section-head">
+          <h2>リアルタイム大譜表</h2>
+          <div class="legend-row">
+            <span class="legend-item human">人間 単旋律</span>
+            <span class="legend-item ai">AI 伴奏・バス</span>
+            <span class="legend-item obligato">AI 対旋律</span>
+            <span class="legend-item active-hit">発音中</span>
+          </div>
+        </div>
+        <div id="grand-staff-container" class="grand-staff-container"></div>
+      </section>
+
+      <section class="pedals-section" aria-label="連続ペダル開度">
+        <div class="pedal-block">
+          <div class="pedal-head">
+            <span>左ペダル Una Corda (CC#67)</span>
+            <span class="mono" id="val-cc67">108 / 127</span>
+          </div>
+          <div class="pedal-track">
+            <div class="pedal-fill una" id="bar-cc67" style="width: 85%"></div>
+          </div>
+        </div>
+        <div class="pedal-block">
+          <div class="pedal-head">
+            <span>右ペダル Damper (CC#64)</span>
+            <span class="mono" id="val-cc64">64 / 127</span>
+          </div>
+          <div class="pedal-track">
+            <div class="pedal-fill damper" id="bar-cc64" style="width: 50%"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="keyboard-section" aria-label="88鍵盤および指先保護ビュー">
+        <div class="section-head">
+          <h2>88鍵盤・指先衝突保護 (±2半音ロック)</h2>
+          <span class="kbd-hint">鍵盤クリックで単旋律テスト入力</span>
+        </div>
+        <div id="keyboard-container" class="keyboard-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/vendor/vexflow-bravura.js"></script>
+  <script src="/static/grand_staff.js"></script>
+  <script src="/static/web_piano.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
