@@ -37,7 +37,7 @@ jobs:
           PYTHONUTF8: "1"
           PYTHONPATH: "src:."
         run: |
-          pytest -v
+          pytest -v --tb=short
 
       - name: Run M1 Mac <-> RTX failover self-test
         env:

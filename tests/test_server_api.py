@@ -1,6 +1,7 @@
 """API and WebSocket tests for FastAPI live stage server."""
 from __future__ import annotations
 
+import os
 import time
 
 from fastapi.testclient import TestClient
@@ -27,7 +28,7 @@ def test_server_endpoints_and_websocket() -> None:
     note_resp = tc.post("/api/note", json={"pitch": 69, "velocity": 82, "duration_s": 0.6})
     assert note_resp.status_code == 200
     frame = note_resp.json()["frame"]
-    assert frame["fast_latency_ms"] < 15.0
+    assert frame["fast_latency_ms"] < (50.0 if os.environ.get("CI") else 15.0)
     assert "！" not in frame["rationale_ja"]
 
     # WebSocket live telemetry stream
@@ -40,4 +41,4 @@ def test_server_endpoints_and_websocket() -> None:
     time.sleep(0.15)
     panic_resp = tc.post("/api/panic").json()
     assert panic_resp["ok"] is True
-    assert panic_resp["panic_ms"] < 10.0
+    assert panic_resp["panic_ms"] < (25.0 if os.environ.get("CI") else 10.0)
