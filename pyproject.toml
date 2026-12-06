@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "strata-piano"
-version = "4.0.0"
-description = "Sync-Strata (Qwen3.8-Flash-Next 125B MoE / Sync-M) x Monophonic Real-Time Parallel Layering System for Yamaha Disklavier"
+name = "strata"
+version = "5.0.0"
+description = "Real-time monophonic piano accompaniment and grand orchestral layering system (M1 MacBook Pro <-> Windows RTX 3070 via Tailscale/Cloudflare)"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -24,6 +24,8 @@ dependencies = [
 live = [
   "python-rtmidi>=1.5.0",
   "sounddevice>=0.4.6",
+  "symusic>=0.5.0",
+  "lameenc>=1.7.0",
 ]
 dev = [
   "pytest>=8.0.0",
@@ -43,4 +45,4 @@ addopts = "-q"
 [tool.ruff]
 line-length = 120
 target-version = "py311"
-exclude = [".venv", "data", "obsidian_vault", "web-demo"]
+exclude = [".venv", "data", "web-demo"]

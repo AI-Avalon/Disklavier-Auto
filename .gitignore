@@ -7,6 +7,7 @@ __pycache__/
 *.tmp
 *.bak
 .pytest_cache/
+.ruff_cache/
 node_modules/
 dist/
 data/telemetry/exports/
@@ -23,6 +24,8 @@ data/midi/
 !docs/demos/*.mp3
 !docs/demos/*.mid
 !docs/demos/*.musicxml
+!web-demo/audio/*.mp3
+!web-demo/audio/*.mid
 *.pt
 !data/models/*.pt
 !data/models/*.json
@@ -41,4 +44,3 @@ data/telemetry/production_readiness_report.json
 .env.mac
 .env.remote
 config.remote.env
-
