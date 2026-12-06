@@ -336,7 +336,7 @@ class VoicingEngine:
             candidate_pcs = [root_pc % 12, third_pc % 12]
 
         low_bound = 26 if stage == 4 else 33  # D1 in Stage 4 climax, A1 otherwise
-        high_bound = min(47, melody_pitch - 15)  # Always safely below melody & below C3
+        high_bound = 38 if stage == 4 else min(47, melody_pitch - 15)  # Keep room for octave bass in Stage 4
         if high_bound <= low_bound:
             high_bound = 47
 
@@ -350,6 +350,8 @@ class VoicingEngine:
                 score = 0.0
                 if is_root:
                     score += 0.35
+                if preferred_bass_pc is not None and pc == (preferred_bass_pc % 12):
+                    score += 2.20  # Anchor explicit slash-chord / pedal-point bass reliably
                 if stage == 4 and p <= 38:
                     score += 1.15  # Deep foundational bass in Stage 4
                 elif stage == 1 and 38 <= p <= 45:
@@ -411,54 +413,63 @@ class VoicingEngine:
         seventh_pc = chord_pcs[3] if len(chord_pcs) > 3 else (root_pc + 11) % 12
 
         def _above(min_p: int, target_pc: int, max_p: int) -> int | None:
+            mel_pc = melody_pitch % 12
+            if (target_pc - mel_pc) % 12 in (1, 11):
+                return None  # Skip chord extensions that form m2/M7 clash against human melody note
             for p in range(min_p, max_p + 1):
-                if p % 12 == target_pc:
+                if p % 12 == target_pc and abs(p - melody_pitch) > 2:
                     return p
             return None
 
-        melody_ceiling = max(49, melody_pitch - 3)
+        melody_ceiling = max(52, melody_pitch - 3)
         raw_pitches: list[int] = [bass_p]
 
         if stage == 1:
-            # Sparse transparent open 5th and 9th/10th
             p_fifth = _above(max(43, bass_p + 7), fifth_pc, min(58, melody_ceiling))
             if p_fifth is not None:
                 raw_pitches.append(p_fifth)
             p_ninth = _above(50, ninth_pc, min(64, melody_ceiling))
             if p_ninth is not None:
                 raw_pitches.append(p_ninth)
+            p_tenth = _above(52, third_pc, min(66, melody_ceiling))
+            if p_tenth is not None and len(raw_pitches) < 3:
+                raw_pitches.append(p_tenth)
         elif stage == 2:
-            # 10th-12th flowing left-hand spread
             p_fifth = _above(bass_p + 7, fifth_pc, min(57, melody_ceiling))
-            p_tenth = _above(max(48, bass_p + 14), third_pc, min(65, melody_ceiling))
             p_oct = _above(max(48, bass_p + 12), root_pc, min(63, melody_ceiling))
+            p_tenth = _above(max(48, bass_p + 14), third_pc, min(65, melody_ceiling))
             for cand in (p_fifth, p_oct, p_tenth):
                 if cand is not None:
                     raw_pitches.append(cand)
         elif stage == 3:
-            # Warm rich open voicing with 7th/9th color
             p_fifth = _above(bass_p + 7, fifth_pc, min(56, melody_ceiling))
-            p_tenth = _above(max(48, bass_p + 14), third_pc, min(66, melody_ceiling))
-            p_color = _above(max(52, bass_p + 17), ninth_pc if "9" in chord_quality else seventh_pc, min(69, melody_ceiling))
             p_root_mid = _above(48, root_pc, min(62, melody_ceiling))
+            p_tenth = _above(max(48, bass_p + 14), third_pc, min(66, melody_ceiling))
+            p_color = _above(
+                max(52, bass_p + 17),
+                ninth_pc if "9" in chord_quality else seventh_pc,
+                min(69, melody_ceiling),
+            )
             for cand in (p_fifth, p_root_mid, p_tenth, p_color):
                 if cand is not None:
                     raw_pitches.append(cand)
         elif stage == 4:
-            # Orchestral climax: deep octave bass + 2-octave grand wave + add9/maj9/m11 color
-            oct_bass = bass_p + 12
-            if oct_bass <= 47:
+            # Orchestral climax: deep octave bass + 2-octave grand wave + high cascade shimmer
+            oct_bass = bass_p + 12 if (bass_p + 12) <= 47 else bass_p
+            if oct_bass != bass_p:
                 raw_pitches.append(oct_bass)
             p_fifth = _above(max(43, oct_bass + 7), fifth_pc, min(60, melody_ceiling))
-            p_tenth = _above(max(48, oct_bass + 12), third_pc, min(68, melody_ceiling))
-            p_ninth = _above(max(53, oct_bass + 14), ninth_pc, min(72, melody_ceiling))
-            p_seventh = _above(max(55, oct_bass + 17), seventh_pc, min(75, melody_ceiling))
-            p_upper_fifth = _above(max(60, oct_bass + 19), fifth_pc, min(79, melody_ceiling))
-            for cand in (p_fifth, p_tenth, p_ninth, p_seventh, p_upper_fifth):
+            p_oct_mid = _above(48, root_pc, min(64, melody_ceiling))
+            p_tenth = _above(52, third_pc, min(68, melody_ceiling))
+            p_ninth = _above(54, ninth_pc, min(72, melody_ceiling))
+            # Sparkling upper-register arpeggio resonance cleanly above human melody (+7..+22)
+            sparkle_low = min(90, melody_pitch + 7)
+            p_hi_root = _above(sparkle_low, root_pc, min(96, melody_pitch + 19))
+            p_hi_fifth = _above(sparkle_low + 4, fifth_pc, min(98, melody_pitch + 24))
+            for cand in (p_fifth, p_oct_mid, p_tenth, p_ninth, p_hi_root, p_hi_fifth):
                 if cand is not None:
                     raw_pitches.append(cand)
         else:
-            # Stage 5 warm tonic resolution (add9)
             p_fifth = _above(max(43, bass_p + 7), fifth_pc, min(58, melody_ceiling))
             p_tenth = _above(max(48, bass_p + 15), third_pc, min(64, melody_ceiling))
             p_ninth = _above(50, ninth_pc, min(67, melody_ceiling))
@@ -467,12 +478,14 @@ class VoicingEngine:
                     raw_pitches.append(cand)
 
         safe_pitches = enforce_low_interval_limit(raw_pitches)
-        # Keep only below melody ceiling (except dedicated high obligato added separately)
-        safe_pitches = [p for p in safe_pitches if p <= melody_ceiling]
+        if stage < 4:
+            safe_pitches = [p for p in safe_pitches if p <= melody_ceiling]
+        else:
+            # In Stage 4 allow either below melody_ceiling or clearly above melody (+7+)
+            safe_pitches = [p for p in safe_pitches if p <= melody_ceiling or p >= melody_pitch + 7]
         if not safe_pitches:
             safe_pitches = [max(28, min(46, bass_p))]
 
-        # Map onto pattern arpeggio offsets and velocity weights
         notes_out: list[VoicedNote] = []
         time_scale = max(0.72, min(1.55, rubato_scale))
         dur_base = {1: 1.35, 2: 0.95, 3: 0.90, 4: 1.15, 5: 1.65}.get(stage, 1.0) * time_scale
@@ -481,15 +494,18 @@ class VoicingEngine:
             off_idx = min(idx, len(pat.arpeggio_offsets_s) - 1)
             delay = pat.arpeggio_offsets_s[off_idx] * time_scale
             weight = pat.velocity_weights[off_idx]
-            # Keep inner voices slightly softer than melody so human line always sings above
             role = "bass" if p < 48 else "accompaniment"
             vel = round(base_velocity * weight)
-            if role == "accompaniment":
-                vel = min(vel, max(22, base_velocity - 6))
+            if p > melody_pitch:
+                # Upper cascade shimmer stays delicate behind singing melody
+                vel = min(vel, max(28, base_velocity - 12))
+            elif role == "accompaniment":
+                vel = min(vel, max(26, base_velocity - 6))
+            min_vel_stage = 26 if stage in (1, 5) else 24
             notes_out.append(
                 VoicedNote(
                     pitch=p,
-                    velocity=max(20, min(108, vel)),
+                    velocity=max(min_vel_stage, min(108, vel)),
                     delay_s=round(delay, 4),
                     duration_s=round(max(0.28, dur_base - delay * 0.4), 3),
                     role=role,

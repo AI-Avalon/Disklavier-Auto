@@ -155,6 +155,7 @@ class MelodyTracker:
         self._last_motif_match_ts: float = -999.0
         self._active_motif_repeat: int = 1
         self._last_fingerprint: tuple[int, ...] = ()
+        self._last_analysis: MelodyAnalysis | None = None
 
     def reset(self) -> None:
         self._notes.clear()
@@ -173,6 +174,7 @@ class MelodyTracker:
         self._last_motif_match_ts = -999.0
         self._active_motif_repeat = 1
         self._last_fingerprint = ()
+        self._last_analysis = None
 
     def _pc_histogram(self, now: float, half_life_s: float) -> list[float]:
         hist = [0.0] * 12
@@ -353,6 +355,10 @@ class MelodyTracker:
             vex_sig = "Am" if is_minor else "C"
         return key_label, vex_sig
 
+    def latest_analysis(self) -> MelodyAnalysis | None:
+        """Return the most recent MelodyAnalysis without mutating tracker state."""
+        return self._last_analysis
+
     def ingest_note(
         self,
         pitch: int,
@@ -421,7 +427,7 @@ class MelodyTracker:
 
         rubato_ratio = round(self._estimated_bpm / max(40.0, self._baseline_bpm), 3)
 
-        return MelodyAnalysis(
+        analysis = MelodyAnalysis(
             pitch=pitch,
             velocity=velocity,
             ts=ts,
@@ -446,3 +452,5 @@ class MelodyTracker:
             pitch_span=pitch_span,
             notes_per_sec=round(notes_per_sec, 2),
         )
+        self._last_analysis = analysis
+        return analysis

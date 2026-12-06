@@ -1,0 +1,267 @@
+{
+  "round_1_baseline": {
+    "notes": "Initial baseline run revealed 3 post-guard Low-Interval Limit violations in scenario_3 (guard downward slide below C3), Stage 4 upper-voice truncation on mid-register melodies (4.64 voices in scenario_4), and tracker double-ingest on Deep Loop snapshot.",
+    "metrics_summary": {
+      "scenario_1_grand_arch": {
+        "grandeur_score": 98.56,
+        "muddy_bass_violations": 0,
+        "stage_4_voices": 6.2
+      },
+      "scenario_2_rubato_breath": {
+        "grandeur_score": 97.52,
+        "muddy_bass_violations": 0,
+        "stage_4_voices": 5.33
+      },
+      "scenario_3_modulation_accidentals": {
+        "grandeur_score": 70.0,
+        "muddy_bass_violations": 3,
+        "stage_4_voices": 8.4
+      },
+      "scenario_4_motif_reharmonize_4x": {
+        "grandeur_score": 94.4,
+        "muddy_bass_violations": 0,
+        "stage_4_voices": 4.64
+      }
+    }
+  },
+  "round_2_lil_and_cascade": {
+    "notes": "Added read-only tracker.latest_analysis(), octave-first bass guard offsets (<C3), post-guard LIL octave lift, and Stage 4 upper-cascade shimmer above melody ceiling. Muddy bass violations dropped to 0 across all scenarios and Stage 4 voices rose to 7.09-8.33.",
+    "metrics_summary": {
+      "scenario_1_grand_arch": {
+        "grandeur_score": 100.0,
+        "muddy_bass_violations": 0,
+        "stage_4_voices": 7.75
+      },
+      "scenario_2_rubato_breath": {
+        "grandeur_score": 99.9,
+        "muddy_bass_violations": 0,
+        "stage_4_voices": 8.33
+      },
+      "scenario_3_modulation_accidentals": {
+        "grandeur_score": 100.0,
+        "muddy_bass_violations": 0,
+        "stage_4_voices": 8.0
+      },
+      "scenario_4_motif_reharmonize_4x": {
+        "grandeur_score": 100.0,
+        "muddy_bass_violations": 0,
+        "stage_4_voices": 7.09
+      }
+    }
+  },
+  "round_3_final": {
+    "notes": "Eliminated duplicate accompaniment/obligato pitches, allowed wide lower-register maj7/9 bass support (e.g. F2 under E4), and anchored explicit slash/pedal-point bass (+2.2 voice-leading weight). Avg bass step dropped to 1.25-2.35 semitones with 0 duplicate frames.",
+    "scenarios": {
+      "scenario_1_grand_arch": {
+        "session_id": "scenario_1_grand_arch_744d35a5",
+        "scenario": "scenario_1_grand_arch",
+        "max_fast_latency_ms": 0.26,
+        "p99_fast_latency_ms": 0.26,
+        "finger_collisions": 0,
+        "unintended_m2_collisions": 0,
+        "muddy_bass_violations": 0,
+        "duplicate_pitch_frames": 0,
+        "avg_bass_step_semitones": 1.25,
+        "stages_visited": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "stage_1": {
+          "count": 4,
+          "mean_span": 14.5,
+          "mean_voices": 3.0,
+          "mean_velocity": 26.17
+        },
+        "stage_4": {
+          "count": 8,
+          "mean_span": 55.38,
+          "mean_voices": 7.5,
+          "mean_velocity": 72.73
+        },
+        "stage_5": {
+          "count": 2,
+          "mean_span": 14.0,
+          "mean_voices": 3.0,
+          "mean_velocity": 26.0
+        },
+        "grandeur_expansion_ratio": 3.82,
+        "grandeur_score": 100.0,
+        "reharmonization_variety_rate": 1.0,
+        "obligato_breath_response_rate": 1.0,
+        "dense_passage_suppression_rate": 1.0,
+        "damper_pedal_activity_rate": 1.0,
+        "una_corda_dynamic_range": 0.85,
+        "repedal_count": 9,
+        "safety_passed": true
+      },
+      "scenario_2_rubato_breath": {
+        "session_id": "scenario_2_rubato_breath_687abaee",
+        "scenario": "scenario_2_rubato_breath",
+        "max_fast_latency_ms": 0.212,
+        "p99_fast_latency_ms": 0.212,
+        "finger_collisions": 0,
+        "unintended_m2_collisions": 0,
+        "muddy_bass_violations": 0,
+        "duplicate_pitch_frames": 0,
+        "avg_bass_step_semitones": 2.35,
+        "stages_visited": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "stage_1": {
+          "count": 4,
+          "mean_span": 15.5,
+          "mean_voices": 3.0,
+          "mean_velocity": 27.92
+        },
+        "stage_4": {
+          "count": 3,
+          "mean_span": 58.0,
+          "mean_voices": 7.33,
+          "mean_velocity": 63.59
+        },
+        "stage_5": {
+          "count": 2,
+          "mean_span": 16.0,
+          "mean_voices": 4.0,
+          "mean_velocity": 26.0
+        },
+        "grandeur_expansion_ratio": 3.74,
+        "grandeur_score": 100.0,
+        "reharmonization_variety_rate": 1.0,
+        "obligato_breath_response_rate": 1.0,
+        "dense_passage_suppression_rate": 1.0,
+        "damper_pedal_activity_rate": 1.0,
+        "una_corda_dynamic_range": 0.85,
+        "repedal_count": 6,
+        "safety_passed": true
+      },
+      "scenario_3_modulation_accidentals": {
+        "session_id": "scenario_3_modulation_accidentals_3adf2e10",
+        "scenario": "scenario_3_modulation_accidentals",
+        "max_fast_latency_ms": 0.347,
+        "p99_fast_latency_ms": 0.347,
+        "finger_collisions": 0,
+        "unintended_m2_collisions": 0,
+        "muddy_bass_violations": 0,
+        "duplicate_pitch_frames": 0,
+        "avg_bass_step_semitones": 2.0,
+        "stages_visited": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "stage_1": {
+          "count": 4,
+          "mean_span": 14.25,
+          "mean_voices": 2.5,
+          "mean_velocity": 27.2
+        },
+        "stage_4": {
+          "count": 5,
+          "mean_span": 57.8,
+          "mean_voices": 7.6,
+          "mean_velocity": 69.21
+        },
+        "stage_5": {
+          "count": 1,
+          "mean_span": 26.0,
+          "mean_voices": 4.0,
+          "mean_velocity": 26.0
+        },
+        "grandeur_expansion_ratio": 4.06,
+        "grandeur_score": 100.0,
+        "reharmonization_variety_rate": 1.0,
+        "obligato_breath_response_rate": 1.0,
+        "dense_passage_suppression_rate": 1.0,
+        "damper_pedal_activity_rate": 1.0,
+        "una_corda_dynamic_range": 0.85,
+        "repedal_count": 10,
+        "safety_passed": true
+      },
+      "scenario_4_motif_reharmonize_4x": {
+        "session_id": "scenario_4_motif_reharmonize_4x_3f031716",
+        "scenario": "scenario_4_motif_reharmonize_4x",
+        "max_fast_latency_ms": 0.239,
+        "p99_fast_latency_ms": 0.239,
+        "finger_collisions": 0,
+        "unintended_m2_collisions": 0,
+        "muddy_bass_violations": 0,
+        "duplicate_pitch_frames": 0,
+        "avg_bass_step_semitones": 1.5,
+        "stages_visited": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "stage_1": {
+          "count": 4,
+          "mean_span": 14.5,
+          "mean_voices": 3.0,
+          "mean_velocity": 26.25
+        },
+        "stage_4": {
+          "count": 11,
+          "mean_span": 49.55,
+          "mean_voices": 6.27,
+          "mean_velocity": 70.55
+        },
+        "stage_5": {
+          "count": 2,
+          "mean_span": 14.0,
+          "mean_voices": 3.0,
+          "mean_velocity": 26.0
+        },
+        "grandeur_expansion_ratio": 3.42,
+        "grandeur_score": 98.72,
+        "reharmonization_variety_rate": 1.0,
+        "obligato_breath_response_rate": 1.0,
+        "dense_passage_suppression_rate": 1.0,
+        "damper_pedal_activity_rate": 1.0,
+        "una_corda_dynamic_range": 0.85,
+        "repedal_count": 10,
+        "safety_passed": true
+      }
+    },
+    "exported": {
+      "scenario_1_grand_arch": {
+        "solo_midi": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_1_grand_arch_solo.mid",
+        "solo_mp3": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_1_grand_arch_solo.mp3",
+        "full_midi": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_1_grand_arch_full.mid",
+        "full_mp3": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_1_grand_arch_full.mp3",
+        "timeline_json": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_1_grand_arch_timeline.json"
+      },
+      "scenario_2_rubato_breath": {
+        "solo_midi": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_2_rubato_breath_solo.mid",
+        "solo_mp3": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_2_rubato_breath_solo.mp3",
+        "full_midi": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_2_rubato_breath_full.mid",
+        "full_mp3": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_2_rubato_breath_full.mp3",
+        "timeline_json": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_2_rubato_breath_timeline.json"
+      },
+      "scenario_3_modulation_accidentals": {
+        "solo_midi": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_3_modulation_accidentals_solo.mid",
+        "solo_mp3": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_3_modulation_accidentals_solo.mp3",
+        "full_midi": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_3_modulation_accidentals_full.mid",
+        "full_mp3": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_3_modulation_accidentals_full.mp3",
+        "timeline_json": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_3_modulation_accidentals_timeline.json"
+      },
+      "scenario_4_motif_reharmonize_4x": {
+        "solo_midi": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_4_motif_reharmonize_4x_solo.mid",
+        "solo_mp3": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_4_motif_reharmonize_4x_solo.mp3",
+        "full_midi": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_4_motif_reharmonize_4x_full.mid",
+        "full_mp3": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_4_motif_reharmonize_4x_full.mp3",
+        "timeline_json": "D:\\Users\\gakuto\\Documents\\GitHub\\Disklavier-Auto\\docs\\demos\\scenario_4_motif_reharmonize_4x_timeline.json"
+      }
+    }
+  }
+}

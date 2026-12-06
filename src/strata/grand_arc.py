@@ -191,6 +191,19 @@ class GrandArcEngine:
         pedal_point_pc: int | None = None
         rationale = self._directive.rationale_ja
 
+        # Stage 5 always locks onto warm tonic cadence regardless of prior Stage 3/4 directive
+        if stage == 5:
+            root_pc = tonic
+            third = (tonic + (3 if is_minor else 4)) % 12
+            fifth = (tonic + 7) % 12
+            ninth = (tonic + 2) % 12
+            chord_pcs = (root_pc, third, fifth, ninth)
+            quality = "m(add9)" if is_minor else "add9"
+            chord_symbol = f"{pc_names[root_pc]}{quality}"
+            preferred_bass_pc = tonic
+            rationale = f"終止移行を検出し、{chord_symbol} の開離和音とウナ・コルダで主音へ静かに着地する。"
+            return root_pc, chord_pcs, quality, chord_symbol, preferred_bass_pc, None, sanitize_diction(rationale)
+
         # If remote/local Deep Loop supplied explicit reharmonized harmony compatible with current melody note:
         d = self._directive
         mel_pc = analysis.pitch % 12
@@ -217,18 +230,7 @@ class GrandArcEngine:
 
         # Deterministic musical reharmonization rules per motif repetition count (Technique 5)
         rep = analysis.motif_repeat_count
-        if stage == 5:
-            # Warm tonic resolution with add9 (or Picardy major 9th at final cadence)
-            root_pc = tonic
-            third = (tonic + (3 if is_minor else 4)) % 12
-            fifth = (tonic + 7) % 12
-            ninth = (tonic + 2) % 12
-            chord_pcs = (root_pc, third, fifth, ninth)
-            quality = "m(add9)" if is_minor else "add9"
-            chord_symbol = f"{pc_names[root_pc]}{quality}"
-            preferred_bass_pc = tonic
-            rationale = f"終止移行を検出し、{chord_symbol} の開離和音とウナ・コルダで主音へ静かに着地する。"
-        elif rep == 2:
+        if rep == 2:
             # Modal interchange & descending line cliche bass (e.g. bVImaj7 / bVIIadd9 / i6)
             self._cliche_step = (self._cliche_step + 1) % 3
             if is_minor:
@@ -292,6 +294,7 @@ class GrandArcEngine:
         stage: int,
         chord_pcs: tuple[int, ...],
         root_pc: int,
+        occupied_pitches: set[int] | None = None,
     ) -> list[VoicedNote]:
         """Generate Technique 3 obligato answer ONLY during human breathing gaps, using contrary motion / 3rd-6th."""
         if stage < 2 or stage == 5 or analysis.is_dense_passage or not analysis.is_breathing_gap:
@@ -300,6 +303,7 @@ class GrandArcEngine:
             return []
 
         mel_p = analysis.pitch
+        taken = set(occupied_pitches or ()) | {mel_p}
         # Contrary motion: if human moved up, answer steps downward in upper/inner singing register; if down, rise
         direction = -1 if analysis.melody_contour >= 0 else 1
 
@@ -310,7 +314,7 @@ class GrandArcEngine:
             target_center = mel_p - 7
 
         target_center = max(55, min(91, target_center))
-        # Snap to chord/scale consonance (avoid m2/M7 with human note)
+        # Snap to chord/scale consonance (avoid m2/M7 with human note and duplicate frame pitches)
         scale_pcs = set(chord_pcs) | {root_pc, (root_pc + 2) % 12, (root_pc + 7) % 12}
 
         def _snap_consonant(approx_p: int, forbidden: set[int]) -> int | None:
@@ -319,6 +323,8 @@ class GrandArcEngine:
             for cand in range(max(52, approx_p - 5), min(94, approx_p + 6)):
                 if cand in forbidden or abs(cand - mel_p) <= 2:
                     continue
+                if any(abs(cand - fp) <= 1 for fp in taken if fp != mel_p):
+                    continue
                 if (cand - mel_p) % 12 in (1, 11):
                     continue
                 if (cand % 12) in scale_pcs and abs(cand - approx_p) < best_dist:
@@ -326,21 +332,23 @@ class GrandArcEngine:
                     best_dist = abs(cand - approx_p)
             return best
 
-        p1 = _snap_consonant(target_center, {mel_p})
+        p1 = _snap_consonant(target_center, taken)
         if p1 is None:
             return []
+        taken.add(p1)
 
         # Stepwise 2-note or 3-note suspension/resolution figure in contrary motion
-        p2 = _snap_consonant(p1 + direction * 2, {mel_p, p1})
+        p2 = _snap_consonant(p1 + direction * 2, taken)
         notes: list[VoicedNote] = []
         vel_base = max(28, min(88, int(analysis.velocity * (0.78 if stage == 4 else 0.70))))
         delay_1 = 0.14 if analysis.breath_duration_s < 0.8 else 0.18
         notes.append(VoicedNote(pitch=p1, velocity=vel_base, delay_s=delay_1, duration_s=0.34, role="obligato"))
 
         if p2 is not None:
+            taken.add(p2)
             notes.append(VoicedNote(pitch=p2, velocity=max(24, vel_base - 6), delay_s=round(delay_1 + 0.19, 3), duration_s=0.42, role="obligato"))
         if stage >= 3 and analysis.breath_duration_s >= 0.80 and p2 is not None:
-            p3 = _snap_consonant(p2 + direction * 2, {mel_p, p1, p2})
+            p3 = _snap_consonant(p2 + direction * 2, taken)
             if p3 is not None:
                 notes.append(VoicedNote(pitch=p3, velocity=max(22, vel_base - 10), delay_s=round(delay_1 + 0.38, 3), duration_s=0.52, role="obligato"))
 
@@ -432,8 +440,11 @@ class GrandArcEngine:
             rubato_scale=rubato_scale,
         )
 
-        # Technique 3: breath-gap obligato counterpoint
-        obligato_notes = self._build_breath_obligato(analysis, stage, chord_pcs, root_pc)
+        # Technique 3: breath-gap obligato counterpoint (avoiding duplicate pitches with accompaniment)
+        occupied = {vn.pitch for vn in voiced_notes}
+        obligato_notes = self._build_breath_obligato(
+            analysis, stage, chord_pcs, root_pc, occupied_pitches=occupied
+        )
         all_planned = voiced_notes + obligato_notes
 
         midi_cmds: list[MidiNoteCmd] = list(ttl_cmds)
@@ -442,21 +453,60 @@ class GrandArcEngine:
             if chord_changed:
                 for active_p in list(self.guard.ai_active.keys()):
                     midi_cmds.extend(self.guard.release_ai_note(active_p, now=now))
+            emitted_pitches: list[int] = []
+            filtered_planned: list[VoicedNote] = []
+            allow_maj7 = "maj" in quality or "9" in quality or stage >= 2
             for vn in all_planned:
+                cand_pitch = vn.pitch
+                if cand_pitch in emitted_pitches:
+                    continue
+                if cand_pitch < 48 and any(
+                    ep < 48 and abs(cand_pitch - ep) not in (7,) and abs(cand_pitch - ep) < 12
+                    for ep in emitted_pitches
+                ):
+                    cand_pitch += 12
                 note_ts = now + vn.delay_s
                 filtered = self.guard.filter_ai_note_on(
-                    vn.pitch,
+                    cand_pitch,
                     vn.velocity,
                     role=vn.role,
                     now=note_ts,
-                    allow_wide_maj7=(stage >= 3 and "maj" in quality),
+                    allow_wide_maj7=allow_maj7,
                 )
                 for cmd in filtered:
                     if cmd.is_on:
-                        # Reflect any consonant slide back onto the planned VoicedNote pitch for timeline/score accuracy
-                        vn.pitch = cmd.pitch
-                        vn.velocity = cmd.velocity
-                midi_cmds.extend(filtered)
+                        if cmd.pitch in emitted_pitches:
+                            continue
+                        if cmd.pitch < 48 and any(
+                            ep < 48 and abs(cmd.pitch - ep) not in (7,) and abs(cmd.pitch - ep) < 12
+                            for ep in emitted_pitches
+                        ):
+                            midi_cmds.extend(self.guard.release_ai_note(cmd.pitch, now=note_ts + 0.001))
+                            lifted_cmds = self.guard.filter_ai_note_on(
+                                cmd.pitch + 12,
+                                cmd.velocity,
+                                role="accompaniment",
+                                now=note_ts + 0.002,
+                                allow_wide_maj7=allow_maj7,
+                            )
+                            for lc in lifted_cmds:
+                                if lc.is_on and lc.pitch not in emitted_pitches:
+                                    vn.pitch = lc.pitch
+                                    vn.velocity = lc.velocity
+                                    emitted_pitches.append(lc.pitch)
+                                    filtered_planned.append(vn)
+                            midi_cmds.extend(lifted_cmds)
+                        else:
+                            vn.pitch = cmd.pitch
+                            vn.velocity = cmd.velocity
+                            emitted_pitches.append(cmd.pitch)
+                            filtered_planned.append(vn)
+                            midi_cmds.append(cmd)
+                    else:
+                        midi_cmds.append(cmd)
+            all_planned = filtered_planned
+            voiced_notes = [n for n in all_planned if n.role != "obligato"]
+            obligato_notes = [n for n in all_planned if n.role == "obligato"]
 
         damper_cc64, una_corda_cc67, pedal_cmds = self._compute_pedals(stage, chord_changed, now)
         prefer_flat = analysis.tonic_pc in FLAT_KEY_PCS or "minor" in analysis.mode

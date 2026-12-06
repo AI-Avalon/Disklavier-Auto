@@ -1,0 +1,1578 @@
+{
+  "scenario": "scenario_4_motif_reharmonize_4x",
+  "title": "同一モチーフ4回反復リハーモナイズ比較",
+  "bpm": 74.0,
+  "duration_s": 16.24,
+  "timeline": [
+    {
+      "time_s": 0.0,
+      "duration_s": 0.48,
+      "fast_latency_ms": 0.129,
+      "stage": 1,
+      "stage_label": "Stage 1: 静謐な導入",
+      "arc_energy": 0.121,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm9",
+      "roman_numeral": "i",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 76.0,
+      "damper_cc64": 64,
+      "una_corda_cc67": 108,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "D Minor の Dm9 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 62,
+        "velocity": 50,
+        "vex_key": "d/4"
+      },
+      "ai": [
+        {
+          "pitch": 38,
+          "velocity": 26,
+          "delay_s": 0.0,
+          "duration_s": 1.35,
+          "role": "bass",
+          "vex_key": "d/2"
+        },
+        {
+          "pitch": 45,
+          "velocity": 26,
+          "delay_s": 0.045,
+          "duration_s": 1.332,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 26,
+          "delay_s": 0.095,
+          "duration_s": 1.312,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        }
+      ]
+    },
+    {
+      "time_s": 0.52,
+      "duration_s": 0.44,
+      "fast_latency_ms": 0.143,
+      "stage": 1,
+      "stage_label": "Stage 1: 静謐な導入",
+      "arc_energy": 0.112,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm9",
+      "roman_numeral": "i",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 87.0,
+      "damper_cc64": 64,
+      "una_corda_cc67": 108,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "D Minor の Dm9 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 65,
+        "velocity": 52,
+        "vex_key": "f/4"
+      },
+      "ai": [
+        {
+          "pitch": 41,
+          "velocity": 26,
+          "delay_s": 0.0,
+          "duration_s": 1.179,
+          "role": "bass",
+          "vex_key": "f/2"
+        },
+        {
+          "pitch": 53,
+          "velocity": 26,
+          "delay_s": 0.0279,
+          "duration_s": 1.168,
+          "role": "accompaniment",
+          "vex_key": "f/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 26,
+          "delay_s": 0.0279,
+          "duration_s": 1.168,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        }
+      ]
+    },
+    {
+      "time_s": 1.0,
+      "duration_s": 0.48,
+      "fast_latency_ms": 0.14,
+      "stage": 1,
+      "stage_label": "Stage 1: 静謐な導入",
+      "arc_energy": 0.132,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm9",
+      "roman_numeral": "i",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 95.0,
+      "damper_cc64": 64,
+      "una_corda_cc67": 108,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "D調の初回提示として Dm9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 69,
+        "velocity": 56,
+        "vex_key": "a/4"
+      },
+      "ai": [
+        {
+          "pitch": 38,
+          "velocity": 29,
+          "delay_s": 0.0,
+          "duration_s": 1.08,
+          "role": "bass",
+          "vex_key": "d/2"
+        },
+        {
+          "pitch": 45,
+          "velocity": 26,
+          "delay_s": 0.036,
+          "duration_s": 1.066,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 26,
+          "delay_s": 0.076,
+          "duration_s": 1.05,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        }
+      ]
+    },
+    {
+      "time_s": 1.52,
+      "duration_s": 0.42,
+      "fast_latency_ms": 0.139,
+      "stage": 1,
+      "stage_label": "Stage 1: 静謐な導入",
+      "arc_energy": 0.143,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm9",
+      "roman_numeral": "iv",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 100.7,
+      "damper_cc64": 64,
+      "una_corda_cc67": 108,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "D調の初回提示として Dm9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 67,
+        "velocity": 52,
+        "vex_key": "g/4"
+      },
+      "ai": [
+        {
+          "pitch": 38,
+          "velocity": 26,
+          "delay_s": 0.0,
+          "duration_s": 1.019,
+          "role": "bass",
+          "vex_key": "d/2"
+        },
+        {
+          "pitch": 45,
+          "velocity": 26,
+          "delay_s": 0.0242,
+          "duration_s": 1.009,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 26,
+          "delay_s": 0.0242,
+          "duration_s": 1.009,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        }
+      ]
+    },
+    {
+      "time_s": 1.98,
+      "duration_s": 0.44,
+      "fast_latency_ms": 0.147,
+      "stage": 2,
+      "stage_label": "Stage 2: 伴奏のうねり",
+      "arc_energy": 0.175,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm9",
+      "roman_numeral": "iv",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 104.8,
+      "damper_cc64": 92,
+      "una_corda_cc67": 72,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "D調の初回提示として Dm9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 65,
+        "velocity": 50,
+        "vex_key": "f/4"
+      },
+      "ai": [
+        {
+          "pitch": 38,
+          "velocity": 24,
+          "delay_s": 0.0,
+          "duration_s": 0.95,
+          "role": "bass",
+          "vex_key": "d/2"
+        },
+        {
+          "pitch": 45,
+          "velocity": 24,
+          "delay_s": 0.184,
+          "duration_s": 0.876,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 62,
+          "velocity": 24,
+          "delay_s": 0.28,
+          "duration_s": 0.838,
+          "role": "accompaniment",
+          "vex_key": "d/4"
+        }
+      ]
+    },
+    {
+      "time_s": 2.46,
+      "duration_s": 0.78,
+      "fast_latency_ms": 0.174,
+      "stage": 2,
+      "stage_label": "Stage 2: 伴奏のうねり",
+      "arc_energy": 0.191,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Fmaj7",
+      "roman_numeral": "III",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 110.5,
+      "damper_cc64": 92,
+      "una_corda_cc67": 72,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "D Minor の Fmaj7 を保持し、C3未満の密集を避けた開離配置で支持する。",
+      "human": {
+        "pitch": 64,
+        "velocity": 48,
+        "vex_key": "e/4"
+      },
+      "ai": [
+        {
+          "pitch": 41,
+          "velocity": 33,
+          "delay_s": 0.0,
+          "duration_s": 0.901,
+          "role": "bass",
+          "vex_key": "f/2"
+        },
+        {
+          "pitch": 48,
+          "velocity": 27,
+          "delay_s": 0.0806,
+          "duration_s": 0.869,
+          "role": "accompaniment",
+          "vex_key": "c/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 29,
+          "delay_s": 0.166,
+          "duration_s": 0.835,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 55,
+          "velocity": 33,
+          "delay_s": 0.14,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "g/3"
+        },
+        {
+          "pitch": 60,
+          "velocity": 27,
+          "delay_s": 0.33,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "c/4"
+        }
+      ]
+    },
+    {
+      "time_s": 3.46,
+      "duration_s": 0.44,
+      "fast_latency_ms": 0.161,
+      "stage": 2,
+      "stage_label": "Stage 2: 伴奏のうねり",
+      "arc_energy": 0.196,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm9",
+      "roman_numeral": "i",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 111.8,
+      "damper_cc64": 92,
+      "una_corda_cc67": 72,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "D調の初回提示として Dm9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 62,
+        "velocity": 64,
+        "vex_key": "d/4"
+      },
+      "ai": [
+        {
+          "pitch": 41,
+          "velocity": 44,
+          "delay_s": 0.0,
+          "duration_s": 0.89,
+          "role": "bass",
+          "vex_key": "f/2"
+        },
+        {
+          "pitch": 57,
+          "velocity": 37,
+          "delay_s": 0.0656,
+          "duration_s": 0.864,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 53,
+          "velocity": 44,
+          "delay_s": 0.18,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "f/3"
+        }
+      ]
+    },
+    {
+      "time_s": 3.94,
+      "duration_s": 0.42,
+      "fast_latency_ms": 0.145,
+      "stage": 2,
+      "stage_label": "Stage 2: 伴奏のうねり",
+      "arc_energy": 0.21,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm9",
+      "roman_numeral": "i",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 115.5,
+      "damper_cc64": 92,
+      "una_corda_cc67": 72,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "D調の初回提示として Dm9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 65,
+        "velocity": 68,
+        "vex_key": "f/4"
+      },
+      "ai": [
+        {
+          "pitch": 41,
+          "velocity": 31,
+          "delay_s": 0.0,
+          "duration_s": 0.862,
+          "role": "bass",
+          "vex_key": "f/2"
+        },
+        {
+          "pitch": 57,
+          "velocity": 31,
+          "delay_s": 0.167,
+          "duration_s": 0.795,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 62,
+          "velocity": 31,
+          "delay_s": 0.2541,
+          "duration_s": 0.76,
+          "role": "accompaniment",
+          "vex_key": "d/4"
+        }
+      ]
+    },
+    {
+      "time_s": 4.4,
+      "duration_s": 0.46,
+      "fast_latency_ms": 0.147,
+      "stage": 2,
+      "stage_label": "Stage 2: 伴奏のうねり",
+      "arc_energy": 0.228,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm9",
+      "roman_numeral": "i",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 118.2,
+      "damper_cc64": 92,
+      "una_corda_cc67": 72,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "D調の初回提示として Dm9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 69,
+        "velocity": 72,
+        "vex_key": "a/4"
+      },
+      "ai": [
+        {
+          "pitch": 41,
+          "velocity": 50,
+          "delay_s": 0.0,
+          "duration_s": 0.842,
+          "role": "bass",
+          "vex_key": "f/2"
+        },
+        {
+          "pitch": 57,
+          "velocity": 40,
+          "delay_s": 0.0754,
+          "duration_s": 0.812,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 62,
+          "velocity": 44,
+          "delay_s": 0.1551,
+          "duration_s": 0.78,
+          "role": "accompaniment",
+          "vex_key": "d/4"
+        },
+        {
+          "pitch": 65,
+          "velocity": 37,
+          "delay_s": 0.2349,
+          "duration_s": 0.748,
+          "role": "accompaniment",
+          "vex_key": "f/4"
+        }
+      ]
+    },
+    {
+      "time_s": 4.9,
+      "duration_s": 0.42,
+      "fast_latency_ms": 0.144,
+      "stage": 2,
+      "stage_label": "Stage 2: 伴奏のうねり",
+      "arc_energy": 0.263,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm9",
+      "roman_numeral": "iv",
+      "motif_repeat_count": 1,
+      "estimated_bpm": 120.1,
+      "damper_cc64": 92,
+      "una_corda_cc67": 72,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "D調の初回提示として Dm9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 67,
+        "velocity": 68,
+        "vex_key": "g/4"
+      },
+      "ai": [
+        {
+          "pitch": 41,
+          "velocity": 47,
+          "delay_s": 0.0,
+          "duration_s": 0.829,
+          "role": "bass",
+          "vex_key": "f/2"
+        },
+        {
+          "pitch": 57,
+          "velocity": 39,
+          "delay_s": 0.0611,
+          "duration_s": 0.805,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 62,
+          "velocity": 37,
+          "delay_s": 0.1265,
+          "duration_s": 0.778,
+          "role": "accompaniment",
+          "vex_key": "d/4"
+        }
+      ]
+    },
+    {
+      "time_s": 5.36,
+      "duration_s": 0.44,
+      "fast_latency_ms": 0.146,
+      "stage": 3,
+      "stage_label": "Stage 3: 反応と対話",
+      "arc_energy": 0.345,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm9",
+      "roman_numeral": "iv",
+      "motif_repeat_count": 2,
+      "estimated_bpm": 121.5,
+      "damper_cc64": 100,
+      "una_corda_cc67": 52,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "D調の初回提示として Dm9 の開離ボイシングで主旋律を支える。",
+      "human": {
+        "pitch": 65,
+        "velocity": 66,
+        "vex_key": "f/4"
+      },
+      "ai": [
+        {
+          "pitch": 41,
+          "velocity": 32,
+          "delay_s": 0.0,
+          "duration_s": 0.777,
+          "role": "bass",
+          "vex_key": "f/2"
+        },
+        {
+          "pitch": 50,
+          "velocity": 32,
+          "delay_s": 0.0129,
+          "duration_s": 0.771,
+          "role": "accompaniment",
+          "vex_key": "d/3"
+        }
+      ]
+    },
+    {
+      "time_s": 5.84,
+      "duration_s": 0.8,
+      "fast_latency_ms": 0.186,
+      "stage": 3,
+      "stage_label": "Stage 3: 反応と対話",
+      "arc_energy": 0.403,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Cadd9",
+      "roman_numeral": "III",
+      "motif_repeat_count": 2,
+      "estimated_bpm": 122.5,
+      "damper_cc64": 100,
+      "una_corda_cc67": 52,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "モチーフ反復2回目を検出し、代理和声 Cadd9 と順次経過バスへ色彩を切り替える。",
+      "human": {
+        "pitch": 64,
+        "velocity": 66,
+        "vex_key": "e/4"
+      },
+      "ai": [
+        {
+          "pitch": 40,
+          "velocity": 34,
+          "delay_s": 0.0,
+          "duration_s": 0.771,
+          "role": "bass",
+          "vex_key": "e/2"
+        },
+        {
+          "pitch": 60,
+          "velocity": 43,
+          "delay_s": 0.0128,
+          "duration_s": 0.765,
+          "role": "accompaniment",
+          "vex_key": "c/4"
+        },
+        {
+          "pitch": 76,
+          "velocity": 46,
+          "delay_s": 0.18,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "e/5"
+        },
+        {
+          "pitch": 79,
+          "velocity": 40,
+          "delay_s": 0.37,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "g/5"
+        },
+        {
+          "pitch": 84,
+          "velocity": 36,
+          "delay_s": 0.56,
+          "duration_s": 0.52,
+          "role": "obligato",
+          "vex_key": "c/6"
+        }
+      ]
+    },
+    {
+      "time_s": 6.86,
+      "duration_s": 0.4,
+      "fast_latency_ms": 0.194,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.52,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Cadd9",
+      "roman_numeral": "i",
+      "motif_repeat_count": 3,
+      "estimated_bpm": 123.2,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": true,
+      "repedaled": false,
+      "rationale_ja": "モチーフ2回目反復を検出し、借用和音 Cadd9 へ再和声化して和声色彩を更新する。",
+      "human": {
+        "pitch": 62,
+        "velocity": 78,
+        "vex_key": "d/4"
+      },
+      "ai": [
+        {
+          "pitch": 36,
+          "velocity": 73,
+          "delay_s": 0.0,
+          "duration_s": 0.979,
+          "role": "bass",
+          "vex_key": "c/2"
+        },
+        {
+          "pitch": 43,
+          "velocity": 69,
+          "delay_s": 0.0085,
+          "duration_s": 0.975,
+          "role": "bass",
+          "vex_key": "g/2"
+        },
+        {
+          "pitch": 72,
+          "velocity": 61,
+          "delay_s": 0.0357,
+          "duration_s": 0.964,
+          "role": "accompaniment",
+          "vex_key": "c/5"
+        },
+        {
+          "pitch": 79,
+          "velocity": 61,
+          "delay_s": 0.0681,
+          "duration_s": 0.951,
+          "role": "accompaniment",
+          "vex_key": "g/5"
+        },
+        {
+          "pitch": 74,
+          "velocity": 60,
+          "delay_s": 0.18,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "d/5"
+        },
+        {
+          "pitch": 76,
+          "velocity": 54,
+          "delay_s": 0.37,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "e/5"
+        }
+      ]
+    },
+    {
+      "time_s": 7.29,
+      "duration_s": 0.4,
+      "fast_latency_ms": 0.174,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.587,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm11/D",
+      "roman_numeral": "i",
+      "motif_repeat_count": 3,
+      "estimated_bpm": 123.7,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": false,
+      "repedaled": true,
+      "rationale_ja": "モチーフ反復3回目と強奏を検出し、D保続音上で Dm11/D へ拡大する。",
+      "human": {
+        "pitch": 65,
+        "velocity": 82,
+        "vex_key": "f/4"
+      },
+      "ai": [
+        {
+          "pitch": 38,
+          "velocity": 77,
+          "delay_s": 0.0,
+          "duration_s": 0.975,
+          "role": "bass",
+          "vex_key": "d/2"
+        },
+        {
+          "pitch": 45,
+          "velocity": 77,
+          "delay_s": 0.0127,
+          "duration_s": 0.969,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 62,
+          "velocity": 71,
+          "delay_s": 0.0254,
+          "duration_s": 0.964,
+          "role": "accompaniment",
+          "vex_key": "d/4"
+        },
+        {
+          "pitch": 74,
+          "velocity": 65,
+          "delay_s": 0.2373,
+          "duration_s": 0.88,
+          "role": "accompaniment",
+          "vex_key": "d/5"
+        },
+        {
+          "pitch": 81,
+          "velocity": 65,
+          "delay_s": 0.25,
+          "duration_s": 0.875,
+          "role": "accompaniment",
+          "vex_key": "a/5"
+        }
+      ]
+    },
+    {
+      "time_s": 7.72,
+      "duration_s": 0.42,
+      "fast_latency_ms": 0.172,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.626,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm11/D",
+      "roman_numeral": "i",
+      "motif_repeat_count": 3,
+      "estimated_bpm": 124.0,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "モチーフ反復3回目に対し、D保続音上の Dm11/D で頂点へ導く。",
+      "human": {
+        "pitch": 69,
+        "velocity": 88,
+        "vex_key": "a/4"
+      },
+      "ai": [
+        {
+          "pitch": 38,
+          "velocity": 83,
+          "delay_s": 0.0,
+          "duration_s": 0.971,
+          "role": "bass",
+          "vex_key": "d/2"
+        },
+        {
+          "pitch": 45,
+          "velocity": 78,
+          "delay_s": 0.0068,
+          "duration_s": 0.969,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 62,
+          "velocity": 68,
+          "delay_s": 0.0405,
+          "duration_s": 0.955,
+          "role": "accompaniment",
+          "vex_key": "d/4"
+        },
+        {
+          "pitch": 64,
+          "velocity": 71,
+          "delay_s": 0.0777,
+          "duration_s": 0.94,
+          "role": "accompaniment",
+          "vex_key": "e/4"
+        },
+        {
+          "pitch": 81,
+          "velocity": 71,
+          "delay_s": 0.1166,
+          "duration_s": 0.925,
+          "role": "accompaniment",
+          "vex_key": "a/5"
+        },
+        {
+          "pitch": 86,
+          "velocity": 70,
+          "delay_s": 0.1571,
+          "duration_s": 0.908,
+          "role": "accompaniment",
+          "vex_key": "d/6"
+        }
+      ]
+    },
+    {
+      "time_s": 8.17,
+      "duration_s": 0.38,
+      "fast_latency_ms": 0.172,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.661,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm11/D",
+      "roman_numeral": "iv",
+      "motif_repeat_count": 3,
+      "estimated_bpm": 124.3,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "モチーフ反復3回目に対し、D保続音上の Dm11/D で頂点へ導く。",
+      "human": {
+        "pitch": 67,
+        "velocity": 84,
+        "vex_key": "g/4"
+      },
+      "ai": [
+        {
+          "pitch": 38,
+          "velocity": 79,
+          "delay_s": 0.0,
+          "duration_s": 0.97,
+          "role": "bass",
+          "vex_key": "d/2"
+        },
+        {
+          "pitch": 45,
+          "velocity": 75,
+          "delay_s": 0.0084,
+          "duration_s": 0.966,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 62,
+          "velocity": 66,
+          "delay_s": 0.0354,
+          "duration_s": 0.955,
+          "role": "accompaniment",
+          "vex_key": "d/4"
+        },
+        {
+          "pitch": 64,
+          "velocity": 68,
+          "delay_s": 0.0675,
+          "duration_s": 0.943,
+          "role": "accompaniment",
+          "vex_key": "e/4"
+        },
+        {
+          "pitch": 74,
+          "velocity": 67,
+          "delay_s": 0.1012,
+          "duration_s": 0.929,
+          "role": "accompaniment",
+          "vex_key": "d/5"
+        },
+        {
+          "pitch": 81,
+          "velocity": 67,
+          "delay_s": 0.1391,
+          "duration_s": 0.914,
+          "role": "accompaniment",
+          "vex_key": "a/5"
+        }
+      ]
+    },
+    {
+      "time_s": 8.58,
+      "duration_s": 0.4,
+      "fast_latency_ms": 0.168,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.719,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm11/A",
+      "roman_numeral": "iv",
+      "motif_repeat_count": 4,
+      "estimated_bpm": 124.5,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "モチーフ反復3回目に対し、A保続音上の Dm11/A で頂点へ導く。",
+      "human": {
+        "pitch": 65,
+        "velocity": 82,
+        "vex_key": "f/4"
+      },
+      "ai": [
+        {
+          "pitch": 33,
+          "velocity": 77,
+          "delay_s": 0.0,
+          "duration_s": 0.968,
+          "role": "bass",
+          "vex_key": "a/1"
+        },
+        {
+          "pitch": 45,
+          "velocity": 77,
+          "delay_s": 0.0126,
+          "duration_s": 0.963,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 62,
+          "velocity": 71,
+          "delay_s": 0.0253,
+          "duration_s": 0.958,
+          "role": "accompaniment",
+          "vex_key": "d/4"
+        },
+        {
+          "pitch": 74,
+          "velocity": 65,
+          "delay_s": 0.2357,
+          "duration_s": 0.874,
+          "role": "accompaniment",
+          "vex_key": "d/5"
+        },
+        {
+          "pitch": 81,
+          "velocity": 65,
+          "delay_s": 0.2483,
+          "duration_s": 0.869,
+          "role": "accompaniment",
+          "vex_key": "a/5"
+        }
+      ]
+    },
+    {
+      "time_s": 9.01,
+      "duration_s": 0.76,
+      "fast_latency_ms": 0.239,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.755,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "F9/D",
+      "roman_numeral": "III",
+      "motif_repeat_count": 4,
+      "estimated_bpm": 126.2,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "モチーフ反復4回目と強奏を検出し、D保続音上で F9/D へ拡大する。",
+      "human": {
+        "pitch": 64,
+        "velocity": 84,
+        "vex_key": "e/4"
+      },
+      "ai": [
+        {
+          "pitch": 38,
+          "velocity": 79,
+          "delay_s": 0.0,
+          "duration_s": 0.955,
+          "role": "bass",
+          "vex_key": "d/2"
+        },
+        {
+          "pitch": 48,
+          "velocity": 73,
+          "delay_s": 0.0066,
+          "duration_s": 0.952,
+          "role": "accompaniment",
+          "vex_key": "c/3"
+        },
+        {
+          "pitch": 55,
+          "velocity": 65,
+          "delay_s": 0.0399,
+          "duration_s": 0.939,
+          "role": "accompaniment",
+          "vex_key": "g/3"
+        },
+        {
+          "pitch": 57,
+          "velocity": 68,
+          "delay_s": 0.0764,
+          "duration_s": 0.925,
+          "role": "accompaniment",
+          "vex_key": "a/3"
+        },
+        {
+          "pitch": 84,
+          "velocity": 67,
+          "delay_s": 0.1146,
+          "duration_s": 0.909,
+          "role": "accompaniment",
+          "vex_key": "c/6"
+        },
+        {
+          "pitch": 76,
+          "velocity": 65,
+          "delay_s": 0.14,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "e/5"
+        },
+        {
+          "pitch": 79,
+          "velocity": 59,
+          "delay_s": 0.33,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "g/5"
+        }
+      ]
+    },
+    {
+      "time_s": 9.97,
+      "duration_s": 0.42,
+      "fast_latency_ms": 0.218,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.808,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm9/D",
+      "roman_numeral": "i",
+      "motif_repeat_count": 5,
+      "estimated_bpm": 127.4,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "モチーフ反復4回目に対し、D保続音上の Dm9/D で頂点へ導く。",
+      "human": {
+        "pitch": 74,
+        "velocity": 94,
+        "vex_key": "d/5"
+      },
+      "ai": [
+        {
+          "pitch": 38,
+          "velocity": 88,
+          "delay_s": 0.0,
+          "duration_s": 0.947,
+          "role": "bass",
+          "vex_key": "d/2"
+        },
+        {
+          "pitch": 45,
+          "velocity": 84,
+          "delay_s": 0.0082,
+          "duration_s": 0.943,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 62,
+          "velocity": 74,
+          "delay_s": 0.0346,
+          "duration_s": 0.933,
+          "role": "accompaniment",
+          "vex_key": "d/4"
+        },
+        {
+          "pitch": 64,
+          "velocity": 76,
+          "delay_s": 0.0658,
+          "duration_s": 0.92,
+          "role": "accompaniment",
+          "vex_key": "e/4"
+        },
+        {
+          "pitch": 86,
+          "velocity": 76,
+          "delay_s": 0.0988,
+          "duration_s": 0.907,
+          "role": "accompaniment",
+          "vex_key": "d/6"
+        },
+        {
+          "pitch": 93,
+          "velocity": 75,
+          "delay_s": 0.1358,
+          "duration_s": 0.892,
+          "role": "accompaniment",
+          "vex_key": "a/6"
+        },
+        {
+          "pitch": 81,
+          "velocity": 73,
+          "delay_s": 0.18,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "a/5"
+        },
+        {
+          "pitch": 77,
+          "velocity": 67,
+          "delay_s": 0.37,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "f/5"
+        }
+      ]
+    },
+    {
+      "time_s": 10.43,
+      "duration_s": 0.42,
+      "fast_latency_ms": 0.182,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.888,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm9/D",
+      "roman_numeral": "i",
+      "motif_repeat_count": 5,
+      "estimated_bpm": 128.2,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "モチーフ反復4回目に対し、D保続音上の Dm9/D で頂点へ導く。",
+      "human": {
+        "pitch": 79,
+        "velocity": 98,
+        "vex_key": "g/5"
+      },
+      "ai": [
+        {
+          "pitch": 38,
+          "velocity": 92,
+          "delay_s": 0.0,
+          "duration_s": 0.94,
+          "role": "bass",
+          "vex_key": "d/2"
+        },
+        {
+          "pitch": 45,
+          "velocity": 92,
+          "delay_s": 0.0123,
+          "duration_s": 0.935,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 62,
+          "velocity": 86,
+          "delay_s": 0.0245,
+          "duration_s": 0.93,
+          "role": "accompaniment",
+          "vex_key": "d/4"
+        },
+        {
+          "pitch": 64,
+          "velocity": 86,
+          "delay_s": 0.2289,
+          "duration_s": 0.849,
+          "role": "accompaniment",
+          "vex_key": "e/4"
+        },
+        {
+          "pitch": 86,
+          "velocity": 80,
+          "delay_s": 0.2412,
+          "duration_s": 0.844,
+          "role": "accompaniment",
+          "vex_key": "d/6"
+        },
+        {
+          "pitch": 93,
+          "velocity": 80,
+          "delay_s": 0.2412,
+          "duration_s": 0.844,
+          "role": "accompaniment",
+          "vex_key": "a/6"
+        }
+      ]
+    },
+    {
+      "time_s": 10.89,
+      "duration_s": 0.5,
+      "fast_latency_ms": 0.189,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.935,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm11/D",
+      "roman_numeral": "i",
+      "motif_repeat_count": 5,
+      "estimated_bpm": 128.8,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": false,
+      "repedaled": true,
+      "rationale_ja": "モチーフ反復5回目に対し、D保続音上の Dm11/D で頂点へ導く。",
+      "human": {
+        "pitch": 77,
+        "velocity": 94,
+        "vex_key": "f/5"
+      },
+      "ai": [
+        {
+          "pitch": 38,
+          "velocity": 88,
+          "delay_s": 0.0,
+          "duration_s": 0.936,
+          "role": "bass",
+          "vex_key": "d/2"
+        },
+        {
+          "pitch": 45,
+          "velocity": 83,
+          "delay_s": 0.0065,
+          "duration_s": 0.933,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 62,
+          "velocity": 72,
+          "delay_s": 0.0391,
+          "duration_s": 0.92,
+          "role": "accompaniment",
+          "vex_key": "d/4"
+        },
+        {
+          "pitch": 86,
+          "velocity": 76,
+          "delay_s": 0.0749,
+          "duration_s": 0.906,
+          "role": "accompaniment",
+          "vex_key": "d/6"
+        },
+        {
+          "pitch": 93,
+          "velocity": 76,
+          "delay_s": 0.1123,
+          "duration_s": 0.891,
+          "role": "accompaniment",
+          "vex_key": "a/6"
+        }
+      ]
+    },
+    {
+      "time_s": 11.43,
+      "duration_s": 0.42,
+      "fast_latency_ms": 0.227,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.962,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "E9/A",
+      "roman_numeral": "ii0",
+      "motif_repeat_count": 5,
+      "estimated_bpm": 129.3,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "モチーフ反復5回目と強奏を検出し、A保続音上で E9/A へ拡大する。",
+      "human": {
+        "pitch": 76,
+        "velocity": 90,
+        "vex_key": "e/5"
+      },
+      "ai": [
+        {
+          "pitch": 33,
+          "velocity": 85,
+          "delay_s": 0.0,
+          "duration_s": 0.932,
+          "role": "bass",
+          "vex_key": "a/1"
+        },
+        {
+          "pitch": 45,
+          "velocity": 81,
+          "delay_s": 0.0081,
+          "duration_s": 0.929,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 71,
+          "delay_s": 0.034,
+          "duration_s": 0.918,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        },
+        {
+          "pitch": 54,
+          "velocity": 73,
+          "delay_s": 0.0648,
+          "duration_s": 0.906,
+          "role": "accompaniment",
+          "vex_key": "gb/3"
+        },
+        {
+          "pitch": 58,
+          "velocity": 76,
+          "delay_s": 0.0972,
+          "duration_s": 0.893,
+          "role": "accompaniment",
+          "vex_key": "bb/3"
+        },
+        {
+          "pitch": 88,
+          "velocity": 72,
+          "delay_s": 0.1337,
+          "duration_s": 0.878,
+          "role": "accompaniment",
+          "vex_key": "e/6"
+        },
+        {
+          "pitch": 94,
+          "velocity": 70,
+          "delay_s": 0.1702,
+          "duration_s": 0.864,
+          "role": "accompaniment",
+          "vex_key": "bb/6"
+        },
+        {
+          "pitch": 86,
+          "velocity": 70,
+          "delay_s": 0.18,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "d/6"
+        },
+        {
+          "pitch": 90,
+          "velocity": 64,
+          "delay_s": 0.37,
+          "duration_s": 0.42,
+          "role": "obligato",
+          "vex_key": "gb/6"
+        }
+      ]
+    },
+    {
+      "time_s": 11.89,
+      "duration_s": 0.44,
+      "fast_latency_ms": 0.213,
+      "stage": 4,
+      "stage_label": "Stage 4: 壮大なクライマックス",
+      "arc_energy": 0.963,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm9/A",
+      "roman_numeral": "III",
+      "motif_repeat_count": 5,
+      "estimated_bpm": 129.6,
+      "damper_cc64": 114,
+      "una_corda_cc67": 0,
+      "obligato_triggered": true,
+      "repedaled": true,
+      "rationale_ja": "モチーフ反復5回目に対し、A保続音上の Dm9/A で頂点へ導く。",
+      "human": {
+        "pitch": 65,
+        "velocity": 52,
+        "vex_key": "f/4"
+      },
+      "ai": [
+        {
+          "pitch": 33,
+          "velocity": 49,
+          "delay_s": 0.0,
+          "duration_s": 0.93,
+          "role": "bass",
+          "vex_key": "a/1"
+        },
+        {
+          "pitch": 45,
+          "velocity": 49,
+          "delay_s": 0.0121,
+          "duration_s": 0.925,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 62,
+          "velocity": 43,
+          "delay_s": 0.0243,
+          "duration_s": 0.92,
+          "role": "accompaniment",
+          "vex_key": "d/4"
+        },
+        {
+          "pitch": 74,
+          "velocity": 37,
+          "delay_s": 0.2264,
+          "duration_s": 0.839,
+          "role": "accompaniment",
+          "vex_key": "d/5"
+        },
+        {
+          "pitch": 81,
+          "velocity": 37,
+          "delay_s": 0.2385,
+          "duration_s": 0.834,
+          "role": "accompaniment",
+          "vex_key": "a/5"
+        },
+        {
+          "pitch": 77,
+          "velocity": 40,
+          "delay_s": 0.18,
+          "duration_s": 0.34,
+          "role": "obligato",
+          "vex_key": "f/5"
+        }
+      ]
+    },
+    {
+      "time_s": 12.37,
+      "duration_s": 0.82,
+      "fast_latency_ms": 0.179,
+      "stage": 5,
+      "stage_label": "Stage 5: 余韻と美しい終止",
+      "arc_energy": 0.28,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm(add9)",
+      "roman_numeral": "ii0",
+      "motif_repeat_count": 5,
+      "estimated_bpm": 129.8,
+      "damper_cc64": 68,
+      "una_corda_cc67": 102,
+      "obligato_triggered": false,
+      "repedaled": true,
+      "rationale_ja": "終止移行を検出し、Dm(add9) の開離和音とウナ・コルダで主音へ静かに着地する。",
+      "human": {
+        "pitch": 64,
+        "velocity": 46,
+        "vex_key": "e/4"
+      },
+      "ai": [
+        {
+          "pitch": 38,
+          "velocity": 26,
+          "delay_s": 0.0,
+          "duration_s": 1.665,
+          "role": "bass",
+          "vex_key": "d/2"
+        },
+        {
+          "pitch": 45,
+          "velocity": 26,
+          "delay_s": 0.0656,
+          "duration_s": 1.638,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 26,
+          "delay_s": 0.1463,
+          "duration_s": 1.606,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        }
+      ]
+    },
+    {
+      "time_s": 13.41,
+      "duration_s": 0.75,
+      "fast_latency_ms": 0.175,
+      "stage": 5,
+      "stage_label": "Stage 5: 余韻と美しい終止",
+      "arc_energy": 0.28,
+      "key_label": "D Minor",
+      "vex_key_sig": "Dm",
+      "chord_symbol": "Dm(add9)",
+      "roman_numeral": "i",
+      "motif_repeat_count": 5,
+      "estimated_bpm": 130.0,
+      "damper_cc64": 68,
+      "una_corda_cc67": 102,
+      "obligato_triggered": false,
+      "repedaled": false,
+      "rationale_ja": "終止移行を検出し、Dm(add9) の開離和音とウナ・コルダで主音へ静かに着地する。",
+      "human": {
+        "pitch": 62,
+        "velocity": 38,
+        "vex_key": "d/4"
+      },
+      "ai": [
+        {
+          "pitch": 38,
+          "velocity": 26,
+          "delay_s": 0.0,
+          "duration_s": 1.662,
+          "role": "bass",
+          "vex_key": "d/2"
+        },
+        {
+          "pitch": 45,
+          "velocity": 26,
+          "delay_s": 0.0655,
+          "duration_s": 1.636,
+          "role": "bass",
+          "vex_key": "a/2"
+        },
+        {
+          "pitch": 52,
+          "velocity": 26,
+          "delay_s": 0.1461,
+          "duration_s": 1.604,
+          "role": "accompaniment",
+          "vex_key": "e/3"
+        }
+      ]
+    }
+  ]
+}

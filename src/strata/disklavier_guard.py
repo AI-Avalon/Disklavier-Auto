@@ -208,12 +208,15 @@ class DisklavierGuard:
         if not was_locked and not was_clashed:
             return clamped, False, False
 
-        # Candidate offsets ordered by musical consonance & minimal voice-leading displacement:
-        # prefer +-3, +-4, +-5, +-7, +-8, +-9, +-12 before larger octave shifts
-        offsets = (
-            -3, 3, -4, 4, -5, 5, -7, 7, -8, 8, -9, 9, -2, 2, -12, 12,
-            -15, 15, -16, 16, -19, 19, -24, 24,
-        )
+        # Candidate offsets ordered by musical consonance & minimal voice-leading displacement.
+        # Below C3 (MIDI 48), prefer octave/fifth shifts over tight +-3/+-4 slides to preserve Low-Interval Limit.
+        if clamped < 48:
+            offsets = (12, 7, 19, 15, 16, 24, -12, -7, 5, -5, 4, 3, -3, -4)
+        else:
+            offsets = (
+                -3, 3, -4, 4, -5, 5, -7, 7, -8, 8, -9, 9, -2, 2, -12, 12,
+                -15, 15, -16, 16, -19, 19, -24, 24,
+            )
         for off in offsets:
             cand = clamped + off
             if not (MIN_PIANO_PITCH <= cand <= MAX_PIANO_PITCH):
